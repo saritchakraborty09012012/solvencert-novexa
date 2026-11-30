@@ -46,7 +46,10 @@ export default function TermsPage() {
       <h2>9. Governing Law</h2>
       <p>These terms are governed by the laws of India.</p>
 
-      <h2>10. Contact</h2>
+      <h2>10. Changes to Policies, Claims and Facilities</h2>
+      <p>We reserve the full right to modify, update, or discontinue any of our policies, claims, features, or facilities at any time. Where such a change materially affects you, we will give prior notice of at least two weeks before it takes effect. Continued use of SolveNCERT after a change takes effect means you accept the revised terms.</p>
+
+      <h2>11. Contact</h2>
       <p>For questions, contact us via our <a href="/contact">Contact page</a>.</p>
     </CompanyLayout>
   );
