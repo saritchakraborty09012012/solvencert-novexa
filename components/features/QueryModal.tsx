@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Send } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { getVisitorId } from '@/lib/visitorId';
 import { useAuthStore } from '@/store/authStore';
 import toast from 'react-hot-toast';
 
@@ -38,6 +39,7 @@ export default function QueryModal({ open, onClose }: { open: boolean; onClose: 
         name: name.trim() || user?.full_name || null,
         email: email.trim() || user?.email || null,
         page_path: typeof window !== 'undefined' ? window.location.pathname : null,
+        visitor_id: getVisitorId(),
         message: message.trim(),
       });
       if (error) throw error;
