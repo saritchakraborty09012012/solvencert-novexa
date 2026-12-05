@@ -2,9 +2,7 @@
 
 import { Check, ChevronDown, Crown, History, Layers, LogOut, Menu, MessageCircleQuestion, Search, Settings, User, X, Bookmark } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/router'
 import Link from 'next/link'
-import { Modal } from './Modal'
 import { SolveNCERTLogo } from '@/components/ui/Logo'
 import AuthModal from '@/components/auth/AuthModal'
 import QueryModal from '@/components/features/QueryModal'
@@ -14,8 +12,6 @@ import { getInitialsColor } from '@/utils/helpers'
 import { isTrialActive, isTrialExpired } from '@/lib/plan'
 import { NAV } from './data'
 
-const POPULAR = ['Polynomials', 'Atoms and Molecules', 'The Fun They Had', 'Motion', 'Tissues']
-
 const UI_OPTIONS = [
   { id: 'ui1' as const, label: 'UI-1', name: 'Classic Nerdy',     desc: 'Clean, academic & focused' },
   { id: 'ui2' as const, label: 'UI-2', name: 'Aesthetic Vintage', desc: 'Warm, timeless & elegant' },
@@ -23,15 +19,12 @@ const UI_OPTIONS = [
 ]
 
 export function SiteHeader() {
-  const router = useRouter()
   const { user, isGuest, signOut } = useAuthStore()
   const { ui, setUi } = useUIStore()
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
   const [queryOpen, setQueryOpen] = useState(false)
-  const [query, setQuery] = useState('')
   const [authModal, setAuthModal] = useState<'login' | 'signup' | null>(null)
   const [profileOpen, setProfileOpen] = useState(false)
   const [uiOpen, setUIOpen] = useState(false)
@@ -48,11 +41,6 @@ export function SiteHeader() {
     document.addEventListener('mousedown', onDocClick)
     return () => document.removeEventListener('mousedown', onDocClick)
   }, [])
-
-  const submitSearch = () => {
-    setSearchOpen(false)
-    if (query.trim()) router.push(`/search?q=${encodeURIComponent(query.trim())}`)
-  }
 
   const initials = user ? (user.initials || user.full_name?.slice(0, 2).toUpperCase() || 'SN') : ''
   const colors = user ? getInitialsColor(initials) : { fg: '#e2c37a' }
@@ -144,14 +132,14 @@ export function SiteHeader() {
               <MessageCircleQuestion className="size-5" />
             </button>
 
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
+            <Link
+              href="/search"
               aria-label="Search solutions"
+              title="Search solutions"
               className="rounded-md p-1.5 text-foreground/80 transition-colors hover:text-primary sm:p-2"
             >
               <Search className="size-5" />
-            </button>
+            </Link>
 
             <div className="relative" ref={uiRef}>
               <button
@@ -368,43 +356,6 @@ export function SiteHeader() {
           </div>
         ) : null}
       </header>
-
-      <Modal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        title="Search solutions"
-        subtitle="Find any chapter, exercise or question across Class 9."
-      >
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            submitSearch()
-          }}
-        >
-          <input
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="e.g. Number Systems Exercise 1.2"
-            className="w-full rounded-lg border border-input bg-background/60 px-4 py-3 text-sm outline-none focus:border-primary/60"
-          />
-        </form>
-        <p className="mt-4 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Popular searches
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {POPULAR.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setQuery(t)}
-              className="rounded-full border border-border px-3 py-1.5 text-xs transition-colors hover:border-primary/50 hover:text-primary"
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </Modal>
 
       {authModal && <AuthModal mode={authModal} onClose={() => setAuthModal(null)} onSwitch={setAuthModal} />}
 

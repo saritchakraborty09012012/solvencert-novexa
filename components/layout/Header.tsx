@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import {
   Settings, History, Users, Menu, X,
   Sun, Moon, Monitor, ChevronDown,
@@ -22,10 +21,7 @@ import FadeNotice, { LIGHT_THEME_NOTICE } from '@/components/ui/FadeNotice';
 import { NAV } from '@/components/ui3/data';
 import { isTrialActive, isTrialExpired } from '@/lib/plan';
 
-const POPULAR = ['Polynomials', 'Atoms and Molecules', 'The Fun They Had', 'Motion', 'Tissues'];
-
 export default function Header() {
-  const router = useRouter();
   const { user, isGuest, signOut } = useAuthStore();
   const { theme, setTheme } = useThemeStore();
   const { ui, setUi } = useUIStore();
@@ -39,9 +35,7 @@ export default function Header() {
   const [openMenu,     setOpenMenu]     = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [mobileOpen,   setMobileOpen]   = useState(false);
-  const [searchOpen,   setSearchOpen]   = useState(false);
   const [queryOpen,    setQueryOpen]    = useState(false);
-  const [query,        setQuery]        = useState('');
   const [themeNotice,  setThemeNotice]  = useState<string | null>(null);
   const navRef      = useRef<HTMLDivElement>(null);
   const profileRef  = useRef<HTMLDivElement>(null);
@@ -85,11 +79,6 @@ export default function Header() {
     document.addEventListener('mousedown', handle);
     return () => document.removeEventListener('mousedown', handle);
   }, []);
-
-  const submitSearch = () => {
-    setSearchOpen(false);
-    if (query.trim()) router.push(`/search?q=${encodeURIComponent(query.trim())}`);
-  };
 
   const initials = user ? (user.initials || user.full_name?.slice(0,2).toUpperCase() || 'SN') : '';
   const colors   = user ? getInitialsColor(initials) : { fg: '#2b4ea6' };
@@ -175,10 +164,10 @@ export default function Header() {
               <MessageCircleQuestion size={17} />
             </button>
 
-            <button onClick={() => setSearchOpen(true)}
-              className="p-2 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors" aria-label="Search solutions">
+            <Link href="/search"
+              className="p-2 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors" aria-label="Search solutions" title="Search solutions">
               <Search size={17} />
-            </button>
+            </Link>
 
             {/* UI switcher */}
             <div className="relative" ref={uiRef}>
@@ -341,37 +330,6 @@ export default function Header() {
           </div>
         )}
       </header>
-
-      {/* Search modal */}
-      {searchOpen && (
-        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setSearchOpen(false)} />
-          <div className="relative w-full max-w-lg bg-[var(--surface-0)] rounded-3xl border border-[var(--border)] shadow-soft-xl overflow-hidden animate-scale-in">
-            <div className="flex items-center justify-between px-5 pt-5 pb-3">
-              <h3 className="text-lg font-serif font-bold text-[var(--text-primary)]">Search solutions</h3>
-              <button onClick={() => setSearchOpen(false)} className="p-1.5 rounded-lg hover:bg-[var(--surface-2)] text-[var(--text-muted)]"><X size={15} /></button>
-            </div>
-            <form onSubmit={(e) => { e.preventDefault(); submitSearch(); }} className="px-5 pb-5">
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="e.g. Number Systems Exercise 1.2"
-                className="input-field w-full px-4 py-3 text-sm"
-              />
-              <p className="mt-4 mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Popular searches</p>
-              <div className="flex flex-wrap gap-2">
-                {POPULAR.map((t) => (
-                  <button key={t} type="button" onClick={() => setQuery(t)}
-                    className="chip px-3 py-1.5 text-xs">
-                    {t}
-                  </button>
-                ))}
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* Premium popup */}
       {premiumPopup && (
