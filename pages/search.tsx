@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { Search, BookOpen, X, Mic, MicOff, Sparkles } from 'lucide-react';
+import { Search, BookOpen, X, Mic, MicOff } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import AutoGrowTextarea from '@/components/features/AutoGrowTextarea';
 import { CLASS_9_SUBJECTS } from '@/lib/content';
@@ -29,7 +29,6 @@ export default function SearchPage() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [listening, setListening] = useState(false);
-  const [source, setSource] = useState<'algolia' | 'local' | null>(null);
   const recogRef = useRef<SpeechRecognition | null>(null);
   const requestRef = useRef(0);
 
@@ -37,17 +36,15 @@ export default function SearchPage() {
   // when Algolia is unconfigured, rate-limited, empty or unreachable.
   const doSearch = useCallback(async (q: string) => {
     const reqId = ++requestRef.current;
-    if (!q.trim()) { setResults([]); setSource(null); return; }
+    if (!q.trim()) { setResults([]); return; }
 
     const local = smartSearch(q);
     setResults(local);
-    setSource(local.length ? 'local' : null);
 
     const res = await searchContent(q, { hitsPerPage: 12 });
     if (reqId !== requestRef.current) return; // a newer keystroke won
     if (!res.fallback && res.hits.length) {
       setResults(res.hits.map(hitToResult));
-      setSource('algolia');
     }
     // fallback (or zero Algolia hits): keep the local results already shown
   }, []);
@@ -124,11 +121,6 @@ export default function SearchPage() {
           <div className="space-y-2">
             <div className="flex items-center gap-2 mb-3">
               <p className="text-xs text-[var(--text-muted)]">{results.length} results</p>
-              {source && (
-                <span className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 border border-blue-100">
-                  <Sparkles size={9} /> {source === 'algolia' ? 'Algolia' : 'Smart search'}
-                </span>
-              )}
             </div>
             {results.map((r, i) => (
               <Link key={i} href={r.url} className="card p-4 flex items-start gap-3 hover:scale-[1.01] transition-transform">
