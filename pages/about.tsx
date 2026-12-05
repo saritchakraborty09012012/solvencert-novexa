@@ -36,6 +36,16 @@ export default function AboutPage() {
       <h2>Our Story</h2>
       <p>SolveNCERT was founded by a team passionate about transforming how Indian students study. High-quality, structured NCERT solutions were either hidden behind paywalls or based on outdated syllabi. We built a single, trustworthy platform — free, accurate, and now fully updated for 2026.</p>
 
+      <h2>Built Around How Students Actually Learn</h2>
+      <p>SolveNCERT was created for students facing problems with NCERT studies after a drastic curriculum change, providing 24x7 support. Keeping such problems in mind, the site features AI tools designed for a personalised learning experience — learning at your own pace:</p>
+      <ul>
+        <li>AI Tutor — a step-by-step AI tutor that explains topics one step at a time</li>
+        <li>Notes Generator — one-click chapter notes for quick revision</li>
+        <li>Flash Cards — quick revision cards to memorise key points</li>
+        <li>Doubt Solver — instant solutions for your doubts</li>
+      </ul>
+      <p>Alongside these, quizzes and mock tests let you test your understanding, with thorough and detailed, question-wise analysis of your performance for self improvement. All the systems are synced for a cooperative learning experience.</p>
+
       <h2>Powered by NDe: NoirDemons — SolveNCERT by NDE</h2>
       <div className="flex items-center gap-3 p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] my-4 not-prose">
         <NovexaLogo size={40} withText={false} />

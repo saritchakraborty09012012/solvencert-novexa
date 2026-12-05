@@ -1,66 +1,24 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { Search, BookOpen, Loader2, X, Mic, MicOff, Sparkles } from 'lucide-react';
+import { Search, BookOpen, X, Mic, MicOff, Sparkles } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import AutoGrowTextarea from '@/components/features/AutoGrowTextarea';
 import { CLASS_9_SUBJECTS } from '@/lib/content';
-import { useFeedbackStore } from '@/store/feedbackStore';
+import { smartSearch, type SearchResult } from '@/lib/search-engine';
 import { cn } from '@/utils/helpers';
 
-interface SearchResult { title: string; subject: string; chapter: string; url: string; snippet: string; }
-
-// Only include chapters that actually have exercises/solutions
-function localSearch(q: string): SearchResult[] {
-  const lq = q.toLowerCase();
-  const results: SearchResult[] = [];
-  for (const subject of CLASS_9_SUBJECTS) {
-    for (const chapter of subject.chapters) {
-      // For maths — only show if has exercises
-      // For science/english — always show (content via dedicated pages)
-      if (chapter.exercises.length === 0 && subject.slug !== 'science' && subject.slug !== 'english') continue;
-
-      const score = (chapter.title.toLowerCase().includes(lq) ? 3 : 0) +
-                    (subject.name.toLowerCase().includes(lq) ? 2 : 0) +
-                    (chapter.description?.toLowerCase().includes(lq) ? 1 : 0);
-
-      if (score === 0) continue;
-
-      // Build correct URL
-      let url: string;
-      if (subject.slug === 'english') url = `/class-9/english/kaveri/${chapter.code}/${chapter.slug}`;
-      else if (subject.slug === 'science') url = `/class-9/science/exploration/${chapter.code}/${chapter.slug}`;
-      else url = `/class-9/${subject.slug}/${subject.bookSlug}/${chapter.code}/${chapter.slug}`;
-
-      results.push({
-        title: chapter.title, subject: subject.name, chapter: `Chapter ${chapter.number}`,
-        url, snippet: chapter.description || `${subject.book} · Chapter ${chapter.number}`,
-      });
-    }
-  }
-  return results.slice(0, 15);
-}
-
 export default function SearchPage() {
-  const showAiRatingFor = useFeedbackStore(s => s.showAiRatingFor);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [aiUsed, setAiUsed] = useState(false);
   const [listening, setListening] = useState(false);
   const recogRef = useRef<SpeechRecognition | null>(null);
 
-  const doSearch = useCallback(async (q: string) => {
-    if (!q.trim()) { setResults([]); setAiUsed(false); return; }
-    setLoading(true);
-    try {
-      const res = await fetch('/api/ai/search', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ query:q }) });
-      const data = await res.json();
-      if (data.results?.length > 0) { setResults(data.results); setAiUsed(true); setLoading(false); showAiRatingFor('ai-search'); return; }
-    } catch {}
-    setResults(localSearch(q)); setAiUsed(false); setLoading(false);
+  // Instant, deterministic, typo-tolerant — no network call, no AI, no broken links.
+  const doSearch = useCallback((q: string) => {
+    setResults(q.trim() ? smartSearch(q) : []);
   }, []);
 
-  useEffect(() => { const t = setTimeout(() => doSearch(query), 350); return () => clearTimeout(t); }, [query, doSearch]);
+  useEffect(() => { const t = setTimeout(() => doSearch(query), 120); return () => clearTimeout(t); }, [query, doSearch]);
 
   function toggleMic() {
     if (typeof window === 'undefined') return;
@@ -91,11 +49,11 @@ export default function SearchPage() {
   }
 
   return (
-    <Layout title="Search NCERT Solutions — Class 9 CBSE" description="Search across all NCERT Class 9 solutions — Maths, Science, English. AI-powered search understands topics, synonyms and related concepts." canonical="/search" noindex>
+    <Layout title="Search NCERT Solutions — Class 9 CBSE" description="Search across all NCERT Class 9 solutions — Maths, Science, English. Finds chapters and questions by topic, synonym or near-match." canonical="/search" noindex>
       <div className="max-w-screen-md mx-auto px-6 py-10">
         <div className="mb-8">
           <h1 className="text-2xl font-display font-bold text-[var(--text-primary)] mb-1">Search</h1>
-          <p className="text-sm text-[var(--text-muted)]">AI-powered search — understands topics, synonyms and related concepts.</p>
+          <p className="text-sm text-[var(--text-muted)]">Search chapters and questions — handles synonyms, Hindi words and spelling mistakes.</p>
         </div>
 
         {/* Search input with live voice transcript */}
@@ -128,16 +86,11 @@ export default function SearchPage() {
           </p>
         )}
 
-        {loading ? (
-          <div className="flex flex-col items-center gap-3 py-12">
-            <Loader2 size={22} className="animate-spin text-blue-500" />
-            <p className="text-xs text-[var(--text-muted)] flex items-center gap-1.5"><Sparkles size={11} /> AI searching…</p>
-          </div>
-        ) : results.length > 0 ? (
+        {results.length > 0 ? (
           <div className="space-y-2">
             <div className="flex items-center gap-2 mb-3">
               <p className="text-xs text-[var(--text-muted)]">{results.length} results</p>
-              {aiUsed && <span className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 border border-blue-100"><Sparkles size={9} /> AI</span>}
+              <span className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 border border-blue-100"><Sparkles size={9} /> Smart search</span>
             </div>
             {results.map((r, i) => (
               <Link key={i} href={r.url} className="card p-4 flex items-start gap-3 hover:scale-[1.01] transition-transform">
