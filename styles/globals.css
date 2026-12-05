@@ -769,6 +769,11 @@ html[data-ui="ui3"] select optgroup {
   opacity: 0.6;
 }
 
+/* Tailwind preflight removes list markers; restore them for the privacy services list. */
+.privacy-services { list-style-type: disc; }
+.privacy-services ul { list-style-type: circle; margin-top: 0.35rem; }
+.privacy-services > li { margin-bottom: 0.9rem; }
+
 /* â”€â”€â”€ Hide scrollbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }

@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       <h2>4. Sharing of Information</h2>
       <p>We do not sell, trade, or rent your personal information. We share only what is needed for the features listed below, with the providers named here. Each provider handles that data under its own privacy terms.</p>
 
-      <ul>
+      <ul className="privacy-services">
         <li>
           <strong>Supabase — accounts, database, files and live collaboration</strong>
           <ul>
