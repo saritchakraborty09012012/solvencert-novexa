@@ -60,5 +60,12 @@
     "tailwindcss": "3.4.6",
     "typescript": "5.5.4",
     "wrangler": "^4.126.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.4": true,
+    "esbuild@0.28.1": true,
+    "core-js@3.50.0": true,
+    "unrs-resolver@1.12.2": true,
+    "workerd@1.20260825.1": true
   }
 }

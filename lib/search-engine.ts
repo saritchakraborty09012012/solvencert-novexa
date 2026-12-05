@@ -74,7 +74,13 @@ for (const group of SYNONYM_GROUPS) {
   }
 }
 
+// Memoised: without this, every document × token re-scans the whole vocabulary
+// for typo variants, which made one query take seconds on a mid-range device.
+const VARIANT_CACHE = new Map<string, string[]>();
+
 function variantsFor(token: string, vocabulary: Set<string>): string[] {
+  const cached = VARIANT_CACHE.get(token);
+  if (cached) return cached;
   const base = stem(token);
   const out = new Set<string>([token, base]);
 
@@ -90,7 +96,9 @@ function variantsFor(token: string, vocabulary: Set<string>): string[] {
       if (editDistance1(base, word)) out.add(word);
     }
   }
-  return [...out];
+  const result = [...out];
+  VARIANT_CACHE.set(token, result);
+  return result;
 }
 
 function editDistance1(a: string, b: string): boolean {
@@ -121,7 +129,7 @@ const VOCABULARY = (() => {
 
 function scoreDoc(doc: SearchDoc, tokens: string[], phrase: string): { score: number; snippet: string } {
   const title = norm(doc.title);
-  const subject = norm(doc.subject);
+  const subject = norm(`${doc.subject} ${doc.subjectAliases || ''}`);
   const book = norm(doc.book);
   const desc = norm(doc.description);
   const question = norm(doc.question || '');

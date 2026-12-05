@@ -16,7 +16,37 @@ export interface SearchDoc {
   question?: string;
   answer?: string;
   keywords: string;    // pre-expanded searchable text
+  subjectAliases: string; // high-priority subject names a student may type
 }
+
+// What students actually type for a subject, including romanised Hindi.
+// Indexed as its own high-priority attribute so "vigyan" prefers Science over
+// a chapter whose *title* happens to contain "Science" (e.g. The Science of Music).
+const SUBJECT_ALIASES: Record<string, string> = {
+  maths: 'maths mathematics ganit ganita',
+  'maths-part-2': 'maths mathematics ganit ganita',
+  'advanced-maths': 'maths mathematics ganit advanced',
+  science: 'science vigyan',
+  'advanced-science': 'science vigyan advanced',
+  english: 'english angreji',
+  sst: 'sst social science samajik vigyan itihas history bhugol geography civics economics',
+  'sst-part-2': 'sst social science samajik vigyan itihas history bhugol geography civics economics',
+  arts: 'arts kala',
+  hindi: 'hindi',
+  'hindi-reva': 'hindi',
+  'sanskrit-sharda': 'sanskrit',
+  'sanskrit-reva': 'sanskrit',
+  'it-part-a': 'it computer employability',
+  'it-part-b': 'it computer information technology',
+  'kaushal-vikas': 'kaushal vikas skill vocational',
+};
+
+// Common alternative names for a chapter, beyond its printed title.
+const CHAPTER_ALIASES: Record<string, string> = {
+  '0904ch10': 'data handling statistics mean average median mode frequency table graph bar chart pie chart',
+  '0904ch07': 'probability chance maybe dice coin',
+  '0904ch14': 'surface area volume mensuration cube cuboid cylinder cone sphere',
+};
 
 function chapterUrl(subjectId: string, subjectSlug: string, bookSlug: string, code: string, slug: string): string {
   // Maths Part II is served on the shared Ganita Manjari book page (see next.config.js redirects).
@@ -51,7 +81,8 @@ function buildDocs(): SearchDoc[] {
           chapter: `Chapter ${chapter.number}`,
           url: hub,
           description: clean(chapter.description) || `${subject.book} · Chapter ${chapter.number}`,
-          keywords: `${chapter.title} ${subject.name} ${subject.book} ${chapter.description || ''} english kaveri`,
+          keywords: `${chapter.title} ${subject.name} ${subject.book} ${chapter.description || ''} english kaveri ${CHAPTER_ALIASES[chapter.code] || ''}`,
+          subjectAliases: SUBJECT_ALIASES[subject.id] || '',
         });
         continue;
       }
@@ -66,7 +97,8 @@ function buildDocs(): SearchDoc[] {
         chapter: `Chapter ${chapter.number}`,
         url: base,
         description: clean(chapter.description) || `${subject.book} · Chapter ${chapter.number}`,
-        keywords: `${chapter.title} ${subject.name} ${subject.book} ${chapter.description || ''} chapter ${chapter.number}`,
+        keywords: `${chapter.title} ${subject.name} ${subject.book} ${chapter.description || ''} chapter ${chapter.number} ${CHAPTER_ALIASES[chapter.code] || ''}`,
+        subjectAliases: SUBJECT_ALIASES[subject.id] || '',
       };
       docs.push(chapterDoc);
 
@@ -89,7 +121,8 @@ function buildDocs(): SearchDoc[] {
             description: `${exercise.title} · Q${q.number}`,
             question: qText,
             answer: aKey.slice(0, 180),
-            keywords: `${chapter.title} ${subject.name} ${chapter.description || ''} ${qText} ${aKey} ${exercise.title}`,
+            keywords: `${chapter.title} ${subject.name} ${chapter.description || ''} ${qText} ${aKey} ${exercise.title} ${CHAPTER_ALIASES[chapter.code] || ''}`,
+            subjectAliases: SUBJECT_ALIASES[subject.id] || '',
           });
         }
       }
