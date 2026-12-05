@@ -31,32 +31,72 @@ export default function PrivacyPage() {
       <h2>4. Sharing of Information</h2>
       <p>We do not sell, trade, or rent your personal information. We share only what is needed for the features listed below, with the providers named here. Each provider handles that data under its own privacy terms.</p>
 
-      <h3>Supabase — accounts, database, files and live collaboration</h3>
-      <p><strong>Used for:</strong> sign-up and login, your profile, bookmarks, history, notes, flashcards, quizzes and test attempts, feedback, queries, payments, and the Study Room (presence, whiteboard and chat).</p>
-
-      <h3>Google — sign-in and fonts</h3>
-      <p><strong>Used for:</strong> the optional “Sign in with Google” button and for loading the site's fonts. If you choose Google sign-in, Google authenticates you and returns your basic profile and avatar; avatar images are served from Google's image host. Font requests go directly to Google Fonts — no study data is sent to Google for fonts.</p>
-
-      <h3>Groq — AI help and payment checks</h3>
-      <p><strong>Used for:</strong> answering doubts, explaining or simplifying solutions, the Ask Anything chatbot, AI-generated questions, and checking UPI payment details. <strong>Data shared:</strong> your question, recent chat messages, the related official solution, text you paste or upload.</p>
-
-      <h3>Google Gemini — AI Learn, Answer Checker and study tools</h3>
-      <p><strong>Used for:</strong> the AI tutor and avatar, checking handwritten answers, and generating notes, flashcards, quizzes, practice papers and mock tests. <strong>Data shared:</strong> your chat history and learning preferences, typed answers, photos of answer sheets and any attachments you provide.</p>
-
-      <h3>Algolia — site search</h3>
-      <p><strong>Used for:</strong> finding chapters and questions from the search page, including alternative names and misspellings. <strong>Data shared:</strong> the search terms you type. The index contains our own public NCERT material; if the service is unavailable, search runs locally in your browser instead.</p>
-
-      <h3>PostHog — product analytics</h3>
-      <p><strong>Used for:</strong> understanding which pages and features are used so we can improve them.</p>
-
-      <h3>Reoon — email verification</h3>
-      <p><strong>Used for:</strong> checking that a signup email address is deliverable before an account is created. <strong>Data shared:</strong> only the email address you enter at signup.</p>
-
-      <h3>Hosting — Vercel</h3>
-      <p><strong>Used for:</strong> hosting the site and running its server functions. They receive standard request information such as IP address and browser details.</p>
-
-      <h3>Other browser and platform features</h3>
-      <p>Google Search Console is used only for site verification — no user data. The WhatsApp share button opens a prefilled message with the referral text and link you choose to share. Voice search and Read Aloud use your browser's built-in speech APIs: microphone audio is handled by your browser or device provider and is not stored by us.</p>
+      <ul>
+        <li>
+          <strong>Supabase — accounts, database, files and live collaboration</strong>
+          <ul>
+            <li><strong>Used for:</strong> Sign-up and login, your profile, bookmarks, history, notes, flashcards, quizzes and test attempts, feedback, queries, payments, and the Study Room (presence, whiteboard and chat).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Google — sign-in and fonts</strong>
+          <ul>
+            <li><strong>Used for:</strong> The optional “Sign in with Google” button and for loading the site's fonts.</li>
+            <li>If you choose Google sign-in, Google authenticates you and returns your basic profile and avatar; avatar images are served from Google's image host.</li>
+            <li>Font requests go directly to Google Fonts — no study data is sent to Google for fonts.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Groq — AI help and payment checks</strong>
+          <ul>
+            <li><strong>Used for:</strong> Answering doubts, explaining or simplifying solutions, the Ask Anything chatbot, AI-generated questions, and checking UPI payment details.</li>
+            <li><strong>Data shared:</strong> Your question, recent chat messages, the related official solution, text you paste or upload.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Google Gemini — AI Learn, Answer Checker and study tools</strong>
+          <ul>
+            <li><strong>Used for:</strong> The AI tutor and avatar, checking handwritten answers, and generating notes, flashcards, quizzes, practice papers and mock tests.</li>
+            <li><strong>Data shared:</strong> Your chat history and learning preferences, typed answers, photos of answer sheets and any attachments you provide.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Algolia — site search</strong>
+          <ul>
+            <li><strong>Used for:</strong> Finding chapters and questions from the search page, including alternative names and misspellings.</li>
+            <li><strong>Data shared:</strong> The search terms you type.</li>
+            <li>The index contains our own public NCERT material; if the service is unavailable, search runs locally in your browser instead.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>PostHog — product analytics</strong>
+          <ul>
+            <li><strong>Used for:</strong> Understanding which pages and features are used so we can improve them.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Reoon — email verification</strong>
+          <ul>
+            <li><strong>Used for:</strong> Checking that a signup email address is deliverable before an account is created.</li>
+            <li><strong>Data shared:</strong> Only the email address you enter at signup.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Hosting — Vercel</strong>
+          <ul>
+            <li><strong>Used for:</strong> Hosting the site and running its server functions.</li>
+            <li>They receive standard request information such as IP address and browser details.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Other browser and platform features</strong>
+          <ul>
+            <li>Google Search Console is used only for site verification — no user data.</li>
+            <li>The WhatsApp share button opens a prefilled message with the referral text and link you choose to share.</li>
+            <li>Voice search and Read Aloud use your browser's built-in speech APIs: microphone audio is handled by your browser or device provider and is not stored by us.</li>
+          </ul>
+        </li>
+      </ul>
 
       <h2>5. Cookies and Local Storage</h2>
       <p>We use cookies and browser local storage to remember your preferences (theme, session state) and to enforce guest usage limits. You can clear these at any time through your browser settings.</p>
