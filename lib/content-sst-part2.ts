@@ -148,7 +148,7 @@ export const SST_CHAPTERS: SstChapter[] = [
             "id": "bq2",
             "number": "BQ2",
             "isHard": false,
-            "text": "How does ocean water movement impact life and the environment?",
+            "text": "How does ocean water movement impact life and environment?",
             "answer": {
               "answerKey": "Waves shape coasts, tides affect coastal life and navigation, and currents redistribute heat and nutrients.",
               "schoolMethod": "Waves erode and deposit materials along coastlines, forming beaches, caves, arches and other landforms. Tides raise and lower sea levels, influencing fishing, harbour access and coastal habitats; tidal movements can also generate electricity. Ocean currents transport warm and cold water, redistribute heat, influence rainfall and coastal temperatures, and carry nutrients that support plankton and fish. Together, these movements shape marine ecosystems, climate, transport and coastal livelihoods."
@@ -209,143 +209,123 @@ export const SST_CHAPTERS: SstChapter[] = [
             "id": "it9",
             "number": "p. 4",
             "isHard": true,
-            "text": "Observe Fig. 1.3 and Fig. 1.4. Identify a wave’s crest and trough, and describe the sequence of erosional landforms shown, including the original headland.",
+            "text": "Observe Fig. 1.3 and note the crests (high peaks) and troughs (lower valleys).",
             "answer": {
               "answerKey": "A crest is a wave’s highest point and a trough its lowest point; wave erosion can develop cracks, caves, arches, stacks and stumps from a headland.",
               "schoolMethod": "In Fig. 1.3, the **crest** is the highest part of a wave and the **trough** is the lowest part between two crests. In Fig. 1.4, waves repeatedly attack weaknesses in a rocky headland. Cracks may widen into sea caves; continued erosion can cut through a headland to form an arch. When the arch roof collapses, an isolated sea stack remains. Further erosion and weathering may reduce the stack to a low stump. A headland is a piece of land that projects out into the sea. Beaches are depositional landforms, not part of this erosional sequence."
             },
             "parts": [
-              "What are the crests and troughs in a wave?",
-              "How do wave actions create the erosional landforms shown in Fig. 1.4?",
-              "What is the original headland?"
+              "Observe the various landforms formed by waves in Fig. 1.4 and note how wave action creates erosional features, such as sea cracks, caves, arches, sea stacks, and stumps. Also notice the original headland shown in the figure."
             ]
           },
           {
             "id": "it2",
             "number": "p. 5",
             "isHard": false,
-            "text": "Find the names of some famous sea beaches in India and locate them on a map of India.",
+            "text": "Find out the names of some famous sea beaches in our country and locate them on the map of India.",
             "answer": {
               "answerKey": "Examples include Marina Beach (Tamil Nadu), Puri Beach (Odisha), Kovalam (Kerala), Calangute (Goa), Juhu (Maharashtra) and Radhanagar Beach (Andaman and Nicobar Islands).",
               "schoolMethod": "On an outline map of India, mark and label a selection of well-known beaches. Examples are: Marina Beach—Chennai, Tamil Nadu; Puri Beach—Odisha; Kovalam—Kerala; Calangute or Baga—Goa; Juhu—Mumbai, Maharashtra; Radhanagar Beach—Swaraj Dweep, Andaman and Nicobar Islands; and Digha—West Bengal. We add a title, north arrow and a simple legend. The list is illustrative; any correctly located Indian sea beach is acceptable."
-            },
-            "parts": [
-              "Find names of famous sea beaches in India.",
-              "Locate and label the selected beaches on a map of India."
-            ]
+            }
           },
           {
             "id": "it3",
             "number": "p. 5",
             "isHard": false,
-            "text": "Observe Fig. 1.5 and describe the change in water level during high and low tides.",
+            "text": "Observe Fig. 1.5 and note the change in water level during high and low tides.",
             "answer": {
               "answerKey": "At high tide, seawater rises and covers more of the shore; at low tide, the sea level falls and exposes more of the shore.",
               "schoolMethod": "The diagram shows tidal water bulging on opposite sides of the Earth. At high tide, the sea reaches a higher level and advances farther over the coast. At low tide, the water level falls and the shoreline retreats, exposing parts of the seabed. The regular change is mainly caused by the gravitational pull of the Moon and, to a lesser extent, the Sun, together with the Earth–Moon system’s motion."
             },
             "parts": [
-              "Observe Fig. 1.5.",
-              "Describe how the water level changes during high tide.",
-              "Describe how the water level changes during low tide."
+              "Do you notice the oval layer around the Earth indicating water level?",
+              "Can you also see how the water level rises during high tide and falls during low tide?"
             ]
           },
           {
             "id": "it10",
             "number": "p. 7",
             "isHard": false,
-            "text": "Observe Fig. 1.7. How do high and low tides influence fishing activities?",
+            "text": "Observe how high and low tides help in fishing activities.",
             "answer": {
               "answerKey": "During high tide, many fish move closer to the shore in search of food and shelter, helping coastal fishing communities obtain a better catch.",
               "schoolMethod": "During high tide, rising water allows many fish to move closer to the shore in search of food and shelter. Fishers can use this movement and their knowledge of local tidal timings to plan fishing activities and may obtain a better catch. Tides also change the depth and accessibility of coastal waters, so fishers need to consider tidal conditions for safety. The figure’s main point is that high tides can bring fish nearer to the shore."
             },
             "parts": [
-              "Observe Fig. 1.7.",
-              "Explain how high tides influence fishing activities.",
-              "Explain how low tides influence fishing activities."
+              "During high tide, many fish move closer to the shore in search of food and shelter, enabling fishing communities to obtain a better catch."
             ]
           },
           {
             "id": "it4",
             "number": "p. 8",
             "isHard": false,
-            "text": "Observe the map of warm and cold ocean currents. Do these currents affect the temperature of nearby coastal regions?",
+            "text": "Observe the map carefully and note the movement patterns of cold and warm currents.",
             "answer": {
               "answerKey": "Yes. Warm currents generally raise nearby coastal temperatures, while cold currents generally lower them and may encourage fog.",
               "schoolMethod": "Warm currents transport water from lower latitudes and can make nearby coastal areas milder and warmer. The Gulf Stream, for example, helps keep parts of north-western Europe relatively mild. Cold currents carry water from higher latitudes and cool nearby coasts; the Labrador Current contributes to colder conditions and sea ice along parts of eastern Canada. Currents also influence humidity, fog, rainfall and marine productivity, although local climate is affected by several factors."
             },
             "parts": [
-              "Observe the map of warm and cold ocean currents.",
-              "Explain whether these currents affect the temperature of nearby coastal regions."
+              "Do you think these currents affect the temperature of nearby coastal regions?"
             ]
           },
           {
             "id": "it5",
             "number": "p. 8",
             "isHard": false,
-            "text": "Observe Fig. 1.9 and note the ocean currents along the coastline of India. What is the nature of these currents?",
+            "text": "Observe Fig. 1.9 and take a note on ocean currents along the coastline of India.",
             "answer": {
               "answerKey": "Currents in the northern Indian Ocean are strongly influenced by monsoon winds and reverse direction seasonally.",
               "schoolMethod": "The surface-current pattern around India changes with the monsoon. During the south-west monsoon, strong winds drive currents in a different direction from those during the north-east monsoon; therefore, the circulation in the Arabian Sea and Bay of Bengal shows a seasonal reversal. Currents also vary with the coastline, temperature, salinity and the wider Indian Ocean circulation. For the map activity, trace the arrows shown in Fig. 1.9 and label the currents as warm or cold only where the map or reliable atlas identifies them."
             },
             "parts": [
-              "Observe Fig. 1.9.",
-              "Identify the ocean currents shown along the coastline of India.",
-              "Describe the nature or direction of these currents."
+              "What is the nature of ocean currents?"
             ]
           },
           {
             "id": "it6",
             "number": "p. 9–10",
             "isHard": false,
-            "text": "The people of Simeulue were partly protected during the 2004 tsunami by local folklore. Find out whether similar traditional stories or practices related to natural disasters exist in your culture, and explain how traditional knowledge can help keep communities safe.",
+            "text": "Most deaths during the 2004 Indian Ocean tsunami occurred in Indonesia. However, the Island of Simeulue was largely spared from the disaster. Researchers suggest that this was partly because of local folklore, passed down through generations, that helped residents recognise the warning signs of a tsunami and respond quickly.",
             "answer": {
               "answerKey": "Traditional stories can preserve warnings such as unusual sea withdrawal, strong ground shaking or strange coastal behaviour and encourage people to move to higher ground.",
               "schoolMethod": "Model response: In many coastal communities, elders pass down stories about unusual natural signs and the need to move away from the shore when the sea suddenly withdraws or the ground shakes strongly. Such knowledge can alert people before official warnings reach them. It should complement, not replace, scientific alerts and evacuation instructions. Families should learn safe routes, practise evacuation and share reliable information with neighbours. We replace this example with a story or practice actually reported by elders in the community."
             },
             "parts": [
-              "Find out whether communities in India or elsewhere have traditions or stories that warn people about tsunamis or other coastal hazards.",
-              "Describe the tradition and explain how it can help people respond to danger."
+              "Talk to your elders and find out whether similar folk traditions or stories related to natural disasters exist in your culture.",
+              "Share these with your classmates and discuss how traditional knowledge can help communities stay safe."
             ]
           },
           {
             "id": "it7",
             "number": "p. 14",
             "isHard": false,
-            "text": "If you receive a tsunami or cyclone alert on your phone, what five steps should your family take to stay safe?",
+            "text": "If you receive a tsunami or cyclone alert on your phone right now, do you know the five steps your family should take to stay safe?",
             "answer": {
               "answerKey": "Follow official alerts, move to a safe place, take essential supplies, keep communication open and return only after the all-clear.",
               "schoolMethod": "1. We read the alert carefully and follow instructions from the district administration and disaster-management authorities.\n2. We move immediately to a designated cyclone shelter or to higher ground and inland areas for a tsunami; do not go to the beach to watch the waves.\n3. Carry an emergency kit containing drinking water, essential medicines, a torch, a charged phone, basic food and important documents in a waterproof pouch.\n4. Help children, older persons and people with disabilities, and keep family members informed through a planned contact method.\n5. Stay away from floodwater, damaged wires and the coast; return home only after authorities issue an official all-clear."
-            },
-            "parts": [
-              "State five practical steps your family should take after receiving a tsunami or cyclone alert on a phone."
-            ]
+            }
           },
           {
             "id": "it11",
             "number": "p. 16",
             "isHard": false,
-            "text": "Observe Fig. 1.20 and note the extent of India’s territorial sea in nautical miles.",
+            "text": "Observe Fig. 1.20 and note the extent of the territorial sea in nautical miles.",
             "answer": {
               "answerKey": "India’s territorial sea extends up to 12 nautical miles from its baseline.",
               "schoolMethod": "The territorial sea extends **12 nautical miles** from the legally defined baseline. Within this zone, India exercises sovereignty over the water, seabed, subsoil and airspace, subject to international law, including the right of innocent passage for foreign ships. Do not confuse it with the contiguous zone, which extends up to 24 nautical miles from the baseline, or the Exclusive Economic Zone, which extends up to 200 nautical miles."
-            },
-            "parts": [
-              "Observe Fig. 1.20.",
-              "Identify the extent of India’s territorial sea shown in nautical miles."
-            ]
+            }
           },
           {
             "id": "it8",
             "number": "p. 18",
             "isHard": false,
-            "text": "Find examples of countries that have disagreements over territorial sea waters or maritime areas.",
+            "text": "Maritime disputes are conflicts or disagreements between countries over territory, resources, or rights in naval areas such as oceans, seas, or coastal regions.",
             "answer": {
               "answerKey": "Examples include overlapping maritime claims involving China and the Philippines in the South China Sea and Greece and Türkiye in the Aegean region.",
               "schoolMethod": "Examples commonly discussed in geography are the overlapping maritime claims involving China and the Philippines in parts of the South China Sea, and disagreements between Greece and Türkiye concerning parts of the Aegean and eastern Mediterranean. Such disputes may concern islands, maritime boundaries, fishing grounds, seabed resources or navigation. Countries use diplomacy, bilateral agreements, arbitration and international law, including the United Nations Convention on the Law of the Sea (UNCLOS), to resolve disputes peacefully. The exact status of a dispute should be checked from a current, reliable source before a class presentation."
             },
             "parts": [
-              "Give examples of countries that have disagreements over territorial sea waters or other maritime areas.",
-              "Briefly identify the disputed area or issue and explain why maritime boundaries matter."
+              "Can you find out some countries that have conflicts over their territorial sea waters?"
             ]
           }
         ]

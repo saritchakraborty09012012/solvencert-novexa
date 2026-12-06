@@ -1,5 +1,5 @@
 // Book figures for question prompts — keyed by chapter code : section : question id
-export const QUESTION_FIGURES: Record<string, string> = {
+export const QUESTION_FIGURES: Record<string, string | string[]> = {
   '0907kv01:s5:q3': '/figs/kv-ch01-table1-3-rainfall.png',
   '0907kv01:s6:q1': '/figs/kv-ch01-fig1-3-weather.png',
   '0907kv02:s2:q1': '/figs/kv-ch02-table2-2-observation.png',
@@ -24,7 +24,7 @@ export const QUESTION_FIGURES: Record<string, string> = {
   '0907kv06:s5:q1': '/figs/kv-ch06-fig6-22.png',
   '0907kv06:s7:q1': '/figs/kv-ch06-fig6-11-repairs.png',
   '0908ch01:sec3:it1': '/figs/sst2-ch01-fig1-2-oceanfloor.png',
-  '0908ch01:sec3:it9': '/figs/sst2-ch01-fig1-3-waves.png',
+  '0908ch01:sec3:it9': ['/figs/sst2-ch01-fig1-3-waves.png', '/figs/sst2-ch01-fig1-4-landforms.png'],
   '0908ch01:sec3:it10': '/figs/sst2-ch01-fig1-7-fishing.png',
   '0908ch01:sec3:it5': '/figs/sst2-ch01-fig1-9-currents.png',
   '0908ch01:sec3:it11': '/figs/sst2-ch01-fig1-20-zones.png',

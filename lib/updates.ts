@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'sst2-ch01-prompts-and-figures-fixed',
+    date: '2026-12-06',
+    type: 'content',
+    title: 'SST II Ch 1: In-text Qs & Figures',
+    summary: 'In-text questions on textbook pp. 3–18 now match the book; diagrams re-extracted, Fig. 1.4 added.',
+    body: 'Social Science Part II, Chapter 1 (Oceans and Life): the in-text questions on textbook pp. 3–18 now use the printed wording and sub-questions. The p. 4 question shows both Fig. 1.3 and Fig. 1.4. Ocean-floor, fishing and maritime-zone diagrams and both ocean-current maps were re-extracted from the textbook PDF for clarity. Big Question 2 also matches the book now.',
+    href: '/class-9/sst/sst-part-2/0908ch01/oceans-and-life',
+    hrefLabel: 'Open Chapter',
+    partTwo: true,
+  },
+  {
     id: 'ai-chat-history-saved',
     date: '2026-11-24',
     type: 'feature',
