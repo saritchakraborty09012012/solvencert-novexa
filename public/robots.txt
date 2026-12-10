@@ -13,6 +13,9 @@
 User-agent: *
 Allow: /
 
+# Public ratings summary (linked from the footer)
+Allow: /ratings
+
 # Block API routes from indexing
 Disallow: /api/
 

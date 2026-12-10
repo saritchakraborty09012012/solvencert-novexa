@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Star, X } from 'lucide-react';
+import { ArrowUpRight, Star, X } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { submitFeedback, type FeedbackSource } from '@/lib/feedback';
+import { useFeedbackStats } from '@/lib/feedbackStats';
+import RatingStars from '@/components/features/RatingStars';
 import { cn } from '@/utils/helpers';
 import toast from 'react-hot-toast';
 import Link from 'next/link';
@@ -177,6 +179,35 @@ export function FeedbackStars() {
         <FeedbackModal initialRating={modalRating} onClose={() => setModalRating(undefined)} />
       )}
     </>
+  );
+}
+
+/**
+ * Footer rating summary — average, stars and submission count, wired to the
+ * public /ratings page. Values come from the cached feedback aggregate.
+ */
+export function FeedbackSummary() {
+  const stats = useFeedbackStats();
+
+  return (
+    <Link
+      href="/ratings"
+      title="See the full ratings breakdown"
+      className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text-primary)]"
+    >
+      {stats ? (
+        <>
+          <span className="font-semibold text-[var(--text-secondary)]">
+            {stats.average.toFixed(2)}
+          </span>
+          <RatingStars value={stats.average} size={12} />
+          <span>· {stats.total} ratings</span>
+        </>
+      ) : (
+        <span>Ratings</span>
+      )}
+      <ArrowUpRight size={11} className="opacity-60" />
+    </Link>
   );
 }
 

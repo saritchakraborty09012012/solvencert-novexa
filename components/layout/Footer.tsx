@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Instagram, Youtube, Mail } from 'lucide-react';
 import { BrandLogo, NovexaLogo } from '@/components/ui/Logo';
 import { useAuthStore } from '@/store/authStore';
-import { FeedbackStars } from '@/components/features/FeedbackWidget';
+import { FeedbackStars, FeedbackSummary } from '@/components/features/FeedbackWidget';
 
 export default function Footer() {
   const user = useAuthStore(s => s.user);
@@ -65,7 +65,10 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
           <p>© {new Date().getFullYear()} SolveNCERT for CBSE. All rights reserved.</p>
-          {mounted && user && <FeedbackStars />}
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            {mounted && user && <FeedbackStars />}
+            <FeedbackSummary />
+          </div>
           <div className="flex items-center gap-2">
             <span>Powered by</span>
             <NovexaLogo size={20} withText />
