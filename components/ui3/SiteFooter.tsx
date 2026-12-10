@@ -1,9 +1,12 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { Heart, Mail } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SolveNCERTLogo, NovexaLogo } from '@/components/ui/Logo'
+import { FeedbackStars, FeedbackSummary } from '@/components/features/FeedbackWidget'
+import { useAuthStore } from '@/store/authStore'
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -58,6 +61,10 @@ const SOCIALS: Social[] = [
 ]
 
 export function SiteFooter() {
+  const user = useAuthStore((s) => s.user)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
+
   return (
     <footer className="border-t border-border bg-card/40">
       <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
@@ -115,6 +122,10 @@ export function SiteFooter() {
           <p className="text-[11px] text-muted-foreground">
             © {new Date().getFullYear()} SolveNCERT for CBSE. All rights reserved.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            {mounted && user && <FeedbackStars />}
+            <FeedbackSummary />
+          </div>
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             Made with <Heart className="size-3 fill-primary text-primary" /> for students
           </p>
