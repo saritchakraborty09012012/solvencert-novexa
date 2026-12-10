@@ -25,7 +25,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-export type UpdateType = 'feature' | 'content' | 'fix' | 'release' | 'notice';
+export type UpdateType = 'feature' | 'content' | 'fix' | 'release';
 
 export interface UpdateEntry {
   /** Stable unique id. Changing it makes the popup appear again — use a new id for a new update. */
@@ -48,11 +48,6 @@ export interface UpdateEntry {
   hrefLabel?: string;
   /** Mark Part II books so the UI can show a Part II tag. */
   partTwo?: boolean;
-  /**
-   * Only show this update to signed-in users. Guests skip it entirely (the
-   * account-specific notices about plans, retention or billing belong here).
-   */
-  signedInOnly?: boolean;
 }
 
 export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
@@ -60,20 +55,10 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
   content: 'New content',
   fix: 'Correction',
   release: 'Release',
-  notice: 'Important',
 };
 
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
-  {
-    id: 'free-history-retention-15-days',
-    date: '2026-12-10',
-    type: 'notice',
-    title: 'History retention on Free plan is changing',
-    summary: 'From 24 December 2026, Free plan history will be kept for 15 days instead of 30. You can adjust your retention in Settings.',
-    body: 'This helps us keep SolveNCERT free and fast for everyone. Questions? Write to nde.noirdemons@atomicmail.io.',
-    signedInOnly: true,
-  },
   {
     id: 'sst2-ch01-prompts-and-figures-fixed',
     date: '2026-12-06',

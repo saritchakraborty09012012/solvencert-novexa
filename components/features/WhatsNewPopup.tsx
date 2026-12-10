@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   Check,
-  Megaphone,
   Rocket,
   Sparkles,
   Wrench,
@@ -61,16 +60,7 @@ const TYPE_ICON: Record<UpdateType, LucideIcon> = {
   content: BookOpen,
   fix: Wrench,
   release: Rocket,
-  notice: Megaphone,
 };
-
-/** Local calendar day as `YYYY-MM-DD` (client-only render). */
-function todayISO(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
-    now.getDate(),
-  ).padStart(2, '0')}`;
-}
 
 interface GuestSince {
   date: string;
@@ -212,12 +202,7 @@ function guestPending(seen: Set<string>, since: GuestSince): UpdateEntry[] {
   // Watermark: never re-show anything at or older than the newest seen update,
   // even if it was never individually dismissed.
   const watermark = newestSeenIndex(seen);
-  return newer.filter(
-    (update) =>
-      !update.signedInOnly &&
-      UPDATES.indexOf(update) < watermark &&
-      !seen.has(update.id),
-  );
+  return newer.filter((update) => UPDATES.indexOf(update) < watermark && !seen.has(update.id));
 }
 
 export default function WhatsNewPopup() {
@@ -373,11 +358,10 @@ export default function WhatsNewPopup() {
   if (!open || !current) return null;
 
   const Icon = TYPE_ICON[current.type];
-  const isNotice = current.type === 'notice';
   const hasNext = index + 1 < queue.length;
   const settingsLink = current.href?.startsWith('/settings') ?? false;
   const showLink = !!current.href && !(isGuest && settingsLink);
-  const actionLabel = isNotice ? 'Got it' : hasNext ? 'Next update' : 'Got it';
+  const actionLabel = hasNext ? 'Next update' : 'Got it';
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -392,18 +376,10 @@ export default function WhatsNewPopup() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="whats-new-title"
-        className={`relative w-full max-w-md max-h-[90vh] flex flex-col bg-[var(--surface-0)] rounded-t-2xl sm:rounded-2xl shadow-soft-xl border animate-scale-in overflow-hidden ${
-          isNotice ? 'border-rose-500/40 ring-1 ring-rose-500/15' : 'border-[var(--border)]'
-        }`}
+        className="relative w-full max-w-md max-h-[90vh] flex flex-col bg-[var(--surface-0)] rounded-t-2xl sm:rounded-2xl shadow-soft-xl border border-[var(--border)] animate-scale-in overflow-hidden"
       >
-        {/* Top accent: red for important notices, brand blue otherwise. */}
-        <div
-          className={`h-1 flex-shrink-0 ${
-            isNotice
-              ? 'bg-gradient-to-r from-rose-600 via-red-500 to-orange-500'
-              : 'bg-gradient-to-r from-blue-500 via-blue-400 to-indigo-500'
-          }`}
-        />
+        {/* Same top accent as the site's other popups (AuthModal). */}
+        <div className="h-1 bg-gradient-to-r from-blue-500 via-blue-400 to-indigo-500 flex-shrink-0" />
 
         <button
           type="button"
@@ -418,29 +394,19 @@ export default function WhatsNewPopup() {
           {/* Header — same pattern as GuestOnboardingPopups / AuthModal */}
           <div className="flex items-center gap-3 mb-4">
             <span
-              className={`grid size-10 place-items-center rounded-xl text-white flex-shrink-0 ${
-                isNotice ? 'bg-gradient-to-br from-rose-600 to-red-600' : ''
-              }`}
-              style={isNotice ? undefined : { background: 'var(--brand-primary)' }}
+              className="grid size-10 place-items-center rounded-xl text-white flex-shrink-0"
+              style={{ background: 'var(--brand-primary)' }}
             >
               <Icon size={18} />
             </span>
             <div className="min-w-0">
-              <h2
-                id="whats-new-title"
-                className={`text-lg font-display font-bold leading-tight pr-8 ${
-                  isNotice ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--text-primary)]'
-                }`}
-              >
-                {isNotice ? 'Important update' : "What's New"}
+              <h2 id="whats-new-title" className="text-lg font-display font-bold text-[var(--text-primary)] leading-tight pr-8">
+                What&apos;s New
               </h2>
-              {/* Small date: for notices it is the day the popup is shown. */}
               <p className="text-xs text-[var(--text-muted)]">
-                {isNotice
-                  ? `Free plan · ${formatUpdateDate(todayISO())}`
-                  : queue.length > 1
-                    ? `Update ${index + 1} of ${queue.length} · ${formatUpdateDate(current.date)}`
-                    : `Updated ${formatUpdateDate(current.date)}`}
+                {queue.length > 1
+                  ? `Update ${index + 1} of ${queue.length} · ${formatUpdateDate(current.date)}`
+                  : `Updated ${formatUpdateDate(current.date)}`}
               </p>
             </div>
           </div>
@@ -450,11 +416,6 @@ export default function WhatsNewPopup() {
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] mt-1">
             {current.summary}
           </p>
-          {isNotice && current.body && (
-            <p className="text-[13px] leading-relaxed text-[var(--text-muted)] mt-2">
-              {current.body}
-            </p>
-          )}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <UpdateTypeBadge type={current.type} />
@@ -480,21 +441,7 @@ export default function WhatsNewPopup() {
               {current.hrefLabel || 'View'} <ArrowRight size={16} />
             </Link>
           ) : (
-            <button
-              type="button"
-              onClick={next}
-              className="btn-primary w-full justify-center"
-              style={
-                isNotice
-                  ? {
-                      background: 'linear-gradient(180deg, #e11d48 0%, #b91c1c 100%)',
-                      color: '#fff',
-                      boxShadow:
-                        'inset 0 1px 0 rgba(255,255,255,0.3), 0 10px 26px rgba(190,18,60,0.35)',
-                    }
-                  : undefined
-              }
-            >
+            <button type="button" onClick={next} className="btn-primary w-full justify-center">
               {actionLabel} <Check size={16} />
             </button>
           )}
@@ -513,7 +460,7 @@ export default function WhatsNewPopup() {
                 <span />
               )}
 
-              {showLink ? (
+              {showLink && (
                 <button
                   type="button"
                   onClick={next}
@@ -521,23 +468,14 @@ export default function WhatsNewPopup() {
                 >
                   {actionLabel}
                 </button>
-              ) : isNotice ? (
-                <Link
-                  href="/privacy"
-                  onClick={openLink}
-                  className="text-xs font-semibold text-rose-600/80 hover:text-rose-600 dark:text-rose-400/80 dark:hover:text-rose-400 transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              ) : null}
+              )}
             </div>
           )}
         </div>
       </div>
 
-      {/* Sparkler fountain + pyrotechnics for normal updates only — an
-          important notice should not look celebratory. */}
-      {!isNotice && <WhatsNewPyro />}
+      {/* Sparkler fountain + pyrotechnics around the popup (popup only). */}
+      <WhatsNewPyro />
     </div>
   );
 }
