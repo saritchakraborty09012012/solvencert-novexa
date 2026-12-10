@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, BookOpen, Wrench, Rocket, type LucideIcon } from 'lucide-react';
+import { Sparkles, BookOpen, Wrench, Rocket, Megaphone, type LucideIcon } from 'lucide-react';
 import { UPDATE_TYPE_LABEL, type UpdateType } from '@/lib/updates';
 import { cn } from '@/utils/helpers';
 
@@ -23,6 +23,10 @@ const STYLES: Record<UpdateType, { tone: string; Icon: LucideIcon }> = {
   release: {
     tone: 'bg-violet-500/10 text-violet-600 dark:text-violet-300 border-violet-500/25',
     Icon: Rocket,
+  },
+  notice: {
+    tone: 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border-rose-500/30',
+    Icon: Megaphone,
   },
 };
 
