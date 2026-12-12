@@ -26,6 +26,14 @@ Disallow: /settings
 Disallow: /study-room
 Disallow: /history
 
+# AI tools & result analysis
+# Every quiz, mock test and checked answer returns a full AI analysis: score,
+# accuracy, time, topic-wise strengths and weaknesses, difficulty-wise
+# performance, recommended revision and improvement trends across attempts.
+#   https://solvencert-novexa.vercel.app/quizzes
+#   https://solvencert-novexa.vercel.app/quizzes/analytics
+#   https://solvencert-novexa.vercel.app/answer-checker
+
 # Sitemaps
 Sitemap: https://solvencert-novexa.vercel.app/sitemap.xml
 

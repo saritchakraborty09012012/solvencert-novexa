@@ -39,6 +39,19 @@ AI is there for when reading a static answer isn't enough:
 
 > Core answers are human-verified; AI is used only as an extra learning companion.
 
+## 📊 AI Result Analysis
+
+Every quiz, mock test and checked answer comes back as a full AI analysis, not just a score:
+- **Instant report card** on every submission: score %, performance rating, accuracy, correct / incorrect / skipped counts, time taken, and a question-wise review.
+- **Strengths & weaknesses, named**: topic-wise accuracy shows exactly what you have mastered and what is quietly costing you marks, with your most frequent mistakes called out.
+- **Difficulty-wise performance**: see how you do on easy vs hard questions, so you know whether it is speed or depth holding you back.
+- **Recommended revision**: weak topics become a prioritised revision list the moment the test ends.
+- **Trend analytics**: score, accuracy and speed tracked across every attempt on the Analytics page, so improvement (or a slump) is visible at a glance.
+- **Board-examiner answer checking**: the Answer Checker marks your written answers, underlines the exact lines that lost marks, explains why, and can rewrite the answer for full marks.
+- **From analysis to action**: insights feed back into practice, notes and flashcards, so every attempt ends with a next step instead of a number.
+
+> The result is not "you scored 72%" — it is "you scored 72%, these two topics cost you 18 marks, and this is what to revise tonight."
+
 ## 👥 More Ways to Learn
 - **Study Room** — invite friends and collaborate in real time, chat, highlights & notes
 - **Guest Access** — read 2 free solution views, then a free signup unlocks everything
@@ -60,6 +73,10 @@ This platform was created after seeing the **critical situation of Class 9 stude
 - Kaushal Vikas: https://solvencert-novexa.vercel.app/class-9/kaushal-vikas/kaushal-vikas
 - Ask Anything: https://solvencert-novexa.vercel.app/ask-anything
 - Search: https://solvencert-novexa.vercel.app/search
+- Quizzes: https://solvencert-novexa.vercel.app/quizzes
+- Quiz Analytics: https://solvencert-novexa.vercel.app/quizzes/analytics
+- Answer Checker: https://solvencert-novexa.vercel.app/answer-checker
+- Ratings: https://solvencert-novexa.vercel.app/ratings
 
 ## 🏗 Built By
 NOVEXA — Now NDe · NoirDemons. A student-led tech company from Bokaro Steel City, Jharkhand, India.
