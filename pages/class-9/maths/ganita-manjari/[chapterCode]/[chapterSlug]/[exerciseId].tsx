@@ -8,36 +8,52 @@ import QuestionNav from '@/components/features/QuestionNav';
 import AuthModal from '@/components/auth/AuthModal';
 import { MATHS_SOURCE_CHAPTERS } from '@/lib/content-maths-source';
 import { MATHS_PART2_CHAPTERS } from '@/lib/content-maths-part2';
+import {
+  ExerciseQuestions,
+  part2ToGm,
+  type GmChapter,
+  type GmChapterMeta,
+  type GmExercise,
+  type GmQuestion,
+} from '@/components/features/GmQuestions';
 import { useAuthStore } from '@/store/authStore';
 import { hasReachedGuestLimit, incrementSolutionView } from '@/lib/guestLimits';
 import { cn, getSubjectBackground } from '@/utils/helpers';
-import { htmlToPdf } from '@/lib/pdf';
-import {
-  ALL_GM_CHAPTERS,
-  ExerciseQuestions,
-  PART2_FIRST,
-  part2ToGm,
-  type GmChapter,
-  type GmExercise,
-  type GmQuestion,
-} from '../[chapterSlug]';
 
-interface PageProps { chapterCode: string; chapterSlug: string; exerciseId: string; }
+type ChapterMeta = Pick<GmChapter, 'code' | 'slug' | 'title' | 'number'>;
+
+interface PageProps {
+  chapterCode: string;
+  chapterSlug: string;
+  exerciseId: string;
+  chapter: ChapterMeta | null;
+  exercise: GmExercise | null;
+  exerciseTabs: { id: string; title: string }[];
+  allChapters: GmChapterMeta[];
+  part2First: number;
+}
 
 /**
  * Single-exercise page for Ganita Manjari: /{chapterCode}/{chapterSlug}/{exerciseId}
  * Renders only the requested exercise (plus chapter sidebar + intro) so every
  * exercise is its own crawlable, linkable page. The chapter page itself is
  * untouched and keeps its all-exercises view.
+ *
+ * Data is resolved in getStaticProps (server-side) and only the requested
+ * exercise is serialized — the full Part I/II datasets never reach the client
+ * bundle, which previously added a ~1.5 MB JS chunk to every exercise page.
  */
-export default function MathsExercisePage({ chapterCode, chapterSlug, exerciseId }: PageProps) {
-  const srcChapter = MATHS_SOURCE_CHAPTERS.find(c => c.code === chapterCode && c.slug === chapterSlug);
-  const p2Source = srcChapter ? undefined : MATHS_PART2_CHAPTERS.find(c => c.code === chapterCode && c.slug === chapterSlug);
-  const chapter: GmChapter | undefined = srcChapter
-    ? { code: srcChapter.code, slug: srcChapter.slug, title: srcChapter.title, number: srcChapter.number, exercises: srcChapter.exercises as unknown as GmExercise[] }
-    : (p2Source ? part2ToGm(p2Source) : undefined);
+export default function MathsExercisePage({
+  chapterCode,
+  chapterSlug,
+  exerciseId,
+  chapter,
+  exercise,
+  exerciseTabs,
+  allChapters: ALL_GM_CHAPTERS,
+  part2First: PART2_FIRST,
+}: PageProps) {
   const bookLabel = chapter ? (chapter.number >= PART2_FIRST ? 'Part II' : 'Part I') : 'Part I';
-  const exercise = chapter?.exercises.find(e => e.id === exerciseId);
 
   const [guestBlocked, setGuestBlocked] = useState(false);
   const [authModal, setAuthModal] = useState<'login' | 'signup' | null>(null);
@@ -178,12 +194,12 @@ export default function MathsExercisePage({ chapterCode, chapterSlug, exerciseId
             </div>
 
             {/* Exercise tabs — same tabs as the chapter page, each one its own page */}
-            {chapter.exercises.length > 1 && (
+            {exerciseTabs.length > 1 && (
               <div className="mb-3">
                 <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Jump to:</span>
                 <div className="section-nav mt-2">
                   <Link href={chapterUrl} className="method-tab section-nav-button text-xs method-tab-inactive">All Exercises</Link>
-                  {chapter.exercises.map(ex => (
+                  {exerciseTabs.map(ex => (
                     <Link key={ex.id} href={`${chapterUrl}/${ex.id}`}
                       className={cn('method-tab section-nav-button text-xs', ex.id === exerciseId ? 'method-tab-active' : 'method-tab-inactive')}>{ex.title}</Link>
                   ))}
@@ -243,11 +259,54 @@ export default function MathsExercisePage({ chapterCode, chapterSlug, exerciseId
   );
 }
 
+// Pre-render every exercise at build time so the first visitor after a deploy
+// never pays the on-demand generation cost (fallback: blocking still covers
+// any path not listed here).
 export const getStaticPaths: GetStaticPaths = async () => ({
-  paths: [],
+  paths: [
+    ...MATHS_SOURCE_CHAPTERS.flatMap(ch =>
+      ch.exercises.map(ex => ({ params: { chapterCode: ch.code, chapterSlug: ch.slug, exerciseId: ex.id } }))),
+    ...MATHS_PART2_CHAPTERS.flatMap(ch =>
+      ch.exercises.map(ex => ({ params: { chapterCode: ch.code, chapterSlug: ch.slug, exerciseId: ex.id } }))),
+  ],
   fallback: 'blocking'
 });
 
-export const getStaticProps: GetStaticProps = async ({ params }) => ({
-  props: params || {}, revalidate: 3600
-});
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+  const chapterCode = String(params?.chapterCode ?? '');
+  const chapterSlug = String(params?.chapterSlug ?? '');
+  const exerciseId = String(params?.exerciseId ?? '');
+
+  const srcChapter = MATHS_SOURCE_CHAPTERS.find(c => c.code === chapterCode && c.slug === chapterSlug);
+  const p2Source = srcChapter ? undefined : MATHS_PART2_CHAPTERS.find(c => c.code === chapterCode && c.slug === chapterSlug);
+  const gmChapter: GmChapter | null = srcChapter
+    ? { code: srcChapter.code, slug: srcChapter.slug, title: srcChapter.title, number: srcChapter.number, exercises: srcChapter.exercises as unknown as GmExercise[] }
+    : (p2Source ? part2ToGm(p2Source) : null);
+
+  // JSON round-trip drops `undefined` fields (e.g. instruction/page on Part II
+  // questions), which getStaticProps serialization rejects.
+  const rawExercise = gmChapter?.exercises.find(e => e.id === exerciseId) ?? null;
+  const exercise: GmExercise | null = rawExercise ? JSON.parse(JSON.stringify(rawExercise)) : null;
+  const chapter: ChapterMeta | null = gmChapter
+    ? { code: gmChapter.code, slug: gmChapter.slug, title: gmChapter.title, number: gmChapter.number }
+    : null;
+  const exerciseTabs = gmChapter ? gmChapter.exercises.map(ex => ({ id: ex.id, title: ex.title })) : [];
+  const allChapters: GmChapterMeta[] = [
+    ...MATHS_SOURCE_CHAPTERS.map(ch => ({ code: ch.code, slug: ch.slug, title: ch.title, number: ch.number, part: 1 as const })),
+    ...MATHS_PART2_CHAPTERS.map(ch => ({ code: ch.code, slug: ch.slug, title: ch.title, number: ch.number, part: 2 as const })),
+  ];
+
+  return {
+    props: {
+      chapterCode,
+      chapterSlug,
+      exerciseId,
+      chapter,
+      exercise,
+      exerciseTabs,
+      allChapters,
+      part2First: MATHS_PART2_CHAPTERS[0]?.number ?? 9999,
+    },
+    revalidate: 3600,
+  };
+};

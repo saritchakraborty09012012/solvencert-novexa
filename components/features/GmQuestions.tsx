@@ -1,0 +1,413 @@
+import React, { useState, useRef } from 'react';
+import { BookOpen, Copy, Check, KeyRound, Loader2, Lightbulb, Baby, X } from 'lucide-react';
+import ReadAloud from '@/components/features/ReadAloud';
+import AIFollowUp from '@/components/features/AIFollowUp';
+import GuestPaywall from '@/components/features/GuestPaywall';
+import BookmarkButton from '@/components/features/BookmarkButton';
+import ThumbsRating from '@/components/features/ThumbsRating';
+import ReportFlag from '@/components/features/ReportFlag';
+import MathRenderer from '@/components/features/MathRenderer';
+import { cn } from '@/utils/helpers';
+import type { MathsSourceQuestion } from '@/lib/content-maths-source';
+import type { Chapter } from '@/lib/content';
+
+function CopyBtn({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  async function go() {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+  return (
+    <button onClick={go} className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-all',
+      copied ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>
+      {copied ? <Check size={11} /> : <Copy size={11} />}
+      <span>{copied ? 'Copied' : 'Copy'}</span>
+    </button>
+  );
+}
+
+// ── Part II adapter ─────────────────────────────────────────────────────────
+// Part II content lives as the standard Chapter shape (markdown + $math$). The
+// page above renders Part I's notebook HTML, so Part II questions carry an
+// optional `md` payload that NotebookQuestion renders through MathRenderer.
+export type GmQuestion = MathsSourceQuestion & {
+  md?: { text: string; school: string };
+  instruction?: string;
+  boxHeading?: string;
+  page?: number;
+  figure?: { svg: string; caption?: string };
+  /** Disclaimer note tag rendered under the School Level Solution. */
+  solNote?: string;
+};
+export interface GmExercise { id: string; title: string; introHtml: string; questions: GmQuestion[]; }
+export interface GmChapter { code: string; slug: string; title: string; number: number; exercises: GmExercise[]; }
+export interface GmChapterMeta { code: string; slug: string; title: string; number: number; part: 1 | 2 }
+
+function escapeHtml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Put (i)/(ii)/(a)/(b)-style subpoints on their own lines so they render as a
+// point-wise list instead of one long paragraph. Only split after a sentence
+// boundary (. ; : ? !) or a newline so inline references like "answers to (a)
+// and (b) now?" stay untouched. Applied to question text only (never to answer
+// keys / solutions). Idempotent: markers already at a line start are skipped.
+function splitSubpoints(text: string): string {
+  return text.replace(/(^|[.;:?!]\s|\n)(\((?:iv|iii|ii|i|v|[a-h])\))\s+/g, (_m, pre: string, mark: string) =>
+    (pre === '' || pre === '\n' ? `${pre}${mark} ` : `${pre.trimEnd()}\n${mark} `));
+}
+
+export function part2ToGm(chapter: Chapter): GmChapter {
+  return {
+    code: chapter.code, slug: chapter.slug, title: chapter.title, number: chapter.number,
+    exercises: chapter.exercises.map(ex => ({
+      id: ex.id, title: ex.title, introHtml: '',
+      questions: ex.questions.map(q => {
+        const text = splitSubpoints(q.text);
+        return {
+          id: q.id,
+          number: q.number,
+          head: `<div class="qnum">${escapeHtml(q.number)}</div><div class="qtext">${escapeHtml(text)}</div>`,
+          body: '',
+          plainText: `${text}\n\n${q.answer.schoolMethod}`,
+          answerKey: q.answer.answerKey,
+          instruction: q.instruction,
+          boxHeading: q.boxHeading,
+          figure: q.figure,
+          page: q.page,
+          solNote: q.solNote,
+          md: { text, school: q.answer.schoolMethod },
+        } as GmQuestion;
+      }),
+    })),
+  };
+}
+
+export function questionText(q: GmQuestion): string {
+  return q.md ? q.md.text : q.plainText;
+}
+
+// SVG diagrams for Chapter 5 solutions whose reasoning depends on a circle,
+// chord, or cyclic quadrilateral. Each diagram is drawn to match the
+// question's own labels and numbers. The two textbook figures that need
+// construction detail (Fig. 5.15 and Fig. 5.26) remain in their original
+// screenshot form; everything else is an SVG sketch here.
+function chapterFiveDiagram(exerciseId: string, number: string): string {
+  const key = `${exerciseId}:${number.replace(/\u2605/g, '')}`;
+  // NOTE: the cream background lives on the wrapper div, NOT on the <svg>,
+  // because ganita-notebook.css forces `background: var(--diagram-bg)
+  // !important` on any svg whose inline style contains "background" — in
+  // dark mode that would erase the light backdrop these navy/red/gold
+  // strokes are drawn for. The wrapper keeps full contrast in every theme.
+  const circle = (inner: string, caption: string) => `<div style="margin:12px auto 16px;max-width:440px;overflow-x:auto;background:#fffdf3;border:1px solid #d8cfb5;border-radius:8px;padding:6px"><svg viewBox="0 0 420 230" role="img" aria-label="${caption}" style="display:block;width:100%;height:auto;font-family:serif" xmlns="http://www.w3.org/2000/svg"><circle cx="210" cy="112" r="82" fill="none" stroke="#213575" stroke-width="3"/>${inner}</svg><div style="text-align:center;font-size:13px;color:#64748b">${caption}</div></div>`;
+  const chord = (top = false) => circle(`<line x1="145" y1="${top ? 72 : 152}" x2="275" y2="${top ? 72 : 152}" stroke="#b3372c" stroke-width="3"/><line x1="210" y1="112" x2="145" y2="${top ? 72 : 152}" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="275" y2="${top ? 72 : 152}" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="210" y2="${top ? 72 : 152}" stroke="#c99a3f" stroke-dasharray="5 4" stroke-width="2"/><circle cx="210" cy="112" r="4" fill="#c99a3f"/><text x="199" y="108" font-size="16">O</text><text x="132" y="${top ? 68 : 170}" font-size="16">A</text><text x="278" y="${top ? 68 : 170}" font-size="16">B</text><text x="216" y="${top ? 68 : 170}" font-size="16">M</text>`, 'Circle chord and perpendicular from centre');
+  const cyclic = (label = 'A B C D') => circle(`<polygon points="210,32 286,88 250,188 134,164" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><text x="204" y="26" font-size="16">${label.split(' ')[0]}</text><text x="292" y="88" font-size="16">${label.split(' ')[1]}</text><text x="250" y="207" font-size="16">${label.split(' ')[2]}</text><text x="116" y="171" font-size="16">${label.split(' ')[3]}</text>`, 'Cyclic quadrilateral inscribed in a circle');
+  // Right triangle O–M–A: OM is the perpendicular distance, OA the radius.
+  const rightTri = (d: string, r: string, half: string, caption: string) => circle(`<line x1="210" y1="112" x2="130" y2="112" stroke="#b3372c" stroke-width="3"/><line x1="130" y1="112" x2="130" y2="55" stroke="#c99a3f" stroke-width="3"/><line x1="210" y1="112" x2="130" y2="55" stroke="#213575" stroke-width="2.5"/><path d="M130 101h11v11" fill="none" stroke="#213575"/><circle cx="210" cy="112" r="4" fill="#213575"/><text x="216" y="109" font-size="16">O</text><text x="112" y="116" font-size="16">M</text><text x="112" y="49" font-size="16">A</text><text x="143" y="105" font-size="14">${d}</text><text x="164" y="74" font-size="14">${r}</text><text x="150" y="128" font-size="14">${half}</text>`, caption);
+  // Theorem 6: two equal chords and their (equal) perpendicular distances.
+  const theorem6 = (caption: string) => circle(`<line x1="145" y1="72" x2="275" y2="72" stroke="#b3372c" stroke-width="3"/><line x1="145" y1="152" x2="275" y2="152" stroke="#c99a3f" stroke-width="3"/><line x1="210" y1="112" x2="210" y2="72" stroke="#213575" stroke-dasharray="5 4" stroke-width="2"/><line x1="210" y1="112" x2="210" y2="152" stroke="#213575" stroke-dasharray="5 4" stroke-width="2"/><path d="M199 61h11v11" fill="none" stroke="#213575"/><path d="M199 141h11v11" fill="none" stroke="#213575"/><path d="M202 92h16" stroke="#213575" stroke-width="2"/><path d="M202 132h16" stroke="#213575" stroke-width="2"/><circle cx="210" cy="112" r="4" fill="#213575"/><text x="199" y="108" font-size="16">O</text><text x="132" y="68" font-size="16">A</text><text x="278" y="68" font-size="16">B</text><text x="132" y="170" font-size="16">C</text><text x="278" y="170" font-size="16">D</text><text x="216" y="68" font-size="14">M</text><text x="216" y="170" font-size="14">N</text>`, caption);
+  const diagrams: Record<string, string> = {
+    'ex5.1:4': circle(`<line x1="128" y1="112" x2="292" y2="112" stroke="#b3372c" stroke-width="3"/><circle cx="210" cy="112" r="4" fill="#213575"/><text x="118" y="108" font-size="16">A</text><text x="296" y="108" font-size="16">B</text><text x="214" y="108" font-size="16">O</text>`, 'The least-radius circle has AB as its diameter'),
+    'ex5.2:1': chord(), 'ex5.2:2': circle(`<line x1="210" y1="112" x2="147" y2="64" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="274" y2="64" stroke="#213575" stroke-width="2"/><line x1="147" y1="64" x2="274" y2="64" stroke="#b3372c" stroke-width="3"/><line x1="210" y1="112" x2="146" y2="160" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="274" y2="160" stroke="#213575" stroke-width="2"/><line x1="146" y1="160" x2="274" y2="160" stroke="#b3372c" stroke-width="3"/><text x="137" y="60">A</text><text x="278" y="60">B</text><text x="137" y="176">C</text><text x="278" y="176">D</text><text x="215" y="109">O</text>`, 'Two isosceles triangles formed by equal chords'),
+    'ex5.3:1': circle(`<line x1="145" y1="152" x2="275" y2="152" stroke="#b3372c" stroke-width="3"/><line x1="210" y1="112" x2="145" y2="152" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="275" y2="152" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="210" y2="152" stroke="#c99a3f" stroke-dasharray="5 4" stroke-width="2"/><path d="M199 141h11v11" fill="none" stroke="#213575"/><circle cx="210" cy="112" r="4" fill="#c99a3f"/><text x="199" y="108" font-size="16">C</text><text x="132" y="170" font-size="16">A</text><text x="278" y="170" font-size="16">B</text><text x="216" y="170" font-size="16">M</text>`, 'Perpendicular from centre C bisects chord AB at M'),
+    'ex5.3:2': circle(`<polygon points="210,35 140,150 280,150" fill="none" stroke="#213575" stroke-width="2.5"/><line x1="210" y1="35" x2="210" y2="150" stroke="#c99a3f" stroke-width="2" stroke-dasharray="5 4"/><path d="M199 139h11v11" fill="none" stroke="#213575"/><circle cx="210" cy="112" r="4" fill="#b3372c"/><text x="204" y="28">A</text><text x="127" y="157">B</text><text x="282" y="157">C</text><text x="216" y="109">O</text>`, 'Altitude from A passes through centre O and bisects BC'),
+    'ex5.3:3': circle(`<line x1="126" y1="76" x2="294" y2="76" stroke="#b3372c" stroke-width="3"/><line x1="126" y1="148" x2="294" y2="148" stroke="#c99a3f" stroke-width="3"/><line x1="210" y1="112" x2="210" y2="76" stroke="#213575" stroke-dasharray="5 4"/><line x1="210" y1="112" x2="210" y2="148" stroke="#213575" stroke-dasharray="5 4"/><text x="198" y="106">O</text><text x="177" y="70">6 cm</text><text x="177" y="169">8 cm</text><text x="216" y="100" font-size="14">r = 5 cm</text>`, 'Parallel chords on opposite sides of the centre'),
+    'ex5.4:1': theorem6('Equal chords AB = CD have equal perpendicular distances OM = ON (Theorem 6)'),
+    'ex5.4:3': theorem6('With Pythagoras: OM² + AM² = ON² + CN², and AM = CN gives OM = ON'),
+    'ex5.5:1': rightTri('6 cm', '7 cm', '√13 cm', 'Radius 7 cm, distance 6 cm → chord = 2√13 cm'),
+    'ex5.5:2': rightTri('d', 'r', '√(r²−d²)', 'Chord = 2√(r² − d²)'),
+    'ex5.5:3': circle(`<line x1="126" y1="52" x2="294" y2="52" stroke="#b3372c" stroke-width="3"/><line x1="126" y1="152" x2="294" y2="152" stroke="#c99a3f" stroke-width="3"/><line x1="210" y1="112" x2="210" y2="52" stroke="#213575" stroke-dasharray="5 4" stroke-width="2"/><line x1="210" y1="112" x2="210" y2="152" stroke="#213575" stroke-dasharray="5 4" stroke-width="2"/><circle cx="210" cy="112" r="4" fill="#213575"/><text x="199" y="108" font-size="16">O</text><text x="140" y="48" font-size="15">AB</text><text x="140" y="170" font-size="15">CD</text><text x="216" y="84" font-size="14">2d</text><text x="216" y="136" font-size="14">d</text>`, 'AB is twice as far as CD — but CD is not twice AB'),
+    'ex5.6:1': circle(`<line x1="210" y1="112" x2="145" y2="112" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="244" y2="38" stroke="#213575" stroke-width="2"/><line x1="145" y1="112" x2="244" y2="38" stroke="#b3372c" stroke-width="3"/><path d="M184 112 A26 26 0 0 1 198 89" fill="none" stroke="#c99a3f" stroke-width="2"/><text x="203" y="108">O</text><text x="131" y="119">A</text><text x="246" y="34">B</text><text x="176" y="86">60°</text><text x="232" y="72" font-size="14">12 cm</text>`, 'Central angle and its chord'),
+    'ex5.6:2': circle(`<line x1="145" y1="112" x2="275" y2="112" stroke="#b3372c" stroke-width="2.5"/><line x1="145" y1="112" x2="210" y2="35" stroke="#213575" stroke-width="2"/><line x1="275" y1="112" x2="210" y2="35" stroke="#213575" stroke-width="2"/><line x1="145" y1="112" x2="210" y2="189" stroke="#c99a3f" stroke-width="2"/><line x1="275" y1="112" x2="210" y2="189" stroke="#c99a3f" stroke-width="2"/><text x="132" y="117">A</text><text x="280" y="117">B</text><text x="206" y="28">X</text><text x="206" y="209">Y</text>`, 'Angles subtended by the same chord at points on the circle'),
+    'ex5.eoc:1': rightTri('5 cm', '13 cm', '12 cm', 'Distance 5 cm, radius 13 cm → chord = 24 cm'),
+    'ex5.eoc:2': circle(`<path d="M163 45 A82 82 0 0 1 257 45" fill="none" stroke="#b3372c" stroke-width="2.5"/><line x1="210" y1="112" x2="163" y2="45" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="257" y2="45" stroke="#213575" stroke-width="2"/><line x1="163" y1="45" x2="210" y2="194" stroke="#c99a3f" stroke-width="2"/><line x1="257" y1="45" x2="210" y2="194" stroke="#c99a3f" stroke-width="2"/><path d="M193 87 A30 30 0 0 1 227 87" fill="none" stroke="#213575" stroke-width="2"/><circle cx="210" cy="112" r="4" fill="#213575"/><circle cx="210" cy="194" r="4" fill="#c99a3f"/><text x="199" y="108" font-size="16">O</text><text x="148" y="42" font-size="16">A</text><text x="260" y="42" font-size="16">B</text><text x="204" y="212" font-size="16">P</text><text x="196" y="80" font-size="14">70°</text><text x="216" y="182" font-size="14">35°</text>`, 'Arc AB subtends 70° at centre O and 35° at point P on the circle'),
+    'ex5.eoc:3': rightTri('5 cm', '13 cm', '12 cm', 'Diameter 26 cm → radius 13 cm; chord 24 cm → distance 5 cm'),
+    'ex5.eoc:4': rightTri('9 cm', '15 cm', '12 cm', 'Radius 15 cm, distance 9 cm → chord = 24 cm'),
+    'ex5.eoc:5': chord(),
+    'ex5.eoc:6': circle(`<line x1="128" y1="112" x2="292" y2="112" stroke="#b3372c" stroke-width="3"/><line x1="128" y1="112" x2="210" y2="35" stroke="#213575" stroke-width="2.5"/><line x1="292" y1="112" x2="210" y2="35" stroke="#213575" stroke-width="2.5"/><path d="M199 44 A18 18 0 0 1 221 44" fill="none" stroke="#c99a3f" stroke-width="2"/><text x="118" y="117">A</text><text x="296" y="117">B</text><text x="206" y="28">C</text><text x="206" y="63">90°</text>`, 'Angle in a semicircle is a right angle'),
+    'ex5.eoc:7': circle(`<polygon points="210,32 286,88 250,188 134,164" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><text x="204" y="26" font-size="16">A</text><text x="292" y="88" font-size="16">B</text><text x="250" y="207" font-size="16">C</text><text x="116" y="171" font-size="16">D</text><text x="196" y="52" font-size="14">75°</text><text x="258" y="96" font-size="14">110°</text><text x="226" y="176" font-size="14">105°</text><text x="150" y="152" font-size="14">70°</text>`, 'Opposite angles of a cyclic quadrilateral sum to 180°'),
+    'ex5.eoc:8': circle(`<polygon points="210,32 286,88 250,188 134,164" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><text x="204" y="26" font-size="16">P</text><text x="292" y="88" font-size="16">Q</text><text x="250" y="207" font-size="16">R</text><text x="116" y="171" font-size="16">S</text><text x="188" y="56" font-size="14">(2x + 10)°</text><text x="224" y="180" font-size="14">(3x − 20)°</text>`, '∠P + ∠R = 180° gives x'),
+    'ex5.eoc:9': rightTri('6 cm', '10 cm', '8 cm', 'Chord 16 cm (half 8), distance 6 cm → radius 10 cm'),
+    'ex5.eoc:10': circle(`<polygon points="210,32 286,88 250,188 134,164" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><text x="204" y="26" font-size="16">A</text><text x="292" y="88" font-size="16">B</text><text x="250" y="207" font-size="16">C</text><text x="116" y="171" font-size="16">D</text><text x="240" y="52" font-size="14">5</text><text x="272" y="142" font-size="14">12</text><text x="176" y="196" font-size="14">5</text><text x="176" y="96" font-size="14">12</text>`, 'Cyclic quadrilateral with sides 5, 5, 12, 12'),
+    'ex5.eoc:11': circle(`<polygon points="210,32 286,88 250,188 134,164" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><line x1="210" y1="112" x2="248" y2="60" stroke="#c99a3f" stroke-width="2" stroke-dasharray="5 4"/><line x1="210" y1="112" x2="172" y2="176" stroke="#c99a3f" stroke-width="2" stroke-dasharray="5 4"/><circle cx="210" cy="112" r="4" fill="#b3372c"/><text x="204" y="26" font-size="16">A</text><text x="292" y="88" font-size="16">B</text><text x="250" y="207" font-size="16">C</text><text x="116" y="171" font-size="16">D</text><text x="216" y="109" font-size="16">O</text>`, 'Centre O lies on the perpendicular bisectors — inside for acute, outside for obtuse quadrilaterals'),
+    'ex5.eoc:12': circle(`<line x1="128" y1="72" x2="292" y2="152" stroke="#b3372c" stroke-width="3"/><line x1="128" y1="152" x2="292" y2="72" stroke="#c99a3f" stroke-width="3"/><path d="M169 92l-9 10" stroke="#213575" stroke-width="2"/><path d="M251 132l9-10" stroke="#213575" stroke-width="2"/><path d="M169 132l9-10" stroke="#213575" stroke-width="2"/><path d="M251 92l-9 10" stroke="#213575" stroke-width="2"/><circle cx="210" cy="112" r="4" fill="#213575"/><text x="204" y="107">P</text><text x="116" y="68">A</text><text x="296" y="157">B</text><text x="116" y="158">C</text><text x="296" y="68">D</text>`, 'Two intersecting chords of equal length'),
+    'ex5.eoc:13': rightTri('3 cm', '3√2 cm', '3 cm', 'Chord 6 cm at distance 3 cm from the centre'),
+    'ex5.eoc:14': circle(`<rect x="150" y="58" width="120" height="108" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><text x="140" y="52" font-size="16">A</text><text x="274" y="52" font-size="16">B</text><text x="274" y="182" font-size="16">C</text><text x="140" y="182" font-size="16">D</text>`, 'A parallelogram in a circle must be a rectangle'),
+    'ex5.eoc:15': circle(`<rect x="150" y="58" width="120" height="108" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><line x1="150" y1="58" x2="270" y2="166" stroke="#b3372c" stroke-width="2"/><line x1="270" y1="58" x2="150" y2="166" stroke="#b3372c" stroke-width="2"/><circle cx="210" cy="112" r="4" fill="#213575"/><text x="140" y="52" font-size="16">A</text><text x="274" y="52" font-size="16">B</text><text x="274" y="182" font-size="16">C</text><text x="140" y="182" font-size="16">D</text><text x="216" y="109" font-size="16">O</text>`, 'Diagonals of an inscribed rectangle meet at the centre O'),
+    'ex5.eoc:16': circle(`<circle cx="210" cy="112" r="45" fill="none" stroke="#c99a3f" stroke-width="2" stroke-dasharray="5 4"/><line x1="142" y1="67" x2="278" y2="67" stroke="#b3372c" stroke-width="3"/><line x1="255" y1="44" x2="255" y2="180" stroke="#213575" stroke-width="2"/><line x1="178" y1="38" x2="242" y2="186" stroke="#213575" stroke-width="2"/><circle cx="210" cy="67" r="4" fill="#b3372c"/><circle cx="255" cy="112" r="4" fill="#213575"/><circle cx="242" cy="144" r="4" fill="#213575"/><circle cx="210" cy="112" r="4" fill="#c99a3f"/><text x="216" y="109" font-size="16">O</text>`, 'Midpoints of equal chords lie on a concentric circle'),
+    'ex5.eoc:17': circle(`<line x1="210" y1="112" x2="145" y2="112" stroke="#213575" stroke-width="2"/><line x1="210" y1="112" x2="245" y2="38" stroke="#213575" stroke-width="2"/><line x1="145" y1="112" x2="245" y2="38" stroke="#b3372c" stroke-width="3"/><line x1="145" y1="112" x2="245" y2="186" stroke="#c99a3f" stroke-width="3"/><line x1="145" y1="112" x2="292" y2="112" stroke="#c99a3f" stroke-width="2" stroke-dasharray="5 4"/><text x="201" y="108">O</text><text x="130" y="117">A</text><text x="248" y="35">B</text><text x="249" y="195">C</text>`, 'Equal chords subtend equal angles at the centre — AO bisects ∠BAC'),
+    'ex5.eoc:18': circle(`<line x1="128" y1="72" x2="292" y2="72" stroke="#b3372c" stroke-width="3"/><line x1="128" y1="150" x2="292" y2="150" stroke="#c99a3f" stroke-width="3"/><line x1="210" y1="112" x2="210" y2="72" stroke="#213575" stroke-dasharray="5 4"/><line x1="210" y1="112" x2="210" y2="150" stroke="#213575" stroke-dasharray="5 4"/><text x="196" y="106">O</text><text x="167" y="67">10 cm</text><text x="165" y="171">24 cm</text><text x="216" y="115" font-size="14">7 cm</text>`, 'Parallel chords on the same side of the centre'),
+    'ex5.eoc:19': circle(`<polygon points="210,30 281,71 281,153 210,194 139,153 139,71" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><line x1="210" y1="112" x2="210" y2="30" stroke="#c99a3f" stroke-width="2"/><text x="216" y="107">O</text><text x="214" y="28">A</text>`, 'Regular hexagon inscribed in a circle'),
+    'ex5.eoc:20': circle(`<line x1="128" y1="112" x2="292" y2="112" stroke="#b3372c" stroke-width="3"/><line x1="128" y1="112" x2="210" y2="30" stroke="#213575" stroke-width="2"/><line x1="292" y1="112" x2="210" y2="30" stroke="#213575" stroke-width="2"/><line x1="210" y1="30" x2="210" y2="194" stroke="#c99a3f" stroke-width="2"/><line x1="292" y1="112" x2="210" y2="194" stroke="#213575" stroke-width="2"/><line x1="128" y1="112" x2="210" y2="194" stroke="#213575" stroke-width="2"/><circle cx="210" cy="112" r="4" fill="#213575"/><text x="118" y="117" font-size="16">M</text><text x="296" y="117" font-size="16">N</text><text x="204" y="26" font-size="16">O</text><text x="204" y="212" font-size="16">P</text>`, 'MN is a diameter; ∠MOP and ∠MNP subtend the same arc MP'),
+    'ex5.eoc:21': circle(`<polygon points="150,52 278,62 262,178 138,168" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><line x1="138" y1="168" x2="52" y2="176" stroke="#213575" stroke-width="2" stroke-dasharray="5 4"/><path d="M92 168 A46 46 0 0 1 116 150" fill="none" stroke="#b3372c" stroke-width="2.5"/><text x="140" y="46" font-size="16">A</text><text x="284" y="60" font-size="16">B</text><text x="262" y="196" font-size="16">C</text><text x="124" y="188" font-size="16">D</text><text x="40" y="196" font-size="16">E</text>`, 'Exterior angle at D equals the interior opposite angle B'),
+    'ex5.eoc:22': circle(`<line x1="128" y1="112" x2="292" y2="112" stroke="#b3372c" stroke-width="3"/><text x="118" y="108">A</text><text x="296" y="108">B</text>`, 'The diameter is the longest possible chord'),
+    'ex5.eoc:23': circle(`<line x1="128" y1="112" x2="292" y2="112" stroke="#b3372c" stroke-width="3"/><line x1="160" y1="47" x2="160" y2="177" stroke="#213575" stroke-width="3"/><circle cx="160" cy="112" r="4" fill="#213575"/><circle cx="210" cy="112" r="4" fill="#c99a3f"/><text x="150" y="108" font-size="16">A</text><text x="216" y="109" font-size="16">O</text><text x="150" y="42" font-size="14">shortest</text><text x="196" y="104" font-size="14">longest (diameter)</text>`, 'Shortest chord through A is perpendicular to OA'),
+    'ex5.eoc:24': circle(`<line x1="128" y1="112" x2="292" y2="112" stroke="#b3372c" stroke-width="3"/><line x1="128" y1="112" x2="210" y2="35" stroke="#213575" stroke-width="2.5"/><line x1="292" y1="112" x2="210" y2="35" stroke="#213575" stroke-width="2.5"/><text x="118" y="117">A</text><text x="296" y="117">B</text><text x="206" y="28">C</text><text x="208" y="69">90°</text>`, 'Angle subtended by a diameter'),
+    'ex5.eoc:25': circle(`<line x1="128" y1="112" x2="292" y2="112" stroke="#213575" stroke-width="2.5"/><line x1="160" y1="47" x2="160" y2="177" stroke="#b3372c" stroke-width="3"/><line x1="260" y1="47" x2="260" y2="177" stroke="#c99a3f" stroke-width="3"/><line x1="160" y1="112" x2="260" y2="112" stroke="#213575" stroke-dasharray="5 4" stroke-width="2"/><circle cx="160" cy="112" r="3.5" fill="#213575"/><circle cx="260" cy="112" r="3.5" fill="#213575"/><text x="148" y="42" font-size="16">C</text><text x="148" y="196" font-size="16">C′</text><text x="248" y="42" font-size="16">D</text><text x="248" y="196" font-size="16">D′</text><text x="154" y="104" font-size="14">M</text><text x="254" y="104" font-size="14">M′</text><text x="118" y="117" font-size="16">A</text><text x="296" y="117" font-size="16">B</text>`, 'Chords CC′ and DD′ perpendicular to AB; MM′ is perpendicular to AB'),
+    'ex5.eoc:26': circle(`<polygon points="210,32 286,88 250,188 134,164" fill="#dbeafe" fill-opacity=".35" stroke="#213575" stroke-width="2.5"/><path d="M196 52 A24 24 0 0 1 222 56" fill="none" stroke="#b3372c" stroke-width="2.5"/><path d="M232 168 A24 24 0 0 1 214 152" fill="none" stroke="#b3372c" stroke-width="2.5"/><text x="204" y="26" font-size="16">A</text><text x="292" y="88" font-size="16">B</text><text x="250" y="207" font-size="16">C</text><text x="116" y="171" font-size="16">D</text><text x="196" y="78" font-size="14">∠A + ∠C = 180°</text>`, 'Sum of opposite angles of a cyclic quadrilateral is 180°'),
+  };
+  return diagrams[key] ?? '';
+}
+
+// Rasterise an inline SVG figure so jsPDF can embed it as a PNG.
+export function svgToPngDataUrl(svg: string, scale = 2): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) { reject(new Error('canvas context unavailable')); return; }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/png'));
+    };
+    img.onerror = () => reject(new Error('SVG rasterisation failed'));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+
+export function ExerciseQuestions({ exercise, chapter, guestBlocked, onGuestBlock }: {
+  exercise: GmExercise;
+  chapter: { code: string; slug: string; title: string; number: number };
+  guestBlocked: boolean;
+  onGuestBlock: () => void;
+}) {
+  const [showKey, setShowKey] = useState(false);
+  const [showSol, setShowSol] = useState(true);
+  const anchor = useRef<{ el: HTMLElement; top: number } | null>(null);
+
+  React.useLayoutEffect(() => {
+    if (anchor.current) {
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      const { el, top } = anchor.current;
+      const delta = el.getBoundingClientRect().top - top;
+      if (Math.abs(delta) > 0) window.scrollBy(0, delta);
+      root.style.scrollBehavior = prev;
+      anchor.current = null;
+    }
+  });
+
+  function toggleKey(e: React.MouseEvent<HTMLButtonElement>) {
+    const block = e.currentTarget.closest('.question-block') as HTMLElement | null;
+    anchor.current = block ? { el: block, top: block.getBoundingClientRect().top } : null;
+    setShowKey(!showKey);
+    if (!showKey) setShowSol(false);
+  }
+
+  function toggleSol(e: React.MouseEvent<HTMLButtonElement>) {
+    const block = e.currentTarget.closest('.question-block') as HTMLElement | null;
+    anchor.current = block ? { el: block, top: block.getBoundingClientRect().top } : null;
+    setShowSol(!showSol);
+    if (!showSol) setShowKey(false);
+  }
+
+  // Group questions by printed book page (Think & Reflect boxes) so each page
+  // gets its own "Page N" side heading with numbering restarting under it.
+  const pageGroups: { page?: number; items: GmQuestion[] }[] = [];
+  for (const q of exercise.questions) {
+    const last = pageGroups[pageGroups.length - 1];
+    if (last && last.page === q.page) last.items.push(q);
+    else pageGroups.push({ page: q.page, items: [q] });
+  }
+  const hasPageGroups = pageGroups.some(g => g.page !== undefined);
+
+  return (
+    <>
+      {hasPageGroups
+        ? pageGroups.map((g, gi) => (
+            <React.Fragment key={g.page !== undefined ? `p${g.page}` : `g${gi}`}>
+              {g.page !== undefined && (
+                <h3 className="mt-5 mb-4 first:mt-0 text-base font-display font-bold text-[var(--text-primary)] flex items-center gap-2">
+                  <BookOpen size={15} className="text-blue-500" />
+                  Page {g.page}
+                  <span className="text-xs font-normal text-[var(--text-muted)]">({g.items.length} {g.items.length === 1 ? 'question' : 'questions'})</span>
+                </h3>
+              )}
+              {g.items[0]?.boxHeading && (
+                <h4 className="mb-4 first:mt-0 text-base font-display font-bold text-red-600 flex items-center gap-2">
+                  {g.items[0].boxHeading}
+                </h4>
+              )}
+              {g.items.map(q => (
+                <NotebookQuestion key={q.id} q={q} exercise={exercise} chapter={chapter}
+                  guestBlocked={guestBlocked} onGuestBlock={onGuestBlock}
+                  showKey={showKey} showSol={showSol}
+                  onToggleKey={toggleKey} onToggleSol={toggleSol} />
+              ))}
+            </React.Fragment>
+          ))
+        : exercise.questions.map(q => (
+            <NotebookQuestion key={q.id} q={q} exercise={exercise} chapter={chapter}
+              guestBlocked={guestBlocked} onGuestBlock={onGuestBlock}
+              showKey={showKey} showSol={showSol}
+              onToggleKey={toggleKey} onToggleSol={toggleSol} />
+          ))}
+    </>
+  );
+}
+
+function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, showKey, showSol, onToggleKey, onToggleSol }: {
+  q: GmQuestion; exercise: GmExercise;
+  chapter: { code: string; slug: string; title: string; number: number };
+  onGuestBlock: () => void; guestBlocked: boolean;
+  showKey: boolean; showSol: boolean;
+  onToggleKey: (e: React.MouseEvent<HTMLButtonElement>) => void; onToggleSol: (e: React.MouseEvent<HTMLButtonElement>) => void;
+}) {
+  const ctx = `Maths Question ${q.number}: ${q.plainText}`;
+  const [explainTxt, setExplainTxt] = useState('');
+  const [explainLoading, setExplainLoading] = useState(false);
+  const [simplifyTxt, setSimplifyTxt] = useState('');
+  const [simplifyLoading, setSimplifyLoading] = useState(false);
+  const answerForAI = q.md ? q.md.school : q.plainText;
+  const questionForAI = q.md ? q.md.text : q.plainText;
+
+  async function runAI(mode: 'explain' | 'simplify') {
+    const setText = mode === 'explain' ? setExplainTxt : setSimplifyTxt;
+    const setLoading = mode === 'explain' ? setExplainLoading : setSimplifyLoading;
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/ai/${mode}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: questionForAI, answer: answerForAI, subject: 'Mathematics' }),
+      });
+      const data = await res.json();
+      setText(data.explanation || data.simplified || (mode === 'explain' ? 'Could not generate explanation.' : 'Could not simplify the solution.'));
+    } catch { setText('Connection error.'); }
+    finally { setLoading(false); }
+  }
+  return (
+    <div className="question-block" id={`q-${exercise.id}-${q.id}`}>
+      <div className="ganita-notebook">
+        {q.instruction && <div className="qinstr" dangerouslySetInnerHTML={{ __html: q.instruction }} />}
+        <div className="qcard">
+          {q.md
+            ? <div className="qhead">
+                <div className="qnum">{q.number}</div>
+                <div className="qtext">
+                  <MathRenderer text={q.md.text} />
+                  {q.figure && (
+                    <figure className="qfig">
+                      <div dangerouslySetInnerHTML={{ __html: q.figure.svg }} />
+                      {q.figure.caption && <figcaption>{q.figure.caption}</figcaption>}
+                    </figure>
+                  )}
+                </div>
+              </div>
+            : <div className="qhead" dangerouslySetInnerHTML={{ __html: q.head }} />}
+          {guestBlocked ? (
+            <div className="qbody">
+              <GuestPaywall onSignUp={onGuestBlock} onLogin={onGuestBlock} />
+            </div>
+          ) : (
+            <div className="qbody">
+              {/* Answer type buttons */}
+              <div className="flex items-center gap-2 flex-wrap mb-2">
+                <button onClick={onToggleKey}
+                  className={cn('method-tab text-xs', showKey ? 'method-tab-active' : 'method-tab-inactive')}><KeyRound size={12}/> Answer Key</button>
+                <button onClick={onToggleSol}
+                  className={cn('method-tab text-xs', showSol ? 'method-tab-active' : 'method-tab-inactive')}><BookOpen size={12}/> School Level Solution</button>
+              </div>
+
+              {showKey && (
+                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40 mb-2">
+                  <p className="font-bold text-amber-600 uppercase tracking-wider mb-1.5">Answer Key</p>
+                  <div className="flex items-start gap-2">
+                    <span className="flex-shrink-0 mt-1 rounded-md bg-amber-600/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-400 font-bold px-2 py-0.5">Ans.</span>
+                    <div className="flex-1 min-w-0">
+                      {q.md
+                        ? <MathRenderer text={q.answerKey} className="box" />
+                        : <span className="box" style={{ whiteSpace: 'pre-line' }}>{q.answerKey}</span>}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between mt-2">
+                    <div className="answer-actions"><ReadAloud text={q.answerKey} size="sm" /><CopyBtn text={q.answerKey} /></div>
+                    <ReportFlag reportedContent={q.answerKey} onGuestBlock={onGuestBlock} />
+                  </div>
+                  <ThumbsRating subject="maths" chapterNumber={chapter.number} exerciseLabel={exercise.title} itemKey={`${exercise.id}-${q.id}-key`} />
+                </div>
+              )}
+
+              {showSol && (
+                <div className="p-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] mb-2">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <p className="font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">School Level Solution</p>
+                    <BookmarkButton
+                      subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
+                      questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
+                      onGuestBlock={onGuestBlock}
+                    />
+                  </div>
+                  {q.md
+                    ? <MathRenderer text={q.md.school} className="answer-body" />
+                    : <div dangerouslySetInnerHTML={{ __html: chapter.slug === 'im-up-and-down-and-round-and-round' && !/<(?:svg|img)\b/i.test(q.body)
+                      ? `${q.body}${chapterFiveDiagram(exercise.id, q.number)}`
+                      : q.body }} />}
+                  {q.solNote && (
+                    <div className="sol-note">
+                      <span className="sol-note-tag">Note</span>
+                      <span>{q.solNote}</span>
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between mt-2">
+                    <div className="answer-actions"><ReadAloud text={questionText(q)} size="sm" /><CopyBtn text={questionText(q)} /></div>
+                    <ReportFlag reportedContent={questionText(q)} onGuestBlock={onGuestBlock} />
+                  </div>
+                  <div className="flex items-center flex-wrap gap-2 mt-2">
+                    <ThumbsRating subject="maths" chapterNumber={chapter.number} exerciseLabel={exercise.title} itemKey={`${exercise.id}-${q.id}-solution`} className="mt-0" />
+                    <span className="ml-auto flex items-center gap-2">
+                      <button onClick={() => runAI('explain')} disabled={explainLoading} title="Get expert explanation"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-950/50 border border-violet-700/50 text-violet-300 text-xs font-semibold hover:bg-violet-900/50 disabled:opacity-50 transition-all">
+                        {explainLoading ? <Loader2 size={11} className="animate-spin" /> : <Lightbulb size={11} />} Explain
+                      </button>
+                      <button onClick={() => runAI('simplify')} disabled={simplifyLoading} title="Simplify like explaining to a 5-year-old"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-600/50 text-emerald-300 text-xs font-semibold hover:bg-emerald-900/60 disabled:opacity-50 transition-all">
+                        {simplifyLoading ? <Loader2 size={11} className="animate-spin" /> : <Baby size={11} />} Simplify
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {explainTxt && (
+                <div className="p-3 rounded-xl bg-violet-950/40 border border-violet-700/40 mb-2 relative">
+                  <button type="button" onClick={() => setExplainTxt('')} aria-label="Close explanation"
+                    className="absolute top-2.5 right-2.5 p-1 rounded-lg hover:bg-white/10 text-violet-300/70 hover:text-violet-200 transition-colors">
+                    <X size={13} />
+                  </button>
+                  <p className="font-bold text-violet-300 uppercase tracking-wider mb-1.5 flex items-center gap-1 pr-6"><Lightbulb size={11}/> Expert Explanation</p>
+                  <MathRenderer text={explainTxt} className="text-xs" />
+                  <div className="flex items-center justify-between mt-2">
+                    <div className="answer-actions"><ReadAloud text={explainTxt} size="sm" /><CopyBtn text={explainTxt} /></div>
+                    <ReportFlag reportedContent={explainTxt} onGuestBlock={onGuestBlock} />
+                  </div>
+                  <ThumbsRating subject="maths" chapterNumber={chapter.number} exerciseLabel={exercise.title} itemKey={`${exercise.id}-${q.id}-explain`} />
+                </div>
+              )}
+
+              {simplifyTxt && (
+                <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-700/40 mb-2 relative">
+                  <button type="button" onClick={() => setSimplifyTxt('')} aria-label="Close simplification"
+                    className="absolute top-2.5 right-2.5 p-1 rounded-lg hover:bg-white/10 text-emerald-300/70 hover:text-emerald-200 transition-colors">
+                    <X size={13} />
+                  </button>
+                  <p className="font-bold text-emerald-300 uppercase tracking-wider mb-1.5 flex items-center gap-1 pr-6"><Baby size={11}/> Simplified</p>
+                  <MathRenderer text={simplifyTxt} className="text-xs" />
+                  <div className="flex items-center justify-between mt-2">
+                    <div className="answer-actions"><ReadAloud text={simplifyTxt} size="sm" /><CopyBtn text={simplifyTxt} /></div>
+                    <ReportFlag reportedContent={simplifyTxt} onGuestBlock={onGuestBlock} />
+                  </div>
+                  <ThumbsRating subject="maths" chapterNumber={chapter.number} exerciseLabel={exercise.title} itemKey={`${exercise.id}-${q.id}-simplify`} />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      <AIFollowUp context={ctx} subject="maths" chapterNumber={chapter.number} exerciseLabel={exercise.title} itemKey={`${exercise.id}-${q.id}`} onGuestBlock={onGuestBlock} />
+    </div>
+  );
+}
