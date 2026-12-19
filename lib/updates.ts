@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch13-ex13-2-solutions',
+    date: '2026-12-19',
+    type: 'content',
+    title: 'Maths II Ch13 Ex13.2: Exam Solutions',
+    summary: 'Exercise 13.2 Q1–Q7 (solutions of linear equations, quadrants) in Maths Part II Ch13 rewritten as answer-sheet solutions.',
+    body: 'Maths Part II, Chapter 13 (Two Variables, One Line), Exercise 13.2 Q1–Q7 now follow the CBSE answer-sheet format with reasoned steps and boxed answers. Q4 includes a labelled coordinate-plane graph of all four lines with the eight verified points A–H in their quadrants, and Q6’s True/False statements each carry a proving justification.',
+    href: '/class-9/maths/ganita-manjari/0904ch13/two-variables-one-line/ex13.2',
+    hrefLabel: 'Open Exercise 13.2',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch13-ex13-1-solutions',
     date: '2026-12-19',
     type: 'content',
