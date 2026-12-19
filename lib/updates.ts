@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-ex12-reflect-solutions',
+    date: '2026-12-19',
+    type: 'content',
+    title: 'Maths II Ch12 Reflect: Exam Solutions',
+    summary: 'Think & Reflect Q1–Q19 in Maths Part II Ch12 (Quadrilaterals, tilings) rewritten as full-mark answer-sheet solutions.',
+    body: 'Maths Part II, Chapter 12 (Quadrilaterals), Think & Reflect box Q1–Q19 now follow the CBSE answer-sheet format — reasoned steps, boxed answers, no teaching text. Midpoint-theorem and centroid constructions (Q6–Q7) are coordinate-verified, the SOME tiling arguments (Q11–Q18) are step-by-step, and Q19 explains the 2023 aperiodic ‘hat’ monotile. New diagram added for the Q7 centroid construction; book figures printed with the questions are unchanged.',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.reflect',
+    hrefLabel: 'Open Think & Reflect',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch12-ex12-4-solutions',
     date: '2026-12-19',
     type: 'content',
