@@ -342,7 +342,11 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                     />
                   </div>
                   {q.md
-                    ? <MathRenderer text={q.md.school} className="answer-body" />
+                    ? /<(?:span|div|svg|br|b|u|table|p|ul|ol|li|h[1-6])\b/i.test(q.md.school)
+                      // Notebook HTML (Part I style) renders as HTML so it inherits the
+                      // ganita-notebook font/spacing; plain markdown keeps MathRenderer.
+                      ? <div dangerouslySetInnerHTML={{ __html: q.md.school }} />
+                      : <MathRenderer text={q.md.school} className="answer-body" />
                     : <div dangerouslySetInnerHTML={{ __html: chapter.slug === 'im-up-and-down-and-round-and-round' && !/<(?:svg|img)\b/i.test(q.body)
                       ? `${q.body}${chapterFiveDiagram(exercise.id, q.number)}`
                       : q.body }} />}
