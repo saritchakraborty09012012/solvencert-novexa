@@ -1812,8 +1812,8 @@ export const MATHS_PART2_CHAPTERS: Chapter[] = [
             "isHard": false,
             "text": "The following diagrams represent ski hills. Rank the hills in order of their steepness, from least to greatest.\n\n![ch13-ex13-3-q1-ski](/figs/maths-0904ch13-ex13-3-q1-ski.png)",
             "answer": {
-              "answerKey": "B, C, A.",
-              "schoolMethod": "Steepness is represented by slope = rise/run.\n\nA: $\\dfrac{60}{70}$=$\\dfrac{6}{7}$≈0.857.\nB: $\\dfrac{60}{110}$=$\\dfrac{6}{11}$≈0.545.\nC: $\\dfrac{80}{100}$=0.8.\n\nSince 0.545<0.8<0.857, the order from least to greatest steepness is **B, C, A**."
+              "answerKey": "B, C, A (slopes 6/11 ≈ 0.545 < 4/5 = 0.8 < 6/7 ≈ 0.857).",
+              "schoolMethod": "<span class=\"ln given\">Given: slope (steepness) = vertical rise / horizontal run.</span>\n<span class=\"ln\">Hill A: 60/70 = 6/7 ≈ 0.857  (∵ dividing by 10)</span>\n<span class=\"ln\">Hill B: 60/110 = 6/11 ≈ 0.545  (∵ dividing by 10)</span>\n<span class=\"ln\">Hill C: 80/100 = 4/5 = 0.800  (∵ dividing by 20)</span>\n<span class=\"ln becuz\">0.545 < 0.800 < 0.857,</span>\n<span class=\"ln imp-step\">∴ steepness order from least to greatest: B, C, A.</span>\n<span class=\"ln\"><span class=\"box\">B, C, A</span> <span class=\"ans-tag\">Ans.</span></span>"
             }
           },
           {
@@ -1822,8 +1822,8 @@ export const MATHS_PART2_CHAPTERS: Chapter[] = [
             "isHard": false,
             "text": "The ramp at a loading dock rises 2.5 metres over a run of 4 metres. Find the slope of the ramp.\n\n![ch13-ex13-3-q2-ramp](/figs/maths-0904ch13-ex13-3-q2-ramp.png)",
             "answer": {
-              "answerKey": "$\\dfrac{5}{8}$=0.625.",
-              "schoolMethod": "Slope = vertical rise / horizontal run = $\\dfrac{2.5}{4}$ = $\\dfrac{25}{40}$ = **$\\dfrac{5}{8}$ = 0.625**. The slope is dimensionless when both measurements use metres."
+              "answerKey": "Slope = 5/8 = 0.625.",
+              "schoolMethod": "<span class=\"ln given\">Given: vertical rise = 2.5 m, horizontal run = 4 m.</span>\n<span class=\"ln\">Slope = rise/run = 2.5/4 = 25/40  (∵ multiplying by 10) = 5/8  (∵ dividing by 5).</span>\n<span class=\"ln\"><span class=\"box\">Slope = 5/8 = 0.625</span> <span class=\"ans-tag\">Ans.</span></span>"
             }
           },
           {
@@ -1832,8 +1832,8 @@ export const MATHS_PART2_CHAPTERS: Chapter[] = [
             "isHard": false,
             "text": "Find the slope of the line l in each of the following diagrams.\n\n![ch13-ex13-3-q3-i](/figs/maths-0904ch13-ex13-3-q3-i.png)\n\n![ch13-ex13-3-q3-ii](/figs/maths-0904ch13-ex13-3-q3-ii.png)\n\n![ch13-ex13-3-q3-iii](/figs/maths-0904ch13-ex13-3-q3-iii.png)\n\n![ch13-ex13-3-q3-iv](/figs/maths-0904ch13-ex13-3-q3-iv.png)",
             "answer": {
-              "answerKey": "(i) 0; (ii) −1; (iii) $\\dfrac{2}{3}$; (iv) undefined.",
-              "schoolMethod": "(i) The line is horizontal, so its rise is 0 for every non-zero run. Its slope is **0**.\n\n(ii) Two marked grid points are (−4, 4) and (4, −4). Therefore,\n\\[m=\\dfrac{−4−4}{4−(−4)}=\\dfrac{−8}{8}=\\mathbf{−1}.\\]\n\n(iii) Two marked grid points are (−4, −2) and (2, 2). Therefore,\n\\[m=\\dfrac{2−(−2)}{2−(−4)}=\\dfrac{4}{6}=\\mathbf{\\dfrac{2}{3}}.\\]\n\n(iv) The line is vertical, so its horizontal run is 0. Division by zero is not defined; hence the slope is **undefined**."
+              "answerKey": "(i) 0; (ii) −1; (iii) 2/3; (iv) undefined.",
+              "schoolMethod": "<span class=\"ln given\">Given: slope m = (y₂ − y₁)/(x₂ − x₁).</span>\n<span class=\"ln tiny-gap\">(i) Horizontal line:</span>\n<span class=\"ln\">y₁ = y₂ ⇒ m = 0/(x₂ − x₁) = 0  (∵ x₁ ≠ x₂, 0 divided by a non-zero number is 0).</span>\n<span class=\"ln imp-step\">∴ m = 0.</span>\n<span class=\"ln tiny-gap\">(ii) Through (−4, 4) and (4, −4):</span>\n<span class=\"ln\">m = (−4 − 4)/(4 − (−4)) = −8/8 = −1.</span>\n<span class=\"ln tiny-gap\">(iii) Through (−4, −2) and (2, 2):</span>\n<span class=\"ln\">m = (2 − (−2))/(2 − (−4)) = 4/6 = 2/3.</span>\n<span class=\"ln tiny-gap\">(iv) Vertical line:</span>\n<span class=\"ln\">x₁ = x₂ ⇒ m = (y₂ − y₁)/0,</span>\n<span class=\"ln becuz\">division by zero is not defined,</span>\n<span class=\"ln imp-step\">∴ the slope is undefined.</span>\n<span class=\"ln\"><span class=\"box\">(i) 0;  (ii) −1;  (iii) 2/3;  (iv) undefined</span> <span class=\"ans-tag\">Ans.</span></span>"
             }
           },
           {
@@ -1843,7 +1843,7 @@ export const MATHS_PART2_CHAPTERS: Chapter[] = [
             "text": "An accessibility ramp for wheelchairs is to be made alongside the staircase. The guidelines given for the slope of the ramp is 1 cm vertical rise to 12 cm horizontal length. What should be the horizontal length of the ramp if the total height of the stairs is 18 cm?\n\n![ch13-ex13-3-q4-wheelchair](/figs/maths-0904ch13-ex13-3-q4-wheelchair.png)",
             "answer": {
               "answerKey": "216 cm = 2.16 m.",
-              "schoolMethod": "The slope guideline means rise/run=$\\dfrac{1}{12}$. With a rise of 18 cm,\n\$\\dfrac{n18}{run}$=$\\dfrac{1}{12}$ ⇒ run=18×12=**216 cm = 2.16 m**."
+              "schoolMethod": "<span class=\"ln given\">Given: guideline slope = 1 cm rise per 12 cm length; stair height (rise) = 18 cm.</span>\n<span class=\"ln\">Let the ramp’s horizontal length be x cm.</span>\n<span class=\"ln\">rise/length = 1/12 ⇒ 18/x = 1/12  (∵ substituting)</span>\n<span class=\"ln\">⇒ x = 18 × 12 = 216  (∵ cross-multiplying)</span>\n<span class=\"ln imp-step\">∴ x = 216 cm = 2.16 m.</span>\n<span class=\"ln\"><span class=\"box\">216 cm = 2.16 m</span> <span class=\"ans-tag\">Ans.</span></span>"
             }
           }
         ]
