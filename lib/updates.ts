@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-ex12-4-solutions',
+    date: '2026-12-19',
+    type: 'content',
+    title: 'Maths II Ch12 Ex12.4: Exam Solutions',
+    summary: 'Exercise 12.4 Q1–Q2 (pentagon tiling, DART tiling) in Maths Part II Ch12 rewritten as full-mark answer-sheet solutions.',
+    body: 'Maths Part II, Chapter 12 (Quadrilaterals), Exercise 12.4 Q1–Q2 now follow the CBSE answer-sheet format. Q1 proves a regular pentagon cannot tile the plane (108°b + 180°a = 360° has no solution with b ≥ 1). Q2 tiles the plane with the non-convex DART by both book methods, with a labelled DART + Varignon diagram and a tiling patch; Method 1 (half-turns about side midpoints) is preferred.',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.4',
+    hrefLabel: 'Open Exercise 12.4',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch12-ex12-3-solutions',
     date: '2026-12-19',
     type: 'content',
