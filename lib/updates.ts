@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-ex12-2-solutions',
+    date: '2026-12-19',
+    type: 'content',
+    title: 'Maths II Ch12 Ex12.2: Exam Solutions',
+    summary: 'Exercise 12.2 Q1–Q4 (Parallelograms) in Maths Part II Ch12 rewritten as full-mark, answer-sheet solutions.',
+    body: 'Maths Part II, Chapter 12 (Quadrilaterals), Exercise 12.2 Q1–Q4 are now written exactly as on a CBSE answer sheet: Given/To prove lines, one reasoned step per line, and boxed answers. Q1(ii) and Q3(iii) get labelled counterexample diagrams (rhombus, isosceles trapezium), and Q4 shows why AB ≠ BC is needed. The Exercise 12.1 Q4 seven-region diagram now carries the verified classification: 1 convex, 4 non-convex, 2 self-intersecting.',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.2',
+    hrefLabel: 'Open Exercise 12.2',
+    partTwo: true,
+  },
+  {
     id: 'sst2-ch01-prompts-and-figures-fixed',
     date: '2026-12-06',
     type: 'content',
