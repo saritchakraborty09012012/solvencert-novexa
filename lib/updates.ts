@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-ex12-end-solutions',
+    date: '2026-12-19',
+    type: 'content',
+    title: 'Maths II Ch12 End: Exam Solutions',
+    summary: 'Chapter-end Exercise Q1–Q24 in Maths Part II Ch12 (Quadrilaterals) rewritten as full-mark answer-sheet solutions.',
+    body: 'Maths Part II, Chapter 12 (Quadrilaterals), chapter-end Exercise Q1–Q24 now follow the CBSE answer-sheet format — Given/To prove, one reasoned step per line, boxed answers — with 12 new labelled diagrams where the solution needs one (book figures printed with questions are unchanged). All numerical claims were coordinate-checked, including Q6 (assembled-triangle medians are AB/3, BC/3, AC/3) and Q24 (shaded fraction 1/5). Chapter 12 is now complete in this format.',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.end',
+    hrefLabel: 'Open Chapter-end Exercise',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch12-ex12-reflect-solutions',
     date: '2026-12-19',
     type: 'content',
