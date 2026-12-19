@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-ex12-3-solutions',
+    date: '2026-12-19',
+    type: 'content',
+    title: 'Maths II Ch12 Ex12.3: Exam Solutions',
+    summary: 'Exercise 12.3 Q1–Q5 (Midpoint Theorem) in Maths Part II Ch12 rewritten as full-mark answer-sheet solutions.',
+    body: 'Maths Part II, Chapter 12 (Quadrilaterals), Exercise 12.3 Q1–Q5 now follow the CBSE answer-sheet format — Given/To prove, one reasoned step per line, boxed answers — with labelled diagrams for Q2, Q3, Q4 and Q5. Q5 is answered honestly: the Varignon parallelogram alone does not determine the original quadrilateral up to congruence (two convex quadrilaterals share the same PQRS), and PQRS is a square exactly when AC = BD and AC ⊥ BD.',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.3',
+    hrefLabel: 'Open Exercise 12.3',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch12-ex12-2-solutions',
     date: '2026-12-19',
     type: 'content',
