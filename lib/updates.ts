@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch13-ex13-1-solutions',
+    date: '2026-12-19',
+    type: 'content',
+    title: 'Maths II Ch13 Ex13.1: Exam Solutions',
+    summary: 'Exercise 13.1 Q1–Q3 (linear equations in two variables) in Maths Part II Ch13 rewritten as answer-sheet solutions.',
+    body: 'Maths Part II, Chapter 13 (Two Variables, One Line), Exercise 13.1 Q1–Q3 now follow the CBSE answer-sheet format with reasoned steps and boxed answers. Q2’s table is shown as a proper table with every equation in standard form a ≥ 0 and its coefficients a, b, c.',
+    href: '/class-9/maths/ganita-manjari/0904ch13/two-variables-one-line/ex13.1',
+    hrefLabel: 'Open Exercise 13.1',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch12-ex12-end-solutions',
     date: '2026-12-19',
     type: 'content',
