@@ -14,6 +14,7 @@ import {
   smartSessionName, type AISession, type ChatMessage,
 } from '@/lib/aiHistory';
 import { cn } from '@/utils/helpers';
+import { copyText } from '@/utils/clipboard';
 
 type Mode = 'doubt' | 'explain' | 'simplify' | 'revision' | 'logic';
 const MODES: { id: Mode; label: string }[] = [
@@ -144,7 +145,7 @@ export default function AIFloatBubble({ isOpen, onToggle, initialContext }: { is
   }, [initialContext]);
 
   function copyPrompt(text: string, id: string) {
-    void navigator.clipboard.writeText(text.replace(/\*\*/g, '').replace(/\$+/g, ''));
+    void copyText(text.replace(/\*\*/g, '').replace(/\$+/g, ''));
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   }

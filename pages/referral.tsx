@@ -4,6 +4,7 @@ import Layout from '@/components/layout/Layout';
 import { useAuthStore } from '@/store/authStore';
 import { useRouter } from 'next/router';
 import toast from 'react-hot-toast';
+import { copyText } from '@/utils/clipboard';
 
 export default function ReferralPage() {
   const { user, isGuest } = useAuthStore();
@@ -19,7 +20,7 @@ export default function ReferralPage() {
   const referralLink = `${typeof window !== 'undefined' ? window.location.origin : 'https://solvencert-novexa.vercel.app'}/signup?ref=${user?.referral_code}`;
 
   async function copyLink() {
-    await navigator.clipboard.writeText(referralLink);
+    await copyText(referralLink);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
     toast.success('Referral link copied!');

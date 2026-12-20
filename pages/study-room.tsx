@@ -14,6 +14,7 @@ import { supabase } from '@/lib/supabase';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { cn } from '@/utils/helpers';
 import toast from 'react-hot-toast';
+import { copyText } from '@/utils/clipboard';
 
 type Tool  = 'pen' | 'marker' | 'pencil' | 'eraser' | 'line' | 'rect' | 'circle' | 'text';
 type Color = string;
@@ -181,7 +182,7 @@ export default function StudyRoomPage() {
 
   function copyInviteLink() {
     if (!code) return;
-    navigator.clipboard.writeText(`${window.location.origin}/study-room?code=${code}`);
+    copyText(`${window.location.origin}/study-room?code=${code}`);
     toast.success('Invite link copied!');
   }
 

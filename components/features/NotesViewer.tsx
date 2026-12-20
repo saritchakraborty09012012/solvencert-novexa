@@ -6,6 +6,7 @@ import {
 import { cn } from '@/utils/helpers';
 import ReadAloud from './ReadAloud';
 import type { NotesData, NotesPage } from '@/types/database';
+import { copyText } from '@/utils/clipboard';
 
 interface Props {
   notes: NotesData;
@@ -153,7 +154,7 @@ export default function NotesViewer({ notes, noteId, onRate, currentRating, onSh
       }
       text += '\n';
     }
-    navigator.clipboard.writeText(text);
+    copyText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

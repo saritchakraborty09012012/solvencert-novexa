@@ -11,6 +11,7 @@ import { cn } from '@/utils/helpers';
 import { getNotesRemaining, incrementNotesGen, hasReachedNotesLimit } from '@/lib/guestLimits';
 import toast from 'react-hot-toast';
 import type { GeneratedNote, NotesData } from '@/types/database';
+import { copyText } from '@/utils/clipboard';
 
 export default function NotesPage() {
   const { user, isGuest } = useAuthStore();
@@ -131,7 +132,7 @@ export default function NotesPage() {
     });
     if (data) {
       const url = `${window.location.origin}/notes/shared/${data}`;
-      navigator.clipboard.writeText(url);
+      copyText(url);
       toast.success('Share link copied to clipboard!');
     }
   }

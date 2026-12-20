@@ -15,6 +15,7 @@ import { cn } from '@/utils/helpers';
 import { getSubjectBackground } from '@/utils/helpers';
 import QuestionNav from '@/components/features/QuestionNav';
 import { htmlToPdf } from '@/lib/pdf';
+import { copyText } from '@/utils/clipboard';
 
 export function QuestionBlock({ q, sectionId, sectionTitle, chapterCode, contentSlug, contentTitle, chapterNumber, onGuestBlock }: {
   q: EnglishQuestion; sectionId: string; sectionTitle: string;
@@ -99,7 +100,7 @@ export function QuestionBlock({ q, sectionId, sectionTitle, chapterCode, content
               <div className="flex items-center justify-between mt-2">
                 <div className="answer-actions">
                   <ReadAloud text={q.answer} size="sm" />
-                  <button onClick={() => navigator.clipboard.writeText(q.answer)}
+                  <button onClick={() => copyText(q.answer)}
                     className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]">
                     ⎘ Copy
                   </button>

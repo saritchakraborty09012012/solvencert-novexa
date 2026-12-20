@@ -10,6 +10,7 @@ import Layout from '@/components/layout/Layout';
 import MathRenderer from '@/components/features/MathRenderer';
 import { CLASS_9_SUBJECTS } from '@/lib/content';
 import toast from 'react-hot-toast';
+import { copyText } from '@/utils/clipboard';
 
 /* ---------------------------------- types ---------------------------------- */
 
@@ -770,7 +771,7 @@ export default function AnswerCheckerPage() {
                                       </span>
                                       <div className="flex gap-1.5">
                                         <button
-                                          onClick={() => { navigator.clipboard.writeText(ws.answer || '').then(() => toast.success('Copied')); }}
+                                          onClick={() => { copyText(ws.answer || '').then(() => toast.success('Copied')); }}
                                           className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[10px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-2)]">
                                           <Copy size={10} /> Copy
                                         </button>

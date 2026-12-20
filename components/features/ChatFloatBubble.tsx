@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { useCollabStore, attachCollabChannel } from '@/store/collabStore';
 import ChatSidebar from '@/components/collab/ChatSidebar';
 import toast from 'react-hot-toast';
+import { copyText } from '@/utils/clipboard';
 
 const INVITE_KEY = 'collab_invite_seen_';
 
@@ -59,7 +60,7 @@ export default function ChatFloatBubble({ isOpen, onToggle }: Props) {
           if (msg) throw new Error(msg);
         }
       } else {
-        await navigator.clipboard.writeText(link);
+        await copyText(link);
         toast.success('Link copied! Share it with your friend.');
       }
     } catch (e: unknown) {

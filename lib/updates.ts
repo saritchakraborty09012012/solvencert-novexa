@@ -60,6 +60,14 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'copy-buttons-and-pdf-redesign',
+    date: '2026-12-20',
+    type: 'fix',
+    title: 'Copy buttons fixed & prettier PDFs',
+    summary: 'Copy now works everywhere (with a fallback), AI answers get Share + Regenerate, and solution PDFs have a new designed look.',
+    body: 'Copy buttons across the site now use one robust clipboard helper with a fallback, so they work even when the browser blocks the modern API. AI Follow-up answers get Copy, Share and Regenerate buttons. Solution PDF downloads keep downloading directly but now come with a branded header, question chips, answer-key callouts and page numbers.',
+  },
+  {
     id: 'maths-p2-ch13-ex13-3-solutions',
     date: '2026-12-19',
     type: 'content',

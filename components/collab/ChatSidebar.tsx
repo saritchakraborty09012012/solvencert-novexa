@@ -11,6 +11,7 @@ import { useCollabStore, isMemberOnline, lastActiveLabel, type CollabMember } fr
 import { getInitialsColor } from '@/utils/helpers';
 import toast from 'react-hot-toast';
 import type { ChatGroup, ChatMessage } from '@/types/database';
+import { copyText } from '@/utils/clipboard';
 
 interface Membership { group_id: string; user_id: string; nickname: string | null; last_read_at: string }
 
@@ -65,7 +66,7 @@ export default function ChatSidebar({ onClose }: { onClose: () => void }) {
         if (msg) throw new Error(msg);
       }
     } else {
-      await navigator.clipboard.writeText(link);
+      await copyText(link);
       toast.success('Link copied! Share it with your friend.');
     }
     setInviteOpen(false);

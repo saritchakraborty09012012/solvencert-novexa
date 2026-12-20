@@ -7,6 +7,7 @@ import AutoGrowTextarea from '@/components/features/AutoGrowTextarea';
 import { useFeedbackStore } from '@/store/feedbackStore';
 import { cn } from '@/utils/helpers';
 import { Brain, Copy, Check, Send, Sparkles, Loader2, MessagesSquare } from 'lucide-react';
+import { copyText } from '@/utils/clipboard';
 
 interface Msg { role: 'user' | 'ai'; text: string; }
 
@@ -21,7 +22,7 @@ const SUGGESTIONS = [
 function CopyBtn({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <button onClick={async () => { await navigator.clipboard.writeText(text.replace(/\*\*/g, '').replace(/\$+/g, '')); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
+    <button onClick={async () => { await copyText(text.replace(/\*\*/g, '').replace(/\$+/g, '')); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
       className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-all',
         copied ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>
       {copied ? <Check size={11} /> : <Copy size={11} />}

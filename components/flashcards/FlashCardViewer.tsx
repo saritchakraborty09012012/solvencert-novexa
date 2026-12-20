@@ -4,6 +4,7 @@ import {
   Maximize2, Minimize2, Menu, Share2, Volume2, VolumeX, X, Check, ChevronDown,
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
+import { copyText } from '@/utils/clipboard';
 
 interface FlashCardViewerProps {
   classLevel: number;
@@ -90,7 +91,7 @@ export default function FlashCardViewer({
 
   const handleCopy = useCallback(async () => {
     const text = currentQuestions.map((q, i) => 'Q' + (i + 1) + ': ' + q.question + '\nA: ' + q.answer).join('\n\n');
-    await navigator.clipboard.writeText(text);
+    await copyText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }, [currentQuestions]);
@@ -124,7 +125,7 @@ export default function FlashCardViewer({
     const url = shareToken
       ? window.location.origin + '/flash-cards/share/' + shareToken
       : window.location.href;
-    await navigator.clipboard.writeText(url);
+    await copyText(url);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }, [shareToken]);

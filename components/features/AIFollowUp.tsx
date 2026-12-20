@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Sparkles, ChevronUp, ChevronDown, Send, Loader2, Pencil, Copy, Check, X, Trash2 } from 'lucide-react';
+import { Sparkles, ChevronUp, ChevronDown, Send, Loader2, Pencil, Share2, RotateCcw, X, Trash2 } from 'lucide-react';
+import CopyButton from './CopyButton';
+import { copyText, cleanForCopy } from '@/utils/clipboard';
 import ReadAloud from './ReadAloud';
 import MicButton from './MicButton';
 import FileAttach, { AttachedFile } from './FileAttach';
@@ -25,14 +27,29 @@ interface Props {
   onGuestBlock: () => void;
 }
 
-function CopyBtn({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
+function ShareBtn({ text }: { text: string }) {
+  const [shared, setShared] = useState(false);
+  async function go() {
+    const plain = cleanForCopy(text);
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({ title: 'SolveNCERT AI answer', text: plain });
+      } else {
+        const ok = await copyText(plain);
+        if (!ok) return;
+      }
+      setShared(true);
+      setTimeout(() => setShared(false), 2000);
+    } catch {
+      // user cancelled the share sheet
+    }
+  }
   return (
-    <button onClick={async () => { await navigator.clipboard.writeText(text.replace(/\*\*/g, '').replace(/\$+/g, '')); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
+    <button onClick={go} title="Share answer"
       className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-all',
-        copied ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>
-      {copied ? <Check size={11} /> : <Copy size={11} />}
-      <span>{copied ? 'Copied' : 'Copy'}</span>
+        shared ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>
+      <Share2 size={11} />
+      <span>{shared ? 'Shared' : 'Share'}</span>
     </button>
   );
 }
@@ -48,7 +65,6 @@ export default function AIFollowUp({ context, subject, chapterNumber, exerciseLa
   const [promptWasSpeech, setPromptWasSpeech] = useState(false);
   const [editing, setEditing] = useState(false);
   const [editText, setEditText] = useState('');
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
   const { user } = useAuthStore();
   const eff = useCollabEffective();
   const [threads, setThreads] = useState<{ id: string; question: string; answer: string; done_by_name: string | null; done_by_id: string | null; created_at: string }[]>([]);
@@ -110,7 +126,7 @@ export default function AIFollowUp({ context, subject, chapterNumber, exerciseLa
     });
   }
 
-  async function ask(forcedQuery?: string, isSpeech = false) {
+  async function ask(forcedQuery?: string, isSpeech = false, persist = true) {
     const q = (forcedQuery ?? query).trim();
     if ((!q && files.length === 0) || loading) return;
     setLoading(true);
@@ -128,18 +144,12 @@ export default function AIFollowUp({ context, subject, chapterNumber, exerciseLa
       setReply(ans);
       setQuery('');
       setEditing(false);
-      if (q) {
+      if (q && persist) {
         void persistThread(q, ans);
         void persistSession(q, ans);
       }
     } catch { setReply('Connection error.'); }
     finally { setLoading(false); }
-  }
-
-  function copyPrompt() {
-    navigator.clipboard.writeText(prompt.replace(/\*\*/g, '').replace(/\$+/g, ''));
-    setCopiedPrompt(true);
-    setTimeout(() => setCopiedPrompt(false), 2000);
   }
 
   return (
@@ -163,12 +173,7 @@ export default function AIFollowUp({ context, subject, chapterNumber, exerciseLa
                     className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium bg-[var(--surface-0)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)] hover:text-blue-500 transition-all">
                     <Pencil size={11} /> Edit
                   </button>
-                  <button onClick={copyPrompt} title="Copy question"
-                    className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-all',
-                      copiedPrompt ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-0)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>
-                    {copiedPrompt ? <Check size={11} /> : <Copy size={11} />}
-                    <span>{copiedPrompt ? 'Copied' : 'Copy'}</span>
-                  </button>
+                  <CopyButton text={() => prompt.replace(/\*\*/g, '')} label="Copy" title="Copy question" />
                 </div>
               </div>
             </div>
@@ -200,9 +205,16 @@ export default function AIFollowUp({ context, subject, chapterNumber, exerciseLa
             <div className="text-xs text-[var(--text-secondary)] bg-[var(--surface-1)] rounded-xl p-3 leading-relaxed">
               <MathRenderer text={reply} />
               <div className="flex items-center justify-between mt-2">
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   <ReadAloud text={reply} size="sm" autoPlay={promptWasSpeech} />
-                  <CopyBtn text={reply} />
+                  <CopyButton text={() => cleanForCopy(reply)} label="Copy" />
+                  <ShareBtn text={reply} />
+                  <button onClick={() => ask(prompt, promptWasSpeech, false)} disabled={loading || !prompt}
+                    title="Regenerate answer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)] disabled:opacity-40 transition-all">
+                    <RotateCcw size={11} />
+                    <span>Regenerate</span>
+                  </button>
                 </div>
                 <ReportFlag reportedContent={reply} onGuestBlock={onGuestBlock} />
               </div>

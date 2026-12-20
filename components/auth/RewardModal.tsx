@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Gift, Copy, Check, Share2, X, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { copyText } from '@/utils/clipboard';
 
 const CONFETTI_COLORS = ['#f59e0b', '#fbbf24', '#fde68a', '#ef4444', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#e2c37a', '#38bdf8'];
 
@@ -31,7 +32,7 @@ export default function RewardModal({ referralCode, onClose }: Props) {
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(referralLink);
+      await copyText(referralLink);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
       toast.success('Referral link copied!');

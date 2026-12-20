@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { cn } from '@/utils/helpers';
 import toast from 'react-hot-toast';
 import { formatDate } from '@/utils/helpers';
+import { copyText } from '@/utils/clipboard';
 
 interface Session {
   id:          string;
@@ -109,7 +110,7 @@ export default function InvitePage() {
   }
 
   async function copyLink(link: string, id: string) {
-    await navigator.clipboard.writeText(link);
+    await copyText(link);
     setCopied(id);
     setTimeout(() => setCopied(null), 2000);
     toast.success('Link copied!');

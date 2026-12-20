@@ -20,7 +20,6 @@ import {
 import { useAuthStore } from '@/store/authStore';
 import { hasReachedGuestLimit, incrementSolutionView } from '@/lib/guestLimits';
 import { cn, getSubjectBackground } from '@/utils/helpers';
-import { htmlToPdf } from '@/lib/pdf';
 
 interface PageProps {
   chapterCode: string;
@@ -51,105 +50,65 @@ export default function MathsChapterPage({ chapterCode, chapterSlug, chapter, al
 
   async function downloadPDF() {
     if (!chapter) return;
-    const { jsPDF } = await import('jspdf');
+    const { downloadSolutionsPdf } = await import('@/lib/solutionPdf');
     const exercises = sel === 'all' ? chapter.exercises : chapter.exercises.filter(e => e.id === sel);
-    const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
-    let y = 48;
-    const write = (line: string) => { if (y > 790) { pdf.addPage(); y = 48; } pdf.text(line, 48, y); y += 16; };
-    const writeWrapped = (text: string, size: number, style: 'normal' | 'italic' = 'normal') => {
-      pdf.setFont('helvetica', style); pdf.setFontSize(size);
-      pdf.splitTextToSize(text, 510).forEach((l: string) => write(l));
-      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(10);
-    };
-    // jsPDF has no markdown: drop inline figure markers and flatten pipe tables.
-    const isTableRule = (line: string) =>
-      /^\s*\|/.test(line) && line.split('').every(ch => '|-: \t'.includes(ch));
-    const flatten = (text: string) => text
-      .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
-      .split('\n')
-      .filter(line => !isTableRule(line))
-      .join('\n')
-      .replace(/\|/g, ' | ')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim();
-    pdf.setFontSize(16); pdf.text(`Chapter ${chapter.number}: ${chapter.title}`, 48, y); y += 20;
-    pdf.setFontSize(10);
-    write(`Class 9 Maths · Ganita Manjari ${bookLabel} · NCERT 2026 Revised Syllabus`);
-    y += 10;
+    const questions: { number: string; question: string; answerKey?: string; solution?: string; figure?: string }[] = [];
     for (const ex of exercises) {
-      pdf.setFontSize(13); write(ex.title); pdf.setFontSize(10); y += 6;
       let lastPage: number | undefined;
       for (const q of ex.questions) {
         const gm = q as GmQuestion;
-        if (gm.page !== undefined && gm.page !== lastPage) {
-          lastPage = gm.page;
-          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11);
-          write(`Page ${gm.page}`);
-          pdf.setFont('helvetica', 'normal'); pdf.setFontSize(10);
-          y += 4;
-        }
-        if (gm.instruction) { writeWrapped(gm.instruction, 10, 'italic'); y += 4; }
-        const starred = q.number.includes('\u2605');
-        const num = q.number.replace(/\u2605/g, '');
         const sep = q.plainText.indexOf('\n\n');
-        const qPart = flatten(sep >= 0 ? q.plainText.slice(0, sep) : q.plainText);
-        const sPart = sep >= 0 ? flatten(q.plainText.slice(sep + 2)) : '';
-        writeWrapped(`Q${starred ? '*' : ''}${num}. ${qPart}`, 10);
+        const qPart = (sep >= 0 ? q.plainText.slice(0, sep) : q.plainText).replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
+        const sPart = sep >= 0 ? q.plainText.slice(sep + 2) : '';
+        const num = q.number.replace(/\u2605/g, '') + (q.number.includes('\u2605') ? '*' : '');
+        let pageNote = '';
+        if (gm.page !== undefined && gm.page !== lastPage) { lastPage = gm.page; pageNote = `[Book page ${gm.page}] `; }
+        let figure: string | undefined;
         if (gm.figure) {
-          try {
-            const png = await svgToPngDataUrl(gm.figure.svg);
-            const props = pdf.getImageProperties(png);
-            const w = 160;
-            const h = (w * props.height) / props.width;
-            if (y + h + 30 > 790) { pdf.addPage(); y = 48; }
-            pdf.addImage(png, 'PNG', 48 + (510 - w) / 2, y, w, h);
-            y += h + 4;
-            if (gm.figure.caption) {
-              pdf.setFontSize(9);
-              const capW = pdf.getTextWidth(gm.figure.caption);
-              pdf.text(gm.figure.caption, 48 + (510 - capW) / 2, y);
-              y += 14;
-              pdf.setFontSize(10);
-            }
-          } catch { /* skip figure if rasterisation fails */ }
+          try { figure = await svgToPngDataUrl(gm.figure.svg); } catch { /* skip unrenderable figure */ }
         }
-        if (sPart) { y += 4; writeWrapped(sPart, 10); }
-        y += 6;
+        questions.push({
+          number: `${ex.id === exercises[0].id ? '' : ex.id + ' '}${num}`,
+          question: `${pageNote}${gm.instruction ? gm.instruction + '  ' : ''}${qPart}`,
+          answerKey: gm.answerKey,
+          solution: sPart,
+          figure,
+        });
       }
-      y += 8;
     }
-    pdf.setFontSize(9);
-    write('SolveNCERT — Powered by NDe · formerly NOVEXA | solvencert · NCERT 2026 Revised Syllabus');
-    pdf.save(`class-9-maths-${chapter.code}-${sel === 'all' ? 'all-exercises' : sel}-solutions.pdf`);
+    downloadSolutionsPdf({
+      filename: `class-9-maths-${chapter.code}-${sel === 'all' ? 'all-exercises' : sel}-solutions.pdf`,
+      title: `Chapter ${chapter.number}: ${chapter.title}`,
+      subtitle: `Class 9 Maths  -  Ganita Manjari ${bookLabel}  -  NCERT 2026 Revised Syllabus`,
+      questions,
+    });
   }
 
   async function downloadAnswerKeys() {
     if (!chapter) return;
-    await import('jspdf');
+    const { downloadSolutionsPdf } = await import('@/lib/solutionPdf');
     const exercises = sel === 'all' ? chapter.exercises : chapter.exercises.filter(e => e.id === sel);
-    const html = `<html><head><title>${chapter.title} — Answer Keys Only</title>
-    <style>body{font-family:Georgia,serif;max-width:720px;margin:0 auto;padding:24px;font-size:13px;line-height:1.8}
-    h1{font-size:22px;border-bottom:2px solid #2563eb;padding-bottom:8px}h2{font-size:15px;color:#2563eb;margin-top:20px}
-    .q{margin:10px 0;padding:10px;border-left:3px solid #2563eb;background:#eff6ff;border-radius:0 8px 8px 0}
-    .footer{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:8px 24px;font-size:10px;color:#6b7280;border-top:1px solid #dde3f0;text-align:center}
-    @media print{body{padding-bottom:40px}}</style></head><body>
-    <h1>Chapter ${chapter.number}: ${chapter.title} — Answer Keys</h1>
-    <p style="color:#6b7280;font-size:12px;margin-bottom:20px">Class 9 Maths (Ganita Manjari ${bookLabel}) · Quick-reference answer keys only · NCERT 2026 Revised Syllabus</p>
-    ${exercises.map(ex => {
+    const questions: { number: string; question: string; answerKey?: string }[] = [];
+    for (const ex of exercises) {
       let lastPage: number | undefined;
-      return `<h2>${ex.title}</h2>${ex.questions.map(q => {
-        let pageHead = '';
-        if (q.page !== undefined && q.page !== lastPage) {
-          lastPage = q.page;
-          pageHead = `<h3 style="font-size:13px;color:#2563eb;margin:16px 0 4px">Page ${q.page}</h3>`;
-        }
-        return `${pageHead}
-      <div class="q"><p><strong>Q${q.number.replace(/\u2605/g, '')}.</strong> ${q.answerKey.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')}</p></div>`;
-      }).join('')}`;
-    }).join('')}
-    <div class="footer">SolveNCERT — Powered by NDe · formerly NOVEXA | solvencert · NCERT 2026 Revised Syllabus</div>
-    </body></html>`;
-    htmlToPdf(html, `class-9-maths-${chapter.code}-${sel === 'all' ? 'all-exercises' : sel}-answer-keys.pdf`);
+      for (const q of ex.questions) {
+        const sep = q.plainText.indexOf('\n\n');
+        const qPart = (sep >= 0 ? q.plainText.slice(0, sep) : q.plainText).replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
+        let pageNote = '';
+        if (q.page !== undefined && q.page !== lastPage) { lastPage = q.page; pageNote = `[Book page ${q.page}] `; }
+        questions.push({
+          number: `${ex.id} ${q.number.replace(/\u2605/g, '')}`,
+          question: `${pageNote}${qPart}`,
+          answerKey: q.answerKey,
+        });
+      }
+    }
+    downloadSolutionsPdf({
+      filename: `class-9-maths-${chapter.code}-${sel === 'all' ? 'all-exercises' : sel}-answer-keys.pdf`,
+      title: `Chapter ${chapter.number}: ${chapter.title} - Answer Keys`,
+      subtitle: `Class 9 Maths  -  Ganita Manjari ${bookLabel}  -  Quick-reference answer keys  -  NCERT 2026 Revised Syllabus`,
+      questions,
+    });
   }
 
   if (!chapter) {

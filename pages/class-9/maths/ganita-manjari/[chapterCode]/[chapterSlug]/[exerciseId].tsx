@@ -71,48 +71,22 @@ export default function MathsExercisePage({
 
   async function downloadExercisePDF() {
     if (!chapter || !exercise) return;
-    const { jsPDF } = await import('jspdf');
+    const { downloadSolutionsPdf } = await import('@/lib/solutionPdf');
     const ex = exercise;
-    const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
-    let y = 48;
-    const write = (line: string) => { if (y > 790) { pdf.addPage(); y = 48; } pdf.text(line, 48, y); y += 16; };
-    const writeWrapped = (text: string, size: number) => {
-      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(size);
-      pdf.splitTextToSize(text, 510).forEach((l: string) => write(l));
-      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(10);
-    };
-    pdf.setFontSize(16); pdf.text(`Chapter ${chapter.number}: ${chapter.title}`, 48, y); y += 20;
-    pdf.setFontSize(10);
-    write(`Class 9 Maths · Ganita Manjari ${bookLabel} · NCERT 2026 Revised Syllabus`);
-    y += 10;
-    pdf.setFontSize(13); write(ex.title); pdf.setFontSize(10); y += 6;
-    for (const q of ex.questions) {
-      const gm = q as GmQuestion;
-      pdf.setFont('helvetica', 'bold');
-      write(`Q${gm.number.replace(/\u2605/g, '')}.`);
-      pdf.setFont('helvetica', 'normal');
-      // jsPDF has no markdown: drop inline figure markers and flatten pipe tables.
-      const isTableRule = (line: string) =>
-        /^\s*\|/.test(line) && line.split('').every(ch => '|-: \t'.includes(ch));
-      const plainQuestion = (gm.md ? gm.md.text : gm.plainText)
-        .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
-        .split('\n')
-        .filter(line => !isTableRule(line))
-        .join('\n')
-        .replace(/\|/g, ' | ')
-        .replace(/\n{3,}/g, '\n\n')
-        .replace(/\$/g, '')
-        .trim();
-      writeWrapped(plainQuestion, 10);
-      writeWrapped(`Answer Key: ${gm.answerKey}`, 10);
-      if (gm.md) {
-        pdf.setFont('helvetica', 'italic');
-        writeWrapped(`Solution: ${gm.md.school}`, 10);
-        pdf.setFont('helvetica', 'normal');
-      }
-      y += 6;
-    }
-    pdf.save(`class-9-maths-${chapter.code}-${exercise.id}-solutions.pdf`);
+    downloadSolutionsPdf({
+      filename: `class-9-maths-${chapter.code}-${ex.id}-solutions.pdf`,
+      title: `Chapter ${chapter.number}: ${chapter.title}`,
+      subtitle: `${ex.title}  -  Class 9 Maths  -  Ganita Manjari ${bookLabel}  -  NCERT 2026 Revised Syllabus`,
+      questions: ex.questions.map(q => {
+        const gm = q as GmQuestion;
+        return {
+          number: gm.number.replace(/\u2605/g, ''),
+          question: gm.md ? gm.md.text : gm.plainText,
+          answerKey: gm.answerKey,
+          solution: gm.md ? gm.md.school : undefined,
+        };
+      }),
+    });
   }
 
   if (!chapter || !exercise) {

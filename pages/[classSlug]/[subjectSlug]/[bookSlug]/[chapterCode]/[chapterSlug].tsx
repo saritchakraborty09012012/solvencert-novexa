@@ -21,6 +21,7 @@ import { hasReachedGuestLimit, incrementSolutionView } from '@/lib/guestLimits';
 import { cn } from '@/utils/helpers';
 import { getSubjectBackground } from '@/utils/helpers';
 import { htmlToPdf } from '@/lib/pdf';
+import { copyText } from '@/utils/clipboard';
 
 async function savePdf(html: string, filename: string) {
   await import('jspdf');
@@ -46,7 +47,7 @@ function sstBranch(chNumber: number, bookSlug?: string): string | null {
 
 function CopyBtn({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
-  async function go() { await navigator.clipboard.writeText(text.replace(/\*\*/g,'').replace(/\$+/g,'').replace(/<[^>]+>/g,'')); setCopied(true); setTimeout(()=>setCopied(false),2000); }
+  async function go() { await copyText(text.replace(/\*\*/g,'').replace(/\$+/g,'').replace(/<[^>]+>/g,'')); setCopied(true); setTimeout(()=>setCopied(false),2000); }
   return (
     <button onClick={go} className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-all',
       copied ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>

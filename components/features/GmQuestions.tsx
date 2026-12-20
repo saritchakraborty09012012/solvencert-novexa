@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
-import { BookOpen, Copy, Check, KeyRound, Loader2, Lightbulb, Baby, X } from 'lucide-react';
+import { BookOpen, KeyRound, Loader2, Lightbulb, Baby, X } from 'lucide-react';
 import ReadAloud from '@/components/features/ReadAloud';
+import CopyButton from '@/components/features/CopyButton';
+import { cleanForCopy } from '@/utils/clipboard';
 import AIFollowUp from '@/components/features/AIFollowUp';
 import GuestPaywall from '@/components/features/GuestPaywall';
 import BookmarkButton from '@/components/features/BookmarkButton';
@@ -12,19 +14,7 @@ import type { MathsSourceQuestion } from '@/lib/content-maths-source';
 import type { Chapter } from '@/lib/content';
 
 function CopyBtn({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-  async function go() {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-  return (
-    <button onClick={go} className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-all',
-      copied ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>
-      {copied ? <Check size={11} /> : <Copy size={11} />}
-      <span>{copied ? 'Copied' : 'Copy'}</span>
-    </button>
-  );
+  return <CopyButton text={() => cleanForCopy(text)} label="Copy" />;
 }
 
 // ── Part II adapter ─────────────────────────────────────────────────────────

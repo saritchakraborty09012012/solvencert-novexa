@@ -16,6 +16,7 @@ import { SCIENCE_CHAPTERS, type ScienceQuestion } from '@/lib/content-science';
 import { cn } from '@/utils/helpers';
 import { getSubjectBackground } from '@/utils/helpers';
 import { htmlToPdf } from '@/lib/pdf';
+import { copyText } from '@/utils/clipboard';
 
 async function savePdf(html: string, filename: string) {
   await import('jspdf');
@@ -25,7 +26,7 @@ async function savePdf(html: string, filename: string) {
 function CopyBtn({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <button onClick={async () => { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
+    <button onClick={async () => { await copyText(text); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
       className={cn('inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium transition-all',
         copied ? 'bg-green-100 dark:bg-green-900/30 text-green-600 border-green-200' : 'bg-[var(--surface-2)] text-[var(--text-muted)] border-transparent hover:border-[var(--border)]')}>
       {copied ? '✓ Copied' : '⎘ Copy'}
