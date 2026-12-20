@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-synthetic-proofs',
+    date: '2026-12-20',
+    type: 'content',
+    title: 'Maths II Ch12: pure geometry proofs',
+    summary: 'Ex 12.1 Q3 and chapter-end Q21, Q22, Q24 rewritten without coordinates, with a proper triangulation proof.',
+    body: 'Maths Part II, Chapter 12: Ex 12.1 Q3(ii)–(iii) counterexamples are now built synthetically (an isosceles dart with AB = CD and reflex 225°; a symmetric dart with 30°, 90°, 30°, 210°). Chapter-end Q22(iii) uses lengths and the cosine rule instead of slopes, Q24 (shaded fraction 1/5) is proved by similar triangles (line spacing 2/√5, area 4/5 of 4), and Q21 replaces a step that only worked for convex polygons with a proper ear-triangulation induction. All rewrites verified numerically.',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.end',
+    hrefLabel: 'See Chapter 12',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch13-reflect-solutions',
     date: '2026-12-20',
     type: 'content',
