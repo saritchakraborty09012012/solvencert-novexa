@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BookOpen, ChevronRight, ChevronLeft, Sparkles, Loader2, Zap, ChevronUp, ChevronDown } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
+import { supabase } from '@/lib/supabase';
 import toast from 'react-hot-toast';
 import Router from 'next/router';
 
@@ -117,9 +118,15 @@ export default function QuizCreator({ onQuizGenerated }: QuizCreatorProps) {
         numQuestions: numQ,
       };
       const guestId = isGuest ? `guest_${localStorage.getItem('sn_guest_id') || (() => { const id = crypto.randomUUID().slice(0, 8); localStorage.setItem('sn_guest_id', id); return id; })()}` : undefined;
+      // Forward the user's token so the API acts as them (RLS keeps writes to their own rows).
+      let authToken = '';
+      if (!isGuest) {
+        const { data: { session } } = await supabase.auth.getSession();
+        authToken = session?.access_token || '';
+      }
       const res = await fetch('/api/quiz/generate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}) },
         body: JSON.stringify({ config, userId: isGuest ? guestId : user?.id }),
       });
       const data = await res.json();

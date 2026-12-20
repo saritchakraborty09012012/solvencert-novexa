@@ -189,9 +189,10 @@ export default function QuizPage() {
       if (isGuestQuiz) { submitLocally(); return; }
 
       const entries = questions.map(q => ({ questionId: q.id, answer: answers[q.id] || '', timeSpent: 0 }));
+      const { data: { session } } = await supabase.auth.getSession();
       const res = await fetch('/api/quiz/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}) },
         body: JSON.stringify({ attemptId: attempt.id, answers: entries, timeTaken }),
       });
       if (!res.ok) throw new Error('Submit failed');

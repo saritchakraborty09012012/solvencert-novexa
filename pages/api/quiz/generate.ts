@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { supabase } from '@/lib/supabase';
+import { supabase, createUserClient } from '@/lib/supabase';
 import { generateQuiz } from '@/lib/quiz/generator';
 import type { QuizConfig, QuizQuestion } from '@/types/quiz';
 import { isTrialActive } from '@/lib/plan';
@@ -50,16 +50,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const numQuestions = config.numQuestions || 10;
 
+  // Act as the calling user when their access token is forwarded: RLS then
+  // guarantees every read/write below stays inside that user's own rows.
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const db = token ? createUserClient(token) : supabase;
+
   let uid = userId || 'guest';
+  let authedUserId: string | null = null;
   let isPremium = false;
   let isGuest = uid.startsWith('guest');
 
   if (!isGuest && uid !== 'guest') {
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await db.auth.getUser();
     if (user) {
       uid = user.id;
+      authedUserId = user.id;
       isGuest = false;
-      const { data: profile } = await supabase.from('profiles').select('plan, trial_ends_at').eq('id', user.id).single();
+      const { data: profile } = await db.from('profiles').select('plan, trial_ends_at').eq('id', user.id).maybeSingle();
       isPremium = profile?.plan === 'premium' || isTrialActive(profile);
     }
   }
@@ -95,46 +102,50 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const attemptId = crypto.randomUUID();
 
-    const insertData: any = {
-      id: attemptId,
-      user_id: uid,
-      class_num: config.classNum,
-      subject: config.subject,
-      book: config.book,
-      book_slug: config.bookSlug,
-      chapter: config.chapter || null,
-      chapter_slug: config.chapterSlug || null,
-      difficulty: config.difficulty,
-      total_questions: questions.length,
-      time_limit_seconds: questions.length * 60,
-      status: 'in_progress',
-    };
+    // Persist only for a verified signed-in user (the client caches the quiz
+    // for guests, so no 'guest' row is ever written to quiz_attempts).
+    if (authedUserId) {
+      const insertData: any = {
+        id: attemptId,
+        user_id: authedUserId,
+        class_num: config.classNum,
+        subject: config.subject,
+        book: config.book,
+        book_slug: config.bookSlug,
+        chapter: config.chapter || null,
+        chapter_slug: config.chapterSlug || null,
+        difficulty: config.difficulty,
+        total_questions: questions.length,
+        time_limit_seconds: questions.length * 60,
+        status: 'in_progress',
+      };
 
-    const { error: insertErr } = await supabase.from('quiz_attempts').insert(insertData);
-    if (insertErr) {
-      console.error('Failed to save quiz attempt:', insertErr.message);
-    }
+      const { error: insertErr } = await db.from('quiz_attempts').insert(insertData);
+      if (insertErr) {
+        console.error('Failed to save quiz attempt:', insertErr.message);
+      }
 
-    if (questions.length > 0) {
-      const { error: qErr } = await supabase.from('quiz_questions').insert(
-        questions.map((q: QuizQuestion, i: number) => ({
-          id: q.id,
-          attempt_id: attemptId,
-          question_index: i,
-          question_type: q.type,
-          question_text: q.text,
-          options: q.options || null,
-          correct_answer: q.correctAnswer,
-          explanation: q.explanation,
-          related_concept: q.relatedConcept,
-          revision_tip: q.revisionTip,
-          difficulty: q.difficulty,
-          topic: q.topic,
-          marks: q.marks,
-        }))
-      );
-      if (qErr) {
-        console.error('Failed to save quiz questions:', qErr.message);
+      if (questions.length > 0) {
+        const { error: qErr } = await db.from('quiz_questions').insert(
+          questions.map((q: QuizQuestion, i: number) => ({
+            id: q.id,
+            attempt_id: attemptId,
+            question_index: i,
+            question_type: q.type,
+            question_text: q.text,
+            options: q.options || null,
+            correct_answer: q.correctAnswer,
+            explanation: q.explanation,
+            related_concept: q.relatedConcept,
+            revision_tip: q.revisionTip,
+            difficulty: q.difficulty,
+            topic: q.topic,
+            marks: q.marks,
+          }))
+        );
+        if (qErr) {
+          console.error('Failed to save quiz questions:', qErr.message);
+        }
       }
     }
 

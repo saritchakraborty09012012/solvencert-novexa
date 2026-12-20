@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { supabase } from '@/lib/supabase';
+import { supabase, createUserClient } from '@/lib/supabase';
 import { addWrongQuestion, markWrongQuestionCorrect, updateAfterQuiz } from '@/lib/quiz/shared-knowledge';
 import type { QuizDifficulty } from '@/types/quiz';
 
@@ -12,13 +12,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (!attemptId || !Array.isArray(answers)) return res.status(400).json({ error: 'Missing attemptId or answers' });
 
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    // Act as the signed-in user so RLS only ever exposes their own attempt.
+    const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const db = token ? createUserClient(token) : supabase;
+    const { data: { user } } = await db.auth.getUser();
     const userId = user?.id;
 
-    const { data: attempt } = await supabase.from('quiz_attempts').select('*').eq('id', attemptId).single();
+    const { data: attempt } = await db.from('quiz_attempts').select('*').eq('id', attemptId).maybeSingle();
     if (!attempt) return res.status(404).json({ error: 'Attempt not found' });
 
-    const { data: questions } = await supabase.from('quiz_questions').select('*').eq('attempt_id', attemptId);
+    const { data: questions } = await db.from('quiz_questions').select('*').eq('attempt_id', attemptId);
 
     let correct = 0, incorrect = 0, skipped = 0;
     const weakTopics: string[] = [], strongTopics: string[] = [];
@@ -33,7 +36,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       else if (isCorrect) { correct++; strongTopics.push(q.topic); }
       else { incorrect++; weakTopics.push(q.topic); }
 
-      await supabase.from('quiz_questions')
+      await db.from('quiz_questions')
         .update({ student_answer: studentAnswer, is_correct: isCorrect, is_skipped: isSkipped })
         .eq('id', q.id);
 
@@ -50,7 +53,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const total = correct + incorrect + skipped;
     const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-    await supabase.from('quiz_attempts').update({
+    await db.from('quiz_attempts').update({
       correct_count: correct, incorrect_count: incorrect, skipped_count: skipped,
       score: correct, percentage, time_taken_seconds: timeTaken,
       status: 'completed', completed_at: new Date().toISOString(),

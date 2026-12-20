@@ -44,7 +44,12 @@ export default function SearchPage() {
     const res = await searchContent(q, { hitsPerPage: 12 });
     if (reqId !== requestRef.current) return; // a newer keystroke won
     if (!res.fallback && res.hits.length) {
-      setResults(res.hits.map(hitToResult));
+      // Merge instead of replace: the Algolia index and the local index do not
+      // cover exactly the same documents, so replacing made the result count
+      // flicker between runs (e.g. the chapter hit appearing only sometimes).
+      const remote = res.hits.map(hitToResult);
+      const seen = new Set(remote.map(r => r.url));
+      setResults([...remote, ...local.filter(l => !seen.has(l.url))]);
     }
     // fallback (or zero Algolia hits): keep the local results already shown
   }, []);

@@ -60,6 +60,14 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'quiz-db-save-jwt-dec20',
+    date: '2026-12-20',
+    type: 'fix',
+    title: 'Quizzes now save to your history',
+    summary: 'Quiz attempts are stored under your own account (row-level security), and search results no longer flicker.',
+    body: 'Quiz generation and submission now act as your signed-in account, so attempts, answers and scores are saved to your history and analytics (guests get no database rows at all). The 406 error on a quiz page is gone. Search now merges the Algolia and local results instead of replacing one with the other, so the same query always shows the same results. Home subject cards show the correct chapter counts (Mathematics 14 across Parts I & II, Advanced Science 9).',
+  },
+  {
     id: 'ui-audit-fixes-dec20',
     date: '2026-12-20',
     type: 'fix',

@@ -120,6 +120,24 @@ export const supabase: SupabaseClient<any> = new Proxy(
   }
 );
 
+/**
+ * A request-scoped client that acts as the signed-in user: the access token is
+ * forwarded as the Authorization header, so Row Level Security still enforces
+ * that the user can only read/write their own rows. Prefer this over the admin
+ * client for anything a user triggers.
+ */
+export function createUserClient(accessToken: string) {
+  if (!accessToken) throw new Error('Missing access token');
+  return createClient<any>(
+    requireEnv(supabaseUrl(), 'NEXT_PUBLIC_SUPABASE_URL'),
+    requireEnv(supabaseAnonKey(), 'NEXT_PUBLIC_SUPABASE_ANON_KEY'),
+    {
+      global: { headers: { Authorization: `Bearer ${accessToken}` } },
+      auth: { autoRefreshToken: false, persistSession: false },
+    }
+  );
+}
+
 // Server-side admin client (never expose to browser)
 export const createAdminClient = () => {
   if (typeof window !== 'undefined') {
