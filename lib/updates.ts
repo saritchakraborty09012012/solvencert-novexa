@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-diagram-audit-fixes',
+    date: '2026-12-20',
+    type: 'fix',
+    title: 'Maths II Ch12: 9 diagrams fixed',
+    summary: 'Medians, kite, rhombus, pentagon diagonals and more redrawn to match their solutions exactly.',
+    body: 'A geometry audit of every inline diagram in Maths Part II Ch12 found 7 wrong drawings and 2 misleading ones; all 9 are fixed: Ex 12.1 Q3 (reflex angle now drawn at the printed 206.57°), Ex 12.2 Q1 (rhombus diagonals now in the correct 6:8 proportion), Ex 12.3 Q2 (N exactly on the midpoint of AC), and chapter-end Q3 (arc at the labelled ∠AED), Q6 (the three medians now truly concurrent at the centroid), Q16 (a real kite with PR ⊥ QS, trapezium diagonals drawn), Q20 (the side no longer drawn as a diagonal), Q21 (region labels △1, △2, △3 in the correct triangles), Q22 (P and Q now on AB and AC with PQ = BC/2).',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.end',
+    hrefLabel: 'See Chapter 12',
+    partTwo: true,
+  },
+  {
     id: 'copy-buttons-and-pdf-redesign',
     date: '2026-12-20',
     type: 'fix',
