@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-forty-figures-fixed',
+    date: '2026-12-20',
+    type: 'fix',
+    title: 'Maths II: 40 book figures replaced',
+    summary: 'Ch12, Ch13 and Ch14 figures that showed the wrong page fragment now show the right textbook figure.',
+    body: 'A figure-by-figure visual comparison against the textbook found 40 wrong images in Maths Part II (Ch12, Ch13, Ch14): some showed a neighbouring figure or a fragment of page text (e.g. the pentagon figure was the next exercise’s parallelogram, the hat figure was just letters). Each was re-cropped from the book at 300 dpi and checked against the question it belongs to. Also: Science Ch3 Q6 assertion–reason part D corrected to (iii) (A true, R false), Science Ch10 Q3 option letter corrected to (iii) 5 Hz, and the English Ch5 notice no longer carries the site author’s name.',
+    href: '/class-9/maths/ganita-manjari',
+    hrefLabel: 'Open Maths',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch13-end-q1-figure',
     date: '2026-12-20',
     type: 'fix',

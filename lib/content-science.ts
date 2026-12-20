@@ -526,8 +526,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "number": "6",
             "text": "In each of the following cases (A, B, C and D), choose the correct option as given below: (i) Both (A) and (R) are true, and (R) is the correct explanation of (A). (ii) Both (A) and (R) are true, but (R) is not the correct explanation of (A). (iii) (A) is true, but (R) is false. (iv) (A) is false, but (R) is true. A. Assertion: Epithelium is well-suited for gas exchange in the lungs. Reason: It consists of multiple layers of tall cells that slow down diffusion. B. Assertion: Cardiac muscle can contract continuously without fatigue. Reason: Cardiac muscle cells have a high number of mitochondria and an abundant blood supply. C. Assertion: Tendons connect bone to bone and allow joint movement. Reason: Tendons are made of tough connective tissue that transmits force from muscle to bone. D. Assertion: In a hinge joint, movement occurs primarily in one plane. Reason: The bone ends are shaped to allow sliding in all directions.",
             "answer": {
-              "answerKey": "A:(iii) A true, R false. B:(i) Both true, R correct. C:(iv) A false, R true. D:(i) Both true, R correct.",
-              "solution": "A: (iii) — <u>Squamous epithelium</u> is suited for gas exchange (thin → fast diffusion), but R is false (it is thin/flat, not multi-layered). B: (i) — <u>Cardiac muscle</u> has abundant mitochondria → never fatigues; R correctly explains. C: (iv) — A is false: <u>tendons</u> connect muscle to bone (ligaments connect bone to bone). D: (i) — Hinge joint moves in one plane; both true and related."
+              "answerKey": "A:(iii) A true, R false. B:(i) Both true, R correct. C:(iv) A false, R true. D:(iii) A true, R false.",
+              "solution": "A: (iii) — <u>Squamous epithelium</u> is suited for gas exchange (thin → fast diffusion), but R is false (it is thin/flat, not multi-layered). B: (i) — <u>Cardiac muscle</u> has abundant mitochondria → never fatigues; R correctly explains. C: (iv) — A is false: <u>tendons</u> connect muscle to bone (ligaments connect bone to bone). D: (iii) — A is true (a hinge joint moves mainly in one plane), but R is false: the bone ends do not allow sliding in all directions."
             }
           },
           {
@@ -2905,8 +2905,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "number": "3",
             "text": "If 20 compressions pass a point in 4 seconds, the frequency is (i) 80 Hz (ii) 10 Hz (iii) 5 Hz (iv) 0.2 Hz",
             "answer": {
-              "answerKey": "(ii) 5 Hz — frequency = 20/4 = 5 Hz.",
-              "solution": "Frequency = compressions/time = 20/4 = <strong>5 Hz</strong>\n\nOption (ii) is correct."
+              "answerKey": "(iii) 5 Hz — frequency = 20/4 = 5 Hz.",
+              "solution": "Frequency = compressions/time = 20/4 = <strong>5 Hz</strong>\n\nOption (iii) is correct."
             }
           },
           {

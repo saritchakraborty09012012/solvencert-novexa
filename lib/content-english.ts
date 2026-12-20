@@ -995,7 +995,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's7', title: 'Writing Task', type: 'writing',
             questions: [
-              { id: 'q1', number: '1', text: 'Draft a notice for an Inter-school Athletic Meet.', answer: 'ABC School Sports Club\n\nNOTICE\n\nDate: [Insert Date]\n\nInter-school Athletic Meet\n\nThe Sports Club is organising an Inter-school Athletic Meet. Interested students are requested to register for selection in different events by [insert date]. For details, contact the undersigned.\n\n(Signature)\nSarit\nSports Captain' },
+              { id: 'q1', number: '1', text: 'Draft a notice for an Inter-school Athletic Meet.', answer: 'ABC School Sports Club\n\nNOTICE\n\nDate: [Insert Date]\n\nInter-school Athletic Meet\n\nThe Sports Club is organising an Inter-school Athletic Meet. Interested students are requested to register for selection in different events by [insert date]. For details, contact the undersigned.\n\n(Signature)\n[Your Name]\nSports Captain' },
             ]
           },
           {
