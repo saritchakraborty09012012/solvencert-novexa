@@ -27,14 +27,14 @@ export function JourneyCta() {
             Excellence Starts Here.
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Join thousands of students who are already learning smarter with SolveNCERT.
+            Join thousands of students learning smarter with SolveNCERT — completely free, with Premium optional.
           </p>
           <button
             type="button"
             onClick={handleClick}
             className="gold-btn group mt-7 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-transform hover:scale-[1.03] active:scale-95"
           >
-            Get Started Free
+            Learn for Free
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
         </div>

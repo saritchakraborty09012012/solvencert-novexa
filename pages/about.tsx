@@ -6,7 +6,7 @@ import { BrandLogo, NovexaLogo } from '@/components/ui/Logo';
 
 export default function AboutPage() {
   return (
-    <CompanyLayout title="About SolveNCERT" description="Learn about SolveNCERT — India's free AI-assisted NCERT solutions platform for CBSE Class 9. SolveNCERT by NDE and SolveNCERT by NOVEXA — built by NDe: NoirDemons, updated for the 2026 Revised Syllabus." canonical="/about" breadcrumb="About Us">
+    <CompanyLayout title="About SolveNCERT" description="Learn about SolveNCERT — completely free NCERT solutions and AI study tools for CBSE Class 9, from start to finish. Premium is optional. SolveNCERT by NDE / NOVEXA — built by NDe: NoirDemons, updated for the 2026 Revised Syllabus." canonical="/about" breadcrumb="About Us">
       <div className="flex items-start gap-4 mb-6 not-prose">
         <BrandLogo size={52} />
       </div>
@@ -14,7 +14,7 @@ export default function AboutPage() {
       <h1>About SolveNCERT</h1>
       <p className="lead">India's premium NCERT solutions platform — where human expertise meets AI-powered learning. Now updated for the <strong>2026 Revised NCERT Syllabus</strong>.</p>
 
-      <p>SolveNCERT was built with one mission: to give every CBSE student access to accurate, structured, and deeply understandable NCERT solutions — completely free.</p>
+      <p>SolveNCERT was built with one mission: to give every CBSE student access to accurate, structured, and deeply understandable NCERT solutions — completely free, from the first chapter to the last. You never have to pay to use SolveNCERT: free to start, free to finish. <strong>Premium is entirely optional</strong> — it only adds extras like longer chat-history retention; every NCERT solution and core study tool stays free for everyone.</p>
       <p>Every answer is written and verified by experienced teachers following <strong>CBSE board patterns and the 2026 revised curriculum</strong>. AI is used exclusively for follow-up learning — never for generating core solutions.</p>
 
       <h2>What Makes Us Different</h2>
@@ -34,7 +34,7 @@ export default function AboutPage() {
       </div>
 
       <h2>Our Story</h2>
-      <p>SolveNCERT was founded by a team passionate about transforming how Indian students study. High-quality, structured NCERT solutions were either hidden behind paywalls or based on outdated syllabi. We built a single, trustworthy platform — free, accurate, and now fully updated for 2026.</p>
+      <p>SolveNCERT was founded by a team passionate about transforming how Indian students study. High-quality, structured NCERT solutions were either hidden behind paywalls or based on outdated syllabi. We built a single, trustworthy platform — free for the entire journey, accurate, and now fully updated for 2026. Premium exists only as an optional way to support us and unlock convenience features; the education itself is never locked.</p>
 
       <h2>Built Around How Students Actually Learn</h2>
       <p>SolveNCERT was created for students facing problems with NCERT studies after a drastic curriculum change, providing 24x7 support. Keeping such problems in mind, the site features AI tools designed for a personalised learning experience — learning at your own pace:</p>
