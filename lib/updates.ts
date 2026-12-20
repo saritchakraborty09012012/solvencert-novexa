@@ -60,6 +60,28 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch13-reflect-solutions',
+    date: '2026-12-20',
+    type: 'content',
+    title: 'Maths II Ch13 Reflect: real answers',
+    summary: 'All 17 Think & Reflect questions now have worked answers instead of “see the textbook discussion”.',
+    body: 'Maths Part II, Chapter 13 (Two Variables, One Line), Think & Reflect Q1–Q17 were placeholders pointing at book pages. Each now has a step-by-step answer with a boxed final line, written from the book’s own discussion (pp. 88–115) and checked independently: the paratha–dahi prices (₹110/3 and ₹80/3), the shape-puzzle values (triangle 6, rectangle 8, circle 4, hexagon 7, missing column 21), the zero-denominator ratio case split, the converses of the three solution rules, the four solving methods, and the parallel-lines proof.',
+    href: '/class-9/maths/ganita-manjari/0904ch13/two-variables-one-line/ex13.reflect',
+    hrefLabel: 'Open Think & Reflect',
+    partTwo: true,
+  },
+  {
+    id: 'maths-p2-small-corrections-dec20',
+    date: '2026-12-20',
+    type: 'fix',
+    title: 'Maths II: 4 small corrections',
+    summary: 'Ex 10.4 Q1 wording, Ex 11.1 Q2 column digits, Ex 13.2 Q4 equation headers, Ch14 end Q3 brick count.',
+    body: 'Maths Part II corrections found in a full solution audit: Ch10 Ex 10.4 Q1 (the reptile band is described by its thickness, not as starting at the baseline), Ch11 Ex 11.1 Q2 (the column-by-column digits for 54321 + 789 now show the correct carries: units 0, tens 1, hundreds 1, thousands 5, ten-thousands 5), Ch13 Ex 13.2 Q4 (the garbled repeated equation after each “(i) 5x + 3y = 7:” header removed), Ch14 chapter-end Q3 (answer key now matches the worked estimate: about 4100 bricks).',
+    href: '/class-9/maths/ganita-manjari',
+    hrefLabel: 'Open Maths',
+    partTwo: true,
+  },
+  {
     id: 'maths-p2-ch12-diagram-audit-fixes',
     date: '2026-12-20',
     type: 'fix',
