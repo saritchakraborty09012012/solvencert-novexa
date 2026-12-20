@@ -5,17 +5,33 @@ import Layout from '@/components/layout/Layout';
 import QuizCreator from '@/components/quiz/QuizCreator';
 import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
+import { supabase } from '@/lib/supabase';
 import Router from 'next/router';
 
 export default function QuizzesPage() {
   const { user, isGuest, loading: authLoading } = useAuthStore();
   const [stats] = useState({ totalQuestions: 1247, avgTime: '8 min', concepts: 89 });
   const [recentQuiz, setRecentQuiz] = useState<{ score: number; total: number; subject: string } | null>(null);
+  const [quizStats, setQuizStats] = useState<{ taken: number; avg: number; best: number } | null>(null);
 
   useEffect(() => {
-    if (!authLoading && !isGuest && user) {
-      setRecentQuiz({ score: 8, total: 10, subject: 'Mathematics' });
-    }
+    if (authLoading || isGuest || !user) return;
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase.from('quiz_attempts')
+        .select('subject, correct_count, total_questions, percentage, status, created_at')
+        .eq('user_id', user.id).eq('status', 'completed')
+        .order('created_at', { ascending: false }).limit(50);
+      if (cancelled || !data?.length) return;
+      const latest = data[0];
+      setRecentQuiz({ score: latest.correct_count || 0, total: latest.total_questions || 0, subject: latest.subject || 'Quiz' });
+      setQuizStats({
+        taken: data.length,
+        avg: Math.round(data.reduce((s, a) => s + (a.percentage || 0), 0) / data.length),
+        best: Math.max(...data.map(a => a.percentage || 0)),
+      });
+    })();
+    return () => { cancelled = true; };
   }, [authLoading, isGuest, user]);
 
   const handleQuizGenerated = (attemptId: string) => {
@@ -81,23 +97,23 @@ export default function QuizzesPage() {
               },
               {
                 icon: TrendingUp,
-                label: 'Streak',
-                value: '3 days',
-                sub: 'Keep it up!',
+                label: 'Quizzes Taken',
+                value: quizStats ? String(quizStats.taken) : '0',
+                sub: quizStats ? 'Completed quizzes' : 'No quizzes yet',
                 color: 'text-orange-500',
               },
               {
                 icon: Target,
                 label: 'Accuracy',
-                value: '82%',
-                sub: 'Across all quizzes',
+                value: quizStats ? `${quizStats.avg}%` : '—',
+                sub: 'Average across quizzes',
                 color: 'text-green-500',
               },
               {
                 icon: Brain,
-                label: 'Level',
-                value: '12',
-                sub: '2,450 XP',
+                label: 'Best Score',
+                value: quizStats ? `${quizStats.best}%` : '—',
+                sub: 'Your highest percentage',
                 color: 'text-purple-500',
               },
             ].map(({ icon: Icon, label, value, sub, link, color }) => (

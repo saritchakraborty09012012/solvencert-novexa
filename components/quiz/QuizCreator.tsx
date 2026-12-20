@@ -38,7 +38,7 @@ function getGuestRemaining(): number {
 }
 
 const SUBJECTS = [
-  { value: 'maths', label: 'Mathematics', book: 'Ganita Manjari Part I', bookSlug: 'ganita-manjari' },
+  { value: 'maths', label: 'Mathematics', book: 'Ganita Manjari Parts I & II', bookSlug: 'ganita-manjari' },
   { value: 'science', label: 'Science', book: 'Exploration', bookSlug: 'exploration' },
   { value: 'english', label: 'English', book: 'Kaveri', bookSlug: 'kaveri' },
   { value: 'sst', label: 'Social Science', book: 'Understanding Society India and Beyond', bookSlug: 'understanding-society-india-and-beyond' },
@@ -47,7 +47,7 @@ const SUBJECTS = [
 ];
 
 const CHAPTERS: Record<string, string[]> = {
-  maths: ['Orienting Yourself: The Use of Coordinates', 'Introduction to Linear Polynomials', 'The World of Numbers', 'Exploring Algebraic Identities', 'Circles', 'Measuring Space: Perimeter and Area', 'Introduction to Probability', 'Exploring Sequences and Progressions'],
+  maths: ['Orienting Yourself: The Use of Coordinates', 'Introduction to Linear Polynomials', 'The World of Numbers', 'Exploring Algebraic Identities', 'Circles', 'Measuring Space: Perimeter and Area', 'Introduction to Probability', 'Exploring Sequences and Progressions', 'Propositions and Their Converses', 'How Quantities Combine: Understanding Data', 'The World of Algorithms', 'Quadrilaterals', 'Two Variables, One Line', 'Surface Area and Volume'],
   science: ['Exploring the World of Science', 'The Cell', 'Tissues', 'Describing Motion', 'Mixtures', 'How Forces Affect Motion', 'Work, Energy and Simple Machines', 'Journey Inside the Atom', 'Sound Waves', 'Reproduction', 'Diversity in Living Organisms', 'Earth as a System'],
   english: ['How I Taught My Grandmother to Read', 'The Pot Maker', 'Winds of Change', 'Vitamin M', 'World of Limitless Possibilities', 'Twin Melodies', 'Carrier of Words', 'Follow That Dream'],
   sst: ['Understanding Social Science', 'Shaping of the Earth\'s Surface', 'Atmosphere and Climate', 'Early Humans and Beginning of Civilisation', 'State and Society up to 1000 CE', 'Democracy', 'Elections', 'The Problem of Choice', 'What Drives the Market'],
@@ -131,22 +131,25 @@ export default function QuizCreator({ onQuizGenerated }: QuizCreatorProps) {
         if (isGuest) {
           const remaining = incrementGuestUsage();
           setGuestRemaining(remaining);
-          try {
-            sessionStorage.setItem('sn_quiz_' + data.attemptId, JSON.stringify({
-              attempt: {
-                id: data.attemptId,
-                subject: config.subject,
-                book: config.book || '',
-                chapter: config.chapter || null,
-                difficulty: diff,
-                totalQuestions: (data.questions || []).length,
-                timeLimitSeconds: (data.questions || []).length * 60,
-                status: 'in_progress',
-              },
-              questions: data.questions || [],
-            }));
-          } catch {}
         }
+        // Cache the generated quiz for the attempt page for everyone: the
+        // server-side save can be blocked (e.g. RLS without the user's JWT),
+        // and a quiz you just generated must still open.
+        try {
+          sessionStorage.setItem('sn_quiz_' + data.attemptId, JSON.stringify({
+            attempt: {
+              id: data.attemptId,
+              subject: config.subject,
+              book: config.book || '',
+              chapter: config.chapter || null,
+              difficulty: diff,
+              totalQuestions: (data.questions || []).length,
+              timeLimitSeconds: (data.questions || []).length * 60,
+              status: 'in_progress',
+            },
+            questions: data.questions || [],
+          }));
+        } catch {}
         toast.success('Quiz generated!');
         if (onQuizGenerated) {
           onQuizGenerated(data.attemptId);

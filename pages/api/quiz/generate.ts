@@ -4,6 +4,10 @@ import { generateQuiz } from '@/lib/quiz/generator';
 import type { QuizConfig, QuizQuestion } from '@/types/quiz';
 import { isTrialActive } from '@/lib/plan';
 
+// Quiz generation calls an AI model; give the function room to answer instead
+// of dying with a bare 504.
+export const config = { maxDuration: 60 };
+
 const guestUsage = new Map<string, { count: number; resetAt: number }>();
 const freeUserCooldown = new Map<string, number>();
 

@@ -114,7 +114,7 @@ export async function generateQuiz(
   let lastError: unknown = null;
 
   for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
-    const maxAttempts = 3;
+    const maxAttempts = 2;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         const response = await generateGeminiContent({
@@ -122,7 +122,9 @@ export async function generateQuiz(
           contents,
           config: {
             temperature: 0.7,
-            maxOutputTokens: 8192,
+            // Enough for the requested questions; 8192 tokens made every call
+            // slow enough to risk the function timeout.
+            maxOutputTokens: Math.min(4096, 400 + 350 * numQuestions),
           },
           apiKey,
         });
@@ -166,7 +168,7 @@ export async function generateQuiz(
         if (isModelMissing(message)) break;
 
         if (isRetryable(message) && attempt < maxAttempts) {
-          await delay(attempt * 2000);
+          await delay(attempt * 800);
           continue;
         }
         break;

@@ -13,6 +13,16 @@ import { formatDate } from '@/utils/helpers';
  * the place where they become visible again — each row reopens the chapter and
  * scrolls straight to that question's solution.
  */
+/** One-line preview: strips markdown images/markup that would otherwise show raw. */
+function cleanPreview(text: string): string {
+  return (text || '')
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_`#>]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export default function SavedSettingsPage() {
   const { user, loading } = useAuthStore();
   const { items, loaded, loading: fetching, fetchAll, remove } = useBookmarksStore();
@@ -75,7 +85,7 @@ export default function SavedSettingsPage() {
                       <span className="text-[11px] text-[var(--text-muted)] ml-auto flex-shrink-0">{formatDate(b.created_at)}</span>
                     </div>
                     <p className="text-sm text-[var(--text-primary)] font-medium leading-snug line-clamp-2">
-                      Q{b.question_number}. {b.question_text}
+                      Q{b.question_number}. {cleanPreview(b.question_text)}
                     </p>
                     <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-blue-500 hover:text-blue-600 mt-1.5">
                       Open &amp; scroll to solution <ArrowRight size={12} />

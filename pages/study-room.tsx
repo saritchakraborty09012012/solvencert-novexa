@@ -51,7 +51,7 @@ const TOOLS: { id: Tool; icon: React.ElementType; label: string }[] = [
 interface ChatMessage { id: string; user: string; text: string; time: string; }
 
 export default function StudyRoomPage() {
-  const { user, isGuest } = useAuthStore();
+  const { user, isGuest, loading: authLoading } = useAuthStore();
   const router = useRouter();
   const code = typeof router.query.code === 'string' ? router.query.code : undefined;
 
@@ -93,9 +93,13 @@ export default function StudyRoomPage() {
   const channelRef = useRef<RealtimeChannel | null>(null);
 
   useEffect(() => {
+    // Wait for the session to resolve: on the first render isGuest is still
+    // true even for a signed-in user, which used to bounce them to the home
+    // page before their login was restored.
+    if (authLoading) return;
     if (isGuest) { router.replace('/'); return; }
     initCanvas();
-  }, [isGuest]);
+  }, [isGuest, authLoading]);
 
   useEffect(() => {
     if (roomStatus === 'ready') initCanvas();

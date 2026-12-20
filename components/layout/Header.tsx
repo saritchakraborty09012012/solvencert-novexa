@@ -149,7 +149,7 @@ export default function Header() {
           </nav>
 
           {/* RIGHT */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 flex-shrink min-w-0">
             {!isGuest && user?.plan !== 'premium' && !trialActive && (
               <button onClick={() => setPremiumPopup(true)}
                 className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/30 hover:border-amber-300/70 hover:bg-amber-400/25 text-amber-300 text-xs font-semibold transition-all">
@@ -195,8 +195,8 @@ export default function Header() {
               )}
             </div>
 
-            {/* Theme */}
-            <div className="flex items-center gap-0.5 ml-1 pl-2 border-l border-white/10">
+            {/* Theme (on phones it lives in Settings → Appearance) */}
+            <div className="hidden sm:flex items-center gap-0.5 ml-1 pl-2 border-l border-white/10">
               {([
                 { id:'system' as const, icon:<Monitor size={13}/>, label:'System' },
                 { id:'light'  as const, icon:<Sun     size={13}/>, label:'Light'  },
@@ -335,7 +335,7 @@ export default function Header() {
       {premiumPopup && (
         <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => { setPremiumPopup(false); sessionStorage.setItem('sn_premium_dismissed','1'); }} />
-          <div className="relative w-full max-w-sm bg-[var(--surface-0)] rounded-3xl border border-amber-200/70 dark:border-amber-800/50 shadow-soft-xl overflow-hidden animate-scale-in">
+          <div role="dialog" aria-modal="true" aria-labelledby="premium-popup-title" className="relative w-full max-w-sm bg-[var(--surface-0)] rounded-3xl border border-amber-200/70 dark:border-amber-800/50 shadow-soft-xl overflow-hidden animate-scale-in">
             <div className="h-1.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500" />
             <div className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" />
             <button onClick={() => { setPremiumPopup(false); sessionStorage.setItem('sn_premium_dismissed','1'); }}
@@ -344,7 +344,7 @@ export default function Header() {
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 mb-4 animate-pulse-soft shadow-lg shadow-amber-500/30">
                 <Crown size={22} className="text-white" />
               </div>
-              <h3 className="text-lg font-serif font-bold text-[var(--text-primary)] mb-1">
+              <h3 id="premium-popup-title" className="text-lg font-serif font-bold text-[var(--text-primary)] mb-1">
                 {trialExpired ? 'Your freemium trial has ended' : 'Try Premium Free for 1 Month'}
               </h3>
               <p className="text-sm text-[var(--text-muted)] mb-5">

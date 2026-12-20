@@ -300,6 +300,14 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                   className={cn('method-tab text-xs', showKey ? 'method-tab-active' : 'method-tab-inactive')}><KeyRound size={12}/> Answer Key</button>
                 <button onClick={onToggleSol}
                   className={cn('method-tab text-xs', showSol ? 'method-tab-active' : 'method-tab-inactive')}><BookOpen size={12}/> School Level Solution</button>
+                {/* Save stays available whichever view is shown */}
+                <span className="ml-auto">
+                  <BookmarkButton
+                    subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
+                    questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
+                    onGuestBlock={onGuestBlock}
+                  />
+                </span>
               </div>
 
               {showKey && (
@@ -325,11 +333,6 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                 <div className="p-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] mb-2">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <p className="font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">School Level Solution</p>
-                    <BookmarkButton
-                      subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
-                      questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
-                      onGuestBlock={onGuestBlock}
-                    />
                   </div>
                   {q.md
                     ? /<(?:span|div|svg|br|b|u|table|p|ul|ol|li|h[1-6])\b/i.test(q.md.school)

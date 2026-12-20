@@ -62,8 +62,9 @@ export default function QuizPage() {
           }
           return;
         }
-        const { data, error } = await supabase.from('quiz_attempts').select('*').eq('id', id).single();
+        const { data, error } = await supabase.from('quiz_attempts').select('*').eq('id', id).maybeSingle();
         if (error) throw error;
+        if (!data) throw new Error('Quiz not found');
         const { data: qData } = await supabase.from('quiz_questions').select('*').eq('attempt_id', id).order('question_index');
         if (!cancelled) {
           setAttempt({
@@ -135,52 +136,57 @@ export default function QuizPage() {
     if (currentIndex < questions.length - 1) setCurrentIndex(i => i + 1);
   }, [currentIndex, questions]);
 
+  // Grade in the browser and show the results page from sessionStorage. Used for
+  // guest quizzes and whenever the server cannot save the attempt (e.g. the API
+  // has no user session), so a finished quiz always shows its result.
+  const submitLocally = useCallback(() => {
+    if (!attempt) return;
+    const graded = questions.map(q => {
+      const sa = answers[q.id] || '';
+      const skipped = !!skippedMap[q.id] || !sa.trim();
+      const correct = !skipped && isAnswerCorrect(sa, q.correctAnswer, q.options);
+      return { ...q, studentAnswer: sa || null, isSkipped: skipped, isCorrect: correct };
+    });
+    const correctCount = graded.filter(q => q.isCorrect).length;
+    const incorrectCount = graded.filter(q => !q.isSkipped && !q.isCorrect).length;
+    const skippedCount = graded.filter(q => q.isSkipped).length;
+    const totalMarks = graded.reduce((s, q) => s + (q.marks || 1), 0) || 1;
+    const earned = graded.filter(q => q.isCorrect).reduce((s, q) => s + (q.marks || 1), 0);
+    const results = {
+      attempt: {
+        id: attempt.id,
+        userId: 'guest',
+        classNum: 9,
+        subject: attempt.subject,
+        book: attempt.book || '',
+        chapter: attempt.chapter,
+        difficulty: attempt.difficulty,
+        totalQuestions: questions.length,
+        correctCount,
+        incorrectCount,
+        skippedCount,
+        score: earned,
+        percentage: Math.round((earned / totalMarks) * 100),
+        timeTakenSeconds: timeTaken,
+        timeLimitSeconds: attempt.timeLimitSeconds,
+        questionTypes: [],
+        status: 'completed',
+        questions: [],
+      },
+      questions: graded,
+    };
+    sessionStorage.setItem('sn_quiz_results_' + id, JSON.stringify(results));
+    sessionStorage.removeItem('sn_quiz_' + id);
+    sessionStorage.removeItem('quiz_progress_' + id);
+    router.push('/quizzes/' + id + '/results');
+  }, [attempt, answers, skippedMap, timeTaken, id, router, questions]);
+
   const handleSubmit = useCallback(async () => {
     if (submitting || !attempt || submittedRef.current) return;
     submittedRef.current = true;
     setSubmitting(true);
     try {
-      if (isGuestQuiz) {
-        const graded = questions.map(q => {
-          const sa = answers[q.id] || '';
-          const skipped = !!skippedMap[q.id] || !sa.trim();
-          const correct = !skipped && isAnswerCorrect(sa, q.correctAnswer, q.options);
-          return { ...q, studentAnswer: sa || null, isSkipped: skipped, isCorrect: correct };
-        });
-        const correctCount = graded.filter(q => q.isCorrect).length;
-        const incorrectCount = graded.filter(q => !q.isSkipped && !q.isCorrect).length;
-        const skippedCount = graded.filter(q => q.isSkipped).length;
-        const totalMarks = graded.reduce((s, q) => s + (q.marks || 1), 0) || 1;
-        const earned = graded.filter(q => q.isCorrect).reduce((s, q) => s + (q.marks || 1), 0);
-        const results = {
-          attempt: {
-            id: attempt.id,
-            userId: 'guest',
-            classNum: 9,
-            subject: attempt.subject,
-            book: attempt.book || '',
-            chapter: attempt.chapter,
-            difficulty: attempt.difficulty,
-            totalQuestions: questions.length,
-            correctCount,
-            incorrectCount,
-            skippedCount,
-            score: earned,
-            percentage: Math.round((earned / totalMarks) * 100),
-            timeTakenSeconds: timeTaken,
-            timeLimitSeconds: attempt.timeLimitSeconds,
-            questionTypes: [],
-            status: 'completed',
-            questions: [],
-          },
-          questions: graded,
-        };
-        sessionStorage.setItem('sn_quiz_results_' + id, JSON.stringify(results));
-        sessionStorage.removeItem('sn_quiz_' + id);
-        sessionStorage.removeItem('quiz_progress_' + id);
-        router.push('/quizzes/' + id + '/results');
-        return;
-      }
+      if (isGuestQuiz) { submitLocally(); return; }
 
       const entries = questions.map(q => ({ questionId: q.id, answer: answers[q.id] || '', timeSpent: 0 }));
       const res = await fetch('/api/quiz/submit', {
@@ -192,11 +198,11 @@ export default function QuizPage() {
       sessionStorage.removeItem('quiz_progress_' + id);
       router.push('/quizzes/' + id + '/results');
     } catch {
-      toast.error('Failed to submit quiz');
-      submittedRef.current = false;
-      setSubmitting(false);
+      // Never lose the student's answers: grade locally instead.
+      toast('Could not save to history - showing your result now', { icon: 'ℹ️' });
+      submitLocally();
     }
-  }, [attempt, answers, skippedMap, timeTaken, id, router, submitting, questions, isGuestQuiz]);
+  }, [attempt, answers, timeTaken, id, router, submitting, isGuestQuiz, submitLocally]);
 
   if (loading) {
     return (

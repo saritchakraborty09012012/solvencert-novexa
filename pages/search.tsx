@@ -148,12 +148,12 @@ export default function SearchPage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Browse by Subject</p>
             <div className="grid grid-cols-2 gap-3">
-              {CLASS_9_SUBJECTS.filter(s => s.id !== 'it-part-a' && s.id !== 'sanskrit-sharda' && s.id !== 'hindi' && s.id !== 'sst-part-2').map(s => (
+              {CLASS_9_SUBJECTS.filter(s => s.id !== 'it-part-a' && s.id !== 'sanskrit-sharda' && s.id !== 'hindi' && s.id !== 'sst-part-2' && s.id !== 'maths-part-2').map(s => (
                 <Link key={s.id} href={`/class-9/${s.slug}`} className="card p-4 flex items-center gap-3">
                   <span className="text-xl">{s.icon}</span>
                   <div>
                     <p className="text-sm font-semibold text-[var(--text-primary)]">{s.id === 'it-part-b' ? 'IT' : (s.id === 'sanskrit-reva' || s.id === 'hindi-reva') ? s.name : s.name}</p>
-                    <p className="text-xs text-[var(--text-muted)]">{s.id === 'it-part-b' ? '5 chapters' : s.id === 'sanskrit-reva' ? '22 chapters' : s.id === 'hindi-reva' ? '22 chapters' : `${s.chapters.length} chapters`}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{s.id === 'it-part-b' ? '5 chapters' : s.id === 'sanskrit-reva' ? '22 chapters' : s.id === 'hindi-reva' ? '22 chapters' : s.id === 'maths' ? '14 chapters (Parts I & II)' : `${s.chapters.length} chapters`}</p>
                   </div>
                 </Link>
               ))}

@@ -60,6 +60,14 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'ui-audit-fixes-dec20',
+    date: '2026-12-20',
+    type: 'fix',
+    title: 'Quizzes, Study Room & mobile header fixed',
+    summary: 'Real quiz stats, results never lost, Study Room opens, Save stays visible, and the phone header no longer overflows.',
+    body: 'Fixes from a full site audit: the Quizzes dashboard showed made-up stats (Last Quiz 8/10, Level 12) - it now shows your real attempts, accuracy and best score. A finished quiz always shows its results (graded in the browser if saving fails). The Study Room no longer bounces you to the home page while your login is still loading. The Save button stays visible in both Answer Key and School Level Solution views. Saved-page previews no longer show raw Markdown. Search shows one Mathematics card (14 chapters, Parts I & II). The quiz wizard now lists the Part II chapters. On phones the header fits the screen again (theme buttons moved to Settings in small screens). Also: the Quizzes page grid image now loads.',
+  },
+  {
     id: 'maths-p2-ch12-synthetic-proofs',
     date: '2026-12-20',
     type: 'content',
