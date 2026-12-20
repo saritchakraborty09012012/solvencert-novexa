@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch13-end-q1-figure',
+    date: '2026-12-20',
+    type: 'fix',
+    title: 'Maths II Ch13 end Q1: real graph',
+    summary: 'The figure for the y = 3x graph in Ch13 end-of-chapter Q1 was a badly cropped page scan; it is now the exact book graph.',
+    body: 'Maths Part II, Chapter 13 (Two Variables, One Line), End-of-Chapter Exercises Q1: the printed graph (y = 3x through (0,0) and (2,6), with the full grid from −3 to 4 and −4 to 8) is now shown as a clean high-resolution crop of the textbook figure instead of a cut-off scan. The solution itself (slope 3, y-intercept 0, 15 cm after 5 min, 7 min for 21 cm, (4,10) not on the line, intersection (3,9)) is unchanged and correct.',
+    href: '/class-9/maths/ganita-manjari/0904ch13/two-variables-one-line/ex13.end',
+    hrefLabel: 'Open Chapter-end Exercises',
+    partTwo: true,
+  },
+  {
     id: 'quiz-db-save-jwt-dec20',
     date: '2026-12-20',
     type: 'fix',
