@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'science-figures-fixed',
+    date: '2026-12-21',
+    type: 'fix',
+    title: 'Science: 45 figures repaired',
+    summary: 'Science diagrams that were blank, clipped or showing the wrong page now show the complete textbook figure.',
+    body: 'A visual check of every Science figure found 44 broken files (blank images, text strips, wrong or clipped figures) plus one figure reused by two questions. All are now clean high-resolution crops of the correct book figure with its caption (e.g. Fig. 2.10 now really shows the bacterial, plant and animal cells). Ch7 Q12 (the Moon-throw question) no longer shows Fig. 7.38, which belongs to Q13.',
+    href: '/class-9/science/exploration',
+    hrefLabel: 'Open Science',
+  },
+  {
     id: 'maths-p2-forty-figures-fixed',
     date: '2026-12-20',
     type: 'fix',

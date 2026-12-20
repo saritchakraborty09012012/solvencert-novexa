@@ -1884,7 +1884,6 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "id": "q12",
             "number": "12",
             "text": "The gravitational attraction on the surface of the Moon (lunar surface) is about 1/6th of that on the surface of the Earth. An astronaut can throw a ball up to a height of 8 m from the surface of the Earth. How far up will the ball thrown with the same upward velocity travel from the surface of the Moon?",
-              "figure": "/figs/science-ex7-rr-q12-fig7-38.png",
             "answer": {
               "answerKey": "Ball travels 48 m on the Moon.",
               "solution": "u² = 2g_E × h_E = 2g_E × 8 (same initial velocity)\n\nOn Moon: h_M = u²/(2g_M) = 2g_E×8/(2×g_E/6) = 8×6 = <strong>48 m</strong>"
