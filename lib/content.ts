@@ -53,6 +53,8 @@ export interface Answer {
   answerKey:     string;
   schoolMethod:  string;
   trickMethod?:  string;
+  /** Shorter coordinate solution, shown in its own tab next to the School Level Solution when present. */
+  coordinateMethod?: string;
 }
 
 export interface Subject {

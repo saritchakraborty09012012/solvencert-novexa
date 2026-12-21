@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { BookOpen, KeyRound, Loader2, Lightbulb, Baby, X } from 'lucide-react';
+import { BookOpen, KeyRound, Loader2, Lightbulb, Baby, X, Crosshair } from 'lucide-react';
 import ReadAloud from '@/components/features/ReadAloud';
 import CopyButton from '@/components/features/CopyButton';
 import { cleanForCopy } from '@/utils/clipboard';
@@ -29,6 +29,8 @@ export type GmQuestion = MathsSourceQuestion & {
   figure?: { svg: string; caption?: string };
   /** Disclaimer note tag rendered under the School Level Solution. */
   solNote?: string;
+  /** Shorter coordinate solution, shown in its own tab when present. */
+  coordinateMethod?: string;
 };
 export interface GmExercise { id: string; title: string; introHtml: string; questions: GmQuestion[]; }
 export interface GmChapter { code: string; slug: string; title: string; number: number; exercises: GmExercise[]; }
@@ -67,6 +69,7 @@ export function part2ToGm(chapter: Chapter): GmChapter {
           figure: q.figure,
           page: q.page,
           solNote: q.solNote,
+          coordinateMethod: q.answer.coordinateMethod,
           md: { text, school: q.answer.schoolMethod },
         } as GmQuestion;
       }),
@@ -166,6 +169,7 @@ export function ExerciseQuestions({ exercise, chapter, guestBlocked, onGuestBloc
 }) {
   const [showKey, setShowKey] = useState(false);
   const [showSol, setShowSol] = useState(true);
+  const [showCoord, setShowCoord] = useState(false);
   const anchor = useRef<{ el: HTMLElement; top: number } | null>(null);
 
   React.useLayoutEffect(() => {
@@ -185,14 +189,21 @@ export function ExerciseQuestions({ exercise, chapter, guestBlocked, onGuestBloc
     const block = e.currentTarget.closest('.question-block') as HTMLElement | null;
     anchor.current = block ? { el: block, top: block.getBoundingClientRect().top } : null;
     setShowKey(!showKey);
-    if (!showKey) setShowSol(false);
+    if (!showKey) { setShowSol(false); setShowCoord(false); }
   }
 
   function toggleSol(e: React.MouseEvent<HTMLButtonElement>) {
     const block = e.currentTarget.closest('.question-block') as HTMLElement | null;
     anchor.current = block ? { el: block, top: block.getBoundingClientRect().top } : null;
     setShowSol(!showSol);
-    if (!showSol) setShowKey(false);
+    if (!showSol) { setShowKey(false); setShowCoord(false); }
+  }
+
+  function toggleCoord(e: React.MouseEvent<HTMLButtonElement>) {
+    const block = e.currentTarget.closest('.question-block') as HTMLElement | null;
+    anchor.current = block ? { el: block, top: block.getBoundingClientRect().top } : null;
+    setShowCoord(!showCoord);
+    if (!showCoord) { setShowKey(false); setShowSol(false); }
   }
 
   // Group questions by printed book page (Think & Reflect boxes) so each page
@@ -225,27 +236,27 @@ export function ExerciseQuestions({ exercise, chapter, guestBlocked, onGuestBloc
               {g.items.map(q => (
                 <NotebookQuestion key={q.id} q={q} exercise={exercise} chapter={chapter}
                   guestBlocked={guestBlocked} onGuestBlock={onGuestBlock}
-                  showKey={showKey} showSol={showSol}
-                  onToggleKey={toggleKey} onToggleSol={toggleSol} />
+                  showKey={showKey} showSol={showSol} showCoord={showCoord}
+                  onToggleKey={toggleKey} onToggleSol={toggleSol} onToggleCoord={toggleCoord} />
               ))}
             </React.Fragment>
           ))
         : exercise.questions.map(q => (
             <NotebookQuestion key={q.id} q={q} exercise={exercise} chapter={chapter}
               guestBlocked={guestBlocked} onGuestBlock={onGuestBlock}
-              showKey={showKey} showSol={showSol}
-              onToggleKey={toggleKey} onToggleSol={toggleSol} />
+              showKey={showKey} showSol={showSol} showCoord={showCoord}
+              onToggleKey={toggleKey} onToggleSol={toggleSol} onToggleCoord={toggleCoord} />
           ))}
     </>
   );
 }
 
-function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, showKey, showSol, onToggleKey, onToggleSol }: {
+function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, showKey, showSol, showCoord, onToggleKey, onToggleSol, onToggleCoord }: {
   q: GmQuestion; exercise: GmExercise;
   chapter: { code: string; slug: string; title: string; number: number };
   onGuestBlock: () => void; guestBlocked: boolean;
-  showKey: boolean; showSol: boolean;
-  onToggleKey: (e: React.MouseEvent<HTMLButtonElement>) => void; onToggleSol: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  showKey: boolean; showSol: boolean; showCoord: boolean;
+  onToggleKey: (e: React.MouseEvent<HTMLButtonElement>) => void; onToggleSol: (e: React.MouseEvent<HTMLButtonElement>) => void; onToggleCoord: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   const ctx = `Maths Question ${q.number}: ${q.plainText}`;
   const [explainTxt, setExplainTxt] = useState('');
@@ -300,6 +311,10 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                   className={cn('method-tab text-xs', showKey ? 'method-tab-active' : 'method-tab-inactive')}><KeyRound size={12}/> Answer Key</button>
                 <button onClick={onToggleSol}
                   className={cn('method-tab text-xs', showSol ? 'method-tab-active' : 'method-tab-inactive')}><BookOpen size={12}/> School Level Solution</button>
+                {q.coordinateMethod && (
+                  <button onClick={onToggleCoord}
+                    className={cn('method-tab text-xs', showCoord ? 'method-tab-active' : 'method-tab-inactive')}><Crosshair size={12}/> Shorter Coordinate Solution</button>
+                )}
                 {/* Save stays available whichever view is shown */}
                 <span className="ml-auto">
                   <BookmarkButton
@@ -366,6 +381,22 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                       </button>
                     </span>
                   </div>
+                </div>
+              )}
+
+              {showCoord && q.coordinateMethod && (
+                <div className="p-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] mb-2">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <p className="font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Shorter Coordinate Solution</p>
+                  </div>
+                  {/<(?:span|div|svg|br|b|u|table|p|ul|ol|li|h[1-6])\b/i.test(q.coordinateMethod)
+                    ? <div dangerouslySetInnerHTML={{ __html: q.coordinateMethod }} />
+                    : <MathRenderer text={q.coordinateMethod} className="answer-body" />}
+                  <div className="flex items-center justify-between mt-2">
+                    <div className="answer-actions"><CopyBtn text={q.coordinateMethod} /></div>
+                    <ReportFlag reportedContent={q.coordinateMethod} onGuestBlock={onGuestBlock} />
+                  </div>
+                  <ThumbsRating subject="maths" chapterNumber={chapter.number} exerciseLabel={exercise.title} itemKey={`${exercise.id}-${q.id}-coordinate`} className="mt-0" />
                 </div>
               )}
 
