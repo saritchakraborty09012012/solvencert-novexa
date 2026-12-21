@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p1-reflect-answers',
+    date: '2026-12-21',
+    type: 'content',
+    title: 'Maths I: every Think & Reflect answered',
+    summary: 'All 69 Think and Reflect questions in Maths Part I now have worked answers instead of “refer to the textbook”.',
+    body: 'Maths Part I (Ganita Manjari), Think and Reflect boxes in Chapters 1–8: all 69 questions now carry a step-by-step answer with a boxed final line, worked out from the chapter context and checked with Python/SymPy where they compute something (e.g. the coordinate claim (x, y) = (y, x) ⇔ x = y). No “see page X” pointers remain.',
+    href: '/class-9/maths/ganita-manjari',
+    hrefLabel: 'Open Maths',
+  },
+  {
     id: 'maths-p2-ch12-end-q24-figure-recropped',
     date: '2026-12-21',
     type: 'fix',

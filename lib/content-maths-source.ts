@@ -216,33 +216,33 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">What are the standard widths for a room door? Look around your home and in school.</span><span class=\"ln\">Are the doors in your school suitable for people in wheelchairs?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Standard clear widths: room door 0.8 m – 0.9 m (≈ 2 ft 8 in – 3 ft); main entrance 1.0 m – 1.2 m; a wheelchair needs a clear opening of at least 0.8 m, ideally 0.9 m (3 ft).</span>\n<span class=\"ln\">From Fig. 1.3: the room door is D₁R₁ with R₁ (11.5, 0) and D₁ (8, 0) ⇒ width = 11.5 − 8 = 3.5 ft ≈ 1.07 m.</span>\n<span class=\"ln\">The bathroom door is B₁B₂ with B₁ (0, 1.5) and B₂ (0, 4) ⇒ width = 4 − 1.5 = 2.5 ft ≈ 0.76 m.</span>\n<span class=\"ln becuz\">a wheelchair needs about 0.9 m of clear space, 3.5 ft is comfortable but 2.5 ft is too narrow,</span>\n<span class=\"ln imp-step\">⇒ the room door is suitable for a wheelchair, the bathroom door is not.</span>\n<span class=\"ln\">In a school, doors at least 0.9 m wide (double doors in corridors) are suitable; narrower doors are not.</span>\n<span class=\"ln\"><span class=\"box\">Room door 3.5 ft (≈ 1.07 m) is wheelchair-suitable; bathroom door 2.5 ft (≈ 0.76 m) is not</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. What are the standard widths for a room door? Look around your home and in school. Are the doors in your school suitable for people in wheelchairs? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Standard room door 0.8–0.9 m (about 3 ft); a wheelchair needs a clear opening of at least 0.8–0.9 m. The room door in Fig. 1.3 is 3.5 ft (OK), the bathroom door is 2.5 ft (too narrow)."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">What is the x-coordinate of a point on the y-axis?</span><span class=\"ln\">Is there a similar generalisation for a point on the x-axis?</span><span class=\"ln\">Does point Q (y, x) ever coincide with point P (x, y)? Justify your answer.</span><span class=\"ln\">If x ≠ y, then (x, y) ≠ (y, x); and (x, y) = (y, x) if and only if x = y. Is this claim true?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">For a point P (x, y): x is its distance from the y-axis, y is its distance from the x-axis.</span>\n<span class=\"ln\">On the y-axis every point is of the form (0, y) ⇒ its x-coordinate is 0.</span>\n<span class=\"ln\">Similarly, on the x-axis every point is (x, 0) ⇒ its y-coordinate is 0.</span>\n<span class=\"ln\">Q (y, x) = P (x, y) ⇔ first coordinates equal and second coordinates equal</span>\n<span class=\"ln arrow-step\">⇔ y = x and x = y ⇔ x = y.</span>\n<span class=\"ln becuz\">if x ≠ y the two ordered pairs differ in both positions, so they are different points;</span>\n<span class=\"ln indent\">if x = y then (x, y) = (x, x) = (y, x), the same point on the line y = x.</span>\n<span class=\"ln\"><span class=\"box\">x-coordinate on y-axis = 0; y-coordinate on x-axis = 0; the claim is true: (x, y) = (y, x) ⇔ x = y</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. What is the x-coordinate of a point on the y-axis? Is there a similar generalisation for a point on the x-axis? Does point Q (y, x) ever coincide with point P (x, y)? Justify your answer. If x ≠ y, then (x, y) ≠ (y, x); and (x, y) = (y, x) if and only if x = y. Is this claim true? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "x-coordinate on the y-axis is 0; y-coordinate on the x-axis is 0; the claim is true: (x, y) = (y, x) if and only if x = y."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">In moving from A (3, 4) to D (7, 1), what distance has been covered along the x-axis? What about the distance along the y-axis?</span><span class=\"ln\">Can these distances help you find the distance AD?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">A (3, 4) and D (7, 1).</span>\n<span class=\"ln\">Distance along the x-axis = 7 − 3 = 4 units (CD).</span>\n<span class=\"ln\">Distance along the y-axis = 4 − 1 = 3 units (AC).</span>\n<span class=\"ln becuz\">AC ⟂ CD, so △ACD is right-angled with legs 3 and 4,</span>\n<span class=\"ln arrow-step\">AD² = 4² + 3² = 16 + 9 = 25</span>\n<span class=\"ln imp-step\">AD = √25 = 5 units.</span>\n<span class=\"ln\"><span class=\"box\">Along x: 4 units; along y: 3 units; AD = 5 units</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. In moving from A (3, 4) to D (7, 1), what distance has been covered along the x-axis? What about the distance along the y-axis? Can these distances help you find the distance AD? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Along the x-axis: 4 units; along the y-axis: 3 units; AD = √(4² + 3²) = 5 units."
           },
           {
             "id": "q4",
             "number": "4",
             "head": "<span class=\"qnum\">4</span><span class=\"qtext\"><span class=\"ln\">What has remained the same and what has changed with this reflection?</span><span class=\"ln\">Would these observations be the same if ΔADM is reflected in the x-axis (instead of the y-axis)?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">△ADM with A (3, 4), D (7, 1), M (9, 6) is reflected in the y-axis.</span>\n<span class=\"ln\">Rule of reflection in the y-axis: (x, y) → (−x, y).</span>\n<span class=\"ln\">A′ (−3, 4), D′ (−7, 1), M′ (−9, 6).</span>\n<span class=\"ln\">Unchanged: the side lengths AD = 5, DM = √29, MA = √40, and the angles, area and shape.</span>\n<span class=\"ln becuz\">a reflection is a rigid motion: it preserves distances and angles;</span>\n<span class=\"ln\">Changed: the coordinates (every x changes sign), the position, and the left-right orientation.</span>\n<span class=\"ln\">Reflection in the x-axis uses (x, y) → (x, −y): A (3, −4), D (7, −1), M (9, −6).</span>\n<span class=\"ln becuz\">this is again a rigid motion, so the side lengths and angles stay the same,</span>\n<span class=\"ln indent\">but now the y-coordinates change sign and the triangle flips up-down instead of left-right.</span>\n<span class=\"ln\"><span class=\"box\">Same: side lengths, angles, area; changed: coordinates and orientation. Yes, the length observation is the same for the x-axis reflection (only y changes sign)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "4. What has remained the same and what has changed with this reflection? Would these observations be the same if ΔADM is reflected in the x-axis (instead of the y-axis)? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Reflection in the y-axis keeps side lengths, angles and area (AD = 5, DM = √29, MA = √40) and changes coordinates, position and orientation. Reflection in the x-axis gives the same length observations (only y changes sign)."
           }
         ]
       }
@@ -628,121 +628,121 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">Can you identify the terms, variables and coefficients of this algebraic expression?</span><span class=\"ln\">How is it different from the algebraic expression in Example 1?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Expression for the total cost: 200l + 160w + 50lw.</span>\n<span class=\"ln\">Terms: 200l, 160w, 50lw.</span>\n<span class=\"ln\">Variables: l (length) and w (width).</span>\n<span class=\"ln\">Coefficients: 200 of l, 160 of w, 50 of lw.</span>\n<span class=\"ln\">Constant term: none (0).</span>\n<span class=\"ln becuz\">in Example 1, 4x + 5y + 3, every term is a number times one variable (degree 1) and there is a constant 3;</span>\n<span class=\"ln indent\">here the term 50lw is a product of both variables (degree 2) and there is no constant term.</span>\n<span class=\"ln\"><span class=\"box\">Terms 200l, 160w, 50lw; variables l, w; coefficients 200, 160, 50</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. Can you identify the terms, variables and coefficients of this algebraic expression? How is it different from the algebraic expression in Example 1? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Terms: 200l, 160w, 50lw; variables: l and w; coefficients: 200, 160, 50. Unlike Example 1 (4x + 5y + 3), it has a product term 50lw of degree 2 and no constant term."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">Can you identify the terms, variables and coefficients of this algebraic expression?</span><span class=\"ln\">Can you point out any similarity or difference between the algebraic expressions obtained in Examples 1 and 3?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">10x − x² = x(10 − x), the area of the rectangle formed by bending a 20 cm wire.</span>\n<span class=\"ln\">Terms: 10x and −x².</span>\n<span class=\"ln\">Variable: x only.</span>\n<span class=\"ln\">Coefficients: 10 of x, −1 of x².</span>\n<span class=\"ln\">Constant term: 0.</span>\n<span class=\"ln becuz\">like Example 1 it is a sum of terms with coefficients, but unlike 4x + 5y + 3 it has only one variable,</span>\n<span class=\"ln indent\">and it has a squared term −x², so it is quadratic (degree 2), while Example 1 is linear (degree 1).</span>\n<span class=\"ln\"><span class=\"box\">Terms 10x, −x²; variable x; coefficients 10, −1; degree 2, one variable</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. Can you identify the terms, variables and coefficients of this algebraic expression? Can you point out any similarity or difference between the algebraic expressions obtained in Examples 1 and 3? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "10x − x²: terms 10x and −x²; variable x; coefficients 10 and −1. It has one variable and degree 2 (quadratic), while Example 1 has two variables and degree 1 (linear)."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">Find the perimeter of squares with sides 1 cm, 1.5 cm, 2 cm, 2.5 cm and 3 cm. What will happen to the perimeters if the sides increase by 0.5 cm?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">The perimeter of a square of side s is 4s.</span>\n<span class=\"ln\">s = 1 cm → 4 cm; s = 1.5 cm → 6 cm; s = 2 cm → 8 cm; s = 2.5 cm → 10 cm; s = 3 cm → 12 cm.</span>\n<span class=\"ln\">If the side increases by 0.5 cm: 4(s + 0.5) = 4s + 2</span>\n<span class=\"ln becuz\">the perimeter is a linear polynomial in s,</span>\n<span class=\"ln imp-step\">⇒ the perimeter increases by exactly 2 cm each time.</span>\n<span class=\"ln\"><span class=\"box\">Perimeters 4, 6, 8, 10, 12 cm; each 0.5 cm increase in the side adds 2 cm to the perimeter</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. Find the perimeter of squares with sides 1 cm, 1.5 cm, 2 cm, 2.5 cm and 3 cm. What will happen to the perimeters if the sides increase by 0.5 cm? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Perimeters 4, 6, 8, 10, 12 cm. Each time the side grows by 0.5 cm the perimeter grows by exactly 2 cm (P = 4s is linear)."
           },
           {
             "id": "q4",
             "number": "4",
             "head": "<span class=\"qnum\">4</span><span class=\"qtext\"><span class=\"ln\">If a player paid ₹750, how many matches did he play?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Amount paid for m matches: ₹(200 + 50m).</span>\n<span class=\"ln\">Paid ₹750 ⇒ 200 + 50m = 750</span>\n<span class=\"ln arrow-step\">50m = 750 − 200 = 550</span>\n<span class=\"ln arrow-step\">m = 550 ÷ 50 = 11</span>\n<span class=\"ln becuz\">₹200 is the joining fee and ₹50 per match: 11 matches cost ₹200 + ₹550 = ₹750,</span>\n<span class=\"ln imp-step\">⇒ m = 11 matches.</span>\n<span class=\"ln\"><span class=\"box\">11 matches</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "4. If a player paid ₹750, how many matches did he play? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "11 matches (200 + 50m = 750 ⇒ m = 11)."
           },
           {
             "id": "q5",
             "number": "5",
             "head": "<span class=\"qnum\">5</span><span class=\"qtext\"><span class=\"ln\">We have learnt that to evaluate the value of an algebraic expression, we substitute a value of the variable in the given expression. Consider Example 3, where the wire is bent to form a rectangle. Here, the area of the rectangle, 10x − x², is a function of x. Can you interpret this as an input-output process?</span><span class=\"ln\">What value does the expression take when x = 6 cm?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Area of the rectangle = 10x − x², a function of x.</span>\n<span class=\"ln\">Input: x (the length in cm); output: 10x − x² (the area in cm²). Each input gives exactly one output.</span>\n<span class=\"ln\">x = 6 ⇒ 10(6) − 6²</span>\n<span class=\"ln arrow-step\">= 60 − 36 = 24</span>\n<span class=\"ln becuz\">width = 10 − x = 4 cm, and 6 × 4 = 24 cm²,</span>\n<span class=\"ln imp-step\">⇒ the expression takes the value 24 when x = 6 cm.</span>\n<span class=\"ln\"><span class=\"box\">Yes, an input-output process; at x = 6 cm the area is 24 cm²</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "5. We have learnt that to evaluate the value of an algebraic expression, we substitute a value of the variable in the given expression. Consider Example 3, where the wire is bent to form a rectangle. Here, the area of the rectangle, 10x − x², is a function of x. Can you interpret this as an input-output process? What value does the expression take when x = 6 cm? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Yes, it is an input-output process (input x, output 10x − x²); at x = 6 cm the value is 24 cm²."
           },
           {
             "id": "q6",
             "number": "6",
             "head": "<span class=\"qnum\">6</span><span class=\"qtext\"><span class=\"ln\">Predict the number of squares in the next three stages of the pattern and write the sequence of numbers up to Stage 7 of the pattern.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Stage numbers 1, 2, 3, 4, … give 1, 3, 5, 7, … squares (each stage adds 2 tiles).</span>\n<span class=\"ln\">Stage 5: 9, Stage 6: 11, Stage 7: 13.</span>\n<span class=\"ln\">Sequence up to Stage 7: 1, 3, 5, 7, 9, 11, 13.</span>\n<span class=\"ln becuz\">the difference between consecutive terms is constant (2): the linear pattern 2n − 1,</span>\n<span class=\"ln imp-step\">⇒ the next three stages have 9, 11 and 13 squares.</span>\n<span class=\"ln\"><span class=\"box\">Next three stages: 9, 11, 13; sequence: 1, 3, 5, 7, 9, 11, 13</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "6. Predict the number of squares in the next three stages of the pattern and write the sequence of numbers up to Stage 7 of the pattern. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Next three stages: 9, 11, 13; sequence up to Stage 7: 1, 3, 5, 7, 9, 11, 13."
           },
           {
             "id": "q7",
             "number": "7",
             "head": "<span class=\"qnum\">7</span><span class=\"qtext\"><span class=\"ln\">Using the expression 2n − 1, can you find out how many tiles will be there in the 15th stage and the 26th stage of the pattern? Also, which stage will contain 21 tiles and 47 tiles?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Number of tiles at stage n: 2n − 1.</span>\n<span class=\"ln\">Stage 15: 2(15) − 1 = 29 tiles.</span>\n<span class=\"ln\">Stage 26: 2(26) − 1 = 51 tiles.</span>\n<span class=\"ln\">For 21 tiles: 2n − 1 = 21 ⇒ 2n = 22 ⇒ n = 11.</span>\n<span class=\"ln\">For 47 tiles: 2n − 1 = 47 ⇒ 2n = 48 ⇒ n = 24.</span>\n<span class=\"ln becuz\">n must be a positive whole number, and both 11 and 24 are,</span>\n<span class=\"ln imp-step\">⇒ 21 tiles occur at stage 11 and 47 tiles at stage 24.</span>\n<span class=\"ln\"><span class=\"box\">15th stage: 29 tiles; 26th stage: 51 tiles; 21 tiles at stage 11; 47 tiles at stage 24</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "7. Using the expression 2n − 1, can you find out how many tiles will be there in the 15th stage and the 26th stage of the pattern? Also, which stage will contain 21 tiles and 47 tiles? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "15th stage: 29 tiles; 26th stage: 51 tiles; 21 tiles at stage 11; 47 tiles at stage 24."
           },
           {
             "id": "q8",
             "number": "8",
             "head": "<span class=\"qnum\">8</span><span class=\"qtext\"><span class=\"ln\">What amount will be left on the 15th day? How many days will it take for the entire amount to be spent?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Bela has ₹100 and spends ₹5 per day; amount left on day n = 100 − 5n.</span>\n<span class=\"ln\">Day 15: 100 − 5(15) = 100 − 75 = 25</span>\n<span class=\"ln imp-step\">⇒ ₹25 is left on the 15th day.</span>\n<span class=\"ln\">Entire amount spent: 100 − 5n = 0</span>\n<span class=\"ln arrow-step\">5n = 100 ⇒ n = 20</span>\n<span class=\"ln becuz\">the amount becomes 0 after 20 days,</span>\n<span class=\"ln imp-step\">⇒ 20 days.</span>\n<span class=\"ln\"><span class=\"box\">₹25 left on the 15th day; the amount is fully spent after 20 days</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "8. What amount will be left on the 15th day? How many days will it take for the entire amount to be spent? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "₹25 is left on the 15th day; the amount is fully spent after 20 days."
           },
           {
             "id": "q9",
             "number": "9",
             "head": "<span class=\"qnum\">9</span><span class=\"qtext\"><span class=\"ln\">For how many km will the fare be ₹130?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Auto fare for n km (n ≥ 2): ₹(15n − 5).</span>\n<span class=\"ln\">Fare ₹130 ⇒ 15n − 5 = 130</span>\n<span class=\"ln arrow-step\">15n = 135</span>\n<span class=\"ln arrow-step\">n = 9</span>\n<span class=\"ln becuz\">9 ≥ 2, so the formula applies; check: ₹25 for the first 2 km + ₹15 × 7 = ₹25 + ₹105 = ₹130,</span>\n<span class=\"ln imp-step\">⇒ 9 km.</span>\n<span class=\"ln\"><span class=\"box\">9 km</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "9. For how many km will the fare be ₹130? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "9 km (15n − 5 = 130 ⇒ n = 9)."
           },
           {
             "id": "q10",
             "number": "10",
             "head": "<span class=\"qnum\">10</span><span class=\"qtext\"><span class=\"ln\">What is the cost for travelling 15 km? For how many kilometres will the cost of the journey be ₹700?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Cost of a journey: C(d) = 100 + 60d (₹), d in km.</span>\n<span class=\"ln\">d = 15 ⇒ C = 100 + 60(15)</span>\n<span class=\"ln arrow-step\">= 100 + 900 = 1000</span>\n<span class=\"ln imp-step\">⇒ ₹1000 for 15 km.</span>\n<span class=\"ln\">Cost ₹700 ⇒ 100 + 60d = 700</span>\n<span class=\"ln arrow-step\">60d = 600 ⇒ d = 10</span>\n<span class=\"ln imp-step\">⇒ 10 km.</span>\n<span class=\"ln\"><span class=\"box\">15 km costs ₹1000; ₹700 covers 10 km</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "10. What is the cost for travelling 15 km? For how many kilometres will the cost of the journey be ₹700? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "15 km costs ₹1000; ₹700 covers 10 km."
           },
           {
             "id": "q11",
             "number": "11",
             "head": "<span class=\"qnum\">11</span><span class=\"qtext\"><span class=\"ln\">What will be the height of the water at the end of 5 months?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Height of water after t months: h(t) = 3 − 0.5t (metres).</span>\n<span class=\"ln\">t = 5 ⇒ h(5) = 3 − 0.5(5)</span>\n<span class=\"ln arrow-step\">= 3 − 2.5 = 0.5</span>\n<span class=\"ln becuz\">the water level falls by 0.5 m every month (linear decay),</span>\n<span class=\"ln imp-step\">⇒ the height is 0.5 m at the end of 5 months.</span>\n<span class=\"ln\"><span class=\"box\">0.5 m</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "11. What will be the height of the water at the end of 5 months? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "0.5 m (h(5) = 3 − 0.5 × 5)."
           },
           {
             "id": "q12",
             "number": "12",
             "head": "<span class=\"qnum\">12</span><span class=\"qtext\"><span class=\"ln\">Can you guess what the numbers 20 and 150 in the equation y = 20x + 150 represent?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Bill for x GB: y = 20x + 150, a linear relation y = ax + b.</span>\n<span class=\"ln\">20 is the coefficient of x: the charge for each extra GB (the slope).</span>\n<span class=\"ln\">150 is the constant: the fixed monthly fee when x = 0 (the y-intercept).</span>\n<span class=\"ln becuz\">each GB adds ₹20 to the bill, while the fixed part does not change with the data used,</span>\n<span class=\"ln imp-step\">⇒ ₹20 per GB and ₹150 fixed monthly fee.</span>\n<span class=\"ln\"><span class=\"box\">20 = cost per GB; 150 = fixed monthly fee</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "12. Can you guess what the numbers 20 and 150 in the equation y = 20x + 150 represent? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "20 = charge per GB (slope); 150 = fixed monthly fee (y-intercept)."
           },
           {
             "id": "q13",
             "number": "13",
             "head": "<span class=\"qnum\">13</span><span class=\"qtext\"><span class=\"ln\">Identify other points on the line by completing the following table.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Points on the line y = 2x + 1.</span>\n<span class=\"ln\">x = 2 → y = 2(2) + 1 = 5</span>\n<span class=\"ln\">x = 5 → y = 11</span>\n<span class=\"ln\">x = 9 → y = 19</span>\n<span class=\"ln\">x = 12 → y = 25</span>\n<span class=\"ln\">x = 20 → y = 41</span>\n<span class=\"ln becuz\">the coordinates of every point on the line satisfy y = 2x + 1,</span>\n<span class=\"ln\">Completed table: x = 1, 2, 5, 7, 9, 12, 20 → y = 3, 5, 11, 15, 19, 25, 41.</span>\n<span class=\"ln\"><span class=\"box\">y = 5, 11, 19, 25, 41 for x = 2, 5, 9, 12, 20</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "13. Identify other points on the line by completing the following table. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Completed table: x = 1, 2, 5, 7, 9, 12, 20 → y = 3, 5, 11, 15, 19, 25, 41."
           },
           {
             "id": "q14",
             "number": "14",
             "head": "<span class=\"qnum\">14</span><span class=\"qtext\"><span class=\"ln\">Differentiate between the graphs of the equations y = 3x + 1, and y = −3x + 1.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">y = 3x + 1 and y = −3x + 1.</span>\n<span class=\"ln\">Both have y-intercept 1 ⇒ both pass through (0, 1).</span>\n<span class=\"ln\">y = 3x + 1: slope 3 &gt; 0 ⇒ the line rises from left to right (linear growth).</span>\n<span class=\"ln\">y = −3x + 1: slope −3 &lt; 0 ⇒ the line falls from left to right (linear decay).</span>\n<span class=\"ln becuz\">the slopes have equal size but opposite signs, and replacing x by −x turns 3x into −3x,</span>\n<span class=\"ln imp-step\">⇒ the two lines are mirror images of each other in the y-axis.</span>\n<span class=\"ln\"><span class=\"box\">Same y-intercept (0, 1); slopes +3 and −3; mirror images across the y-axis</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "14. Differentiate between the graphs of the equations y = 3x + 1, and y = −3x + 1. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Both cut the y-axis at (0, 1). y = 3x + 1 rises (positive slope 3), y = −3x + 1 falls (negative slope −3); they are mirror images in the y-axis."
           },
           {
             "id": "q15",
             "number": "15",
             "head": "<span class=\"qnum\">15</span><span class=\"qtext\"><span class=\"ln\">Does this help you to conclude anything about the linear equation y = ax + b when a is fixed but b varies?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Lines y = ax + b with a fixed and b varying (e.g. y = 2x − 1, y = 2x + 1, y = 2x + 5).</span>\n<span class=\"ln becuz\">all have the same slope a,</span>\n<span class=\"ln imp-step\">⇒ the lines are parallel to each other,</span>\n<span class=\"ln\">and each cuts the y-axis at (0, b): changing b shifts the line up or down by |b| units.</span>\n<span class=\"ln\">When b = 0 the line passes through the origin.</span>\n<span class=\"ln\"><span class=\"box\">Same a ⇒ parallel lines; b is the y-intercept, so varying b shifts them vertically</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "15. Does this help you to conclude anything about the linear equation y = ax + b when a is fixed but b varies? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Same a ⇒ parallel lines; b is the y-intercept, so varying b shifts the lines vertically."
           }
         ]
       }
@@ -1151,89 +1151,89 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">Why does a negative times a negative equal a positive? Think of it in terms of action and debt. If a negative number represents a debt, then multiplying by a negative number represents the removal of that debt. (Hint: If someone takes away (−) four of your debts that are each worth ₹3 (that is, −3), you are effectively ₹12 richer! Therefore, (−3) × (−4) = +12.)</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">A negative number = a debt; multiplying by a negative = removing that debt.</span>\n<span class=\"ln\">(−3) × (−4): four debts of ₹3 each are taken away.</span>\n<span class=\"ln becuz\">removing a debt increases your wealth: ₹4 × ₹3 = ₹12 richer,</span>\n<span class=\"ln imp-step\">⇒ (−3) × (−4) = +12.</span>\n<span class=\"ln tiny-gap\">Check with the laws of integers:</span>\n<span class=\"ln\">4 + (−4) = 0</span>\n<span class=\"ln arrow-step\">(−3) × [4 + (−4)] = (−3) × 0 = 0</span>\n<span class=\"ln arrow-step\">(−3)(4) + (−3)(−4) = 0</span>\n<span class=\"ln arrow-step\">−12 + (−3)(−4) = 0</span>\n<span class=\"ln imp-step\">⇒ (−3)(−4) = 12.</span>\n<span class=\"ln\"><span class=\"box\">(−3) × (−4) = +12: removing 4 debts of ₹3 leaves you ₹12 richer</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. Why does a negative times a negative equal a positive? Think of it in terms of action and debt. If a negative number represents a debt, then multiplying by a negative number represents the removal of that debt. (Hint: If someone takes away (−) four of your debts that are each worth ₹3 (that is, −3), you are effectively ₹12 richer! Therefore, (−3) × (−4) = +12.) Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "(−3) × (−4) = +12: removing four debts of ₹3 leaves you ₹12 richer. Also proved by distributivity: (−3)(4) + (−3)(−4) = 0."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">Can you explain why we need q ≠ 0 in the definition of a rational number?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">A rational number is p/q with p, q integers and q ≠ 0.</span>\n<span class=\"ln\">p/q means p ÷ q; there is no number that multiplied by 0 gives a non-zero p.</span>\n<span class=\"ln\">If p ≠ 0 and q = 0: q · x = p would mean 0 · x = p, impossible.</span>\n<span class=\"ln\">If p = 0 and q = 0: every x satisfies 0 · x = 0, so 0/0 is indeterminate, not a number.</span>\n<span class=\"ln becuz\">on the number line p/q is p parts when the unit interval is divided into q parts, and q = 0 parts cannot be made,</span>\n<span class=\"ln imp-step\">⇒ q must be non-zero.</span>\n<span class=\"ln\"><span class=\"box\">q ≠ 0 because division by zero is undefined</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. Can you explain why we need q ≠ 0 in the definition of a rational number? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "q ≠ 0 because division by zero is undefined: no number times 0 gives a non-zero p, and 0/0 is indeterminate."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">While adding or subtracting two rational numbers having different denominators, how will you make the denominators equal?</span><span class=\"ln\">Verify the distributive law for rational numbers.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">To add or subtract a/b and c/d with b ≠ d.</span>\n<span class=\"ln\">Take the LCM of the denominators (or use bd).</span>\n<span class=\"ln\">Multiply numerator and denominator of each fraction by the same number to get that common denominator:</span>\n<span class=\"ln indent\">a/b = ad/(bd), c/d = cb/(bd)</span>\n<span class=\"ln arrow-step\">a/b ± c/d = (ad ± cb)/(bd)</span>\n<span class=\"ln becuz\">multiplying both parts by the same number gives an equivalent fraction,</span>\n<span class=\"ln imp-step\">⇒ the denominators become equal and we add/subtract the numerators.</span>\n<span class=\"ln tiny-gap\">Verify the distributive law p(q + r) = pq + pr:</span>\n<span class=\"ln\">Let p = a/b, q = c/d, r = e/f.</span>\n<span class=\"ln\">q + r = (cf + ed)/(df)</span>\n<span class=\"ln arrow-step\">p(q + r) = a(cf + ed)/(bdf) = (acf + aed)/(bdf)</span>\n<span class=\"ln\">pq + pr = ac/(bd) + ae/(bf) = (acf + aed)/(bdf)</span>\n<span class=\"ln\">Example: (1/2)(1/3 + 1/6) = (1/2)(1/2) = 1/4 and (1/2)(1/3) + (1/2)(1/6) = 1/6 + 1/12 = 1/4.</span>\n<span class=\"ln\"><span class=\"box\">Make denominators equal using the LCM; p(q + r) = pq + pr holds</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. While adding or subtracting two rational numbers having different denominators, how will you make the denominators equal? Verify the distributive law for rational numbers. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Make the denominators equal using the LCM (or bd), then add/subtract numerators. Distributive law verified: p(q + r) = pq + pr for all rationals p, q, r."
           },
           {
             "id": "q4",
             "number": "4",
             "head": "<span class=\"qnum\">4</span><span class=\"qtext\"><span class=\"ln\">Try and represent 8/5 and −7/4 on a number line.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Represent 8/5 and −7/4 on the number line.</span>\n<span class=\"ln\">8/5 = 1 + 3/5 = 1.6 ⇒ between 1 and 2.</span>\n<span class=\"ln\">Divide the interval from 1 to 2 into 5 equal parts and move 3 parts right of 1 (or 8 parts right of 0).</span>\n<span class=\"ln\">−7/4 = −(1 + 3/4) = −1.75 ⇒ between −2 and −1.</span>\n<span class=\"ln\">Divide the interval from −2 to −1 into 4 equal parts and move 1 part right of −2 (or 7 parts left of 0).</span>\n<span class=\"ln becuz\">negative fractions lie to the left of 0, and the denominator gives the number of parts in one unit interval,</span>\n<span class=\"ln\"><span class=\"box\">8/5 at 1.6; −7/4 at −1.75</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "4. Try and represent 8/5 and −7/4 on a number line. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "8/5 = 1.6 lies between 1 and 2 (3/5 of the way from 1); −7/4 = −1.75 lies between −2 and −1 (1/4 of the way from −2)."
           },
           {
             "id": "q5",
             "number": "5",
             "head": "<span class=\"qnum\">5</span><span class=\"qtext\"><span class=\"ln\">Can √2 be written as a rational number p/q?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Can √2 = p/q with p, q integers, q ≠ 0?</span>\n<span class=\"ln\">Assume √2 = p/q in lowest terms (p, q coprime).</span>\n<span class=\"ln arrow-step\">2 = p²/q² ⇒ p² = 2q²</span>\n<span class=\"ln becuz\">p² is 2 times an integer, so p² is even, hence p is even: p = 2k,</span>\n<span class=\"ln arrow-step\">(2k)² = 2q² ⇒ 4k² = 2q² ⇒ q² = 2k²</span>\n<span class=\"ln becuz\">then q² is even, so q is even too,</span>\n<span class=\"ln imp-step\">⇒ p and q are both even, contradicting that they are coprime.</span>\n<span class=\"ln\">Hence the assumption is false: √2 is irrational.</span>\n<span class=\"ln\"><span class=\"box\">No, √2 is irrational</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "5. Can √2 be written as a rational number p/q? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "No. √2 is irrational: assuming √2 = p/q in lowest terms forces p and q both even, a contradiction."
           },
           {
             "id": "q6",
             "number": "6",
             "head": "<span class=\"qnum\">6</span><span class=\"qtext\"><span class=\"ln\">Try to prove the irrationality of √3 using the approach of proof by contradiction. Will the same approach work for √5, √7, or √10 ?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Prove √3 is irrational by contradiction, and test √5, √7, √10.</span>\n<span class=\"ln\">Assume √3 = p/q, p, q coprime.</span>\n<span class=\"ln arrow-step\">3q² = p²</span>\n<span class=\"ln becuz\">3 divides p², and 3 is prime, so 3 divides p; write p = 3k,</span>\n<span class=\"ln arrow-step\">3q² = 9k² ⇒ q² = 3k²</span>\n<span class=\"ln becuz\">3 divides q², so 3 divides q,</span>\n<span class=\"ln imp-step\">⇒ p and q are both divisible by 3, contradicting coprimality ⇒ √3 is irrational.</span>\n<span class=\"ln tiny-gap\">Same approach for the others:</span>\n<span class=\"ln\">√5, √7: the radicand is prime ⇒ the same argument with 5 or 7 works.</span>\n<span class=\"ln\">√10 = √(2·5): 10 | p² ⇒ 2 | p² and 5 | p² ⇒ 2 | p and 5 | p ⇒ 10 | p; then 10 | q, contradiction.</span>\n<span class=\"ln becuz\">the key property is that n is not a perfect square (it has a prime factor with an odd power),</span>\n<span class=\"ln imp-step\">⇒ yes, the same approach works for √5, √7 and √10.</span>\n<span class=\"ln\"><span class=\"box\">√3 is irrational; the method also works for √5, √7, √10</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "6. Try to prove the irrationality of √3 using the approach of proof by contradiction. Will the same approach work for √5, √7, or √10 ? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "√3 is irrational (proof by contradiction). The same approach works for √5, √7 and √10, since none is a perfect square."
           },
           {
             "id": "q7",
             "number": "7",
             "head": "<span class=\"qnum\">7</span><span class=\"qtext\"><span class=\"ln\">We have seen how to obtain a line whose length is a rational number. How do we obtain lines whose lengths are irrational?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">We can mark a line of rational length p/q along a ruler.</span>\n<span class=\"ln\">Irrational lengths come from right triangles: by the Baudhāyana–Pythagoras theorem,</span>\n<span class=\"ln indent\">a right triangle with legs √(n − 1) and 1 has hypotenuse √((n − 1) + 1) = √n.</span>\n<span class=\"ln\">Start from √1 = 1; erect a perpendicular of length 1 at 1: the hypotenuse is √2;</span>\n<span class=\"ln indent\">at √2 erect another perpendicular of length 1: the hypotenuse is √3; and so on (the square-root spiral).</span>\n<span class=\"ln\">Each hypotenuse is then transferred to the number line with a compass arc.</span>\n<span class=\"ln becuz\">every point on the number line corresponds to a real number, rational or irrational,</span>\n<span class=\"ln imp-step\">⇒ irrational lengths are constructed as hypotenuse lengths √n (n not a perfect square).</span>\n<span class=\"ln\"><span class=\"box\">Construct √n as the hypotenuse of a right triangle with legs √(n − 1) and 1, then copy it onto the number line</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "7. We have seen how to obtain a line whose length is a rational number. How do we obtain lines whose lengths are irrational? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Irrational lengths are obtained as hypotenuses of right triangles: legs √(n − 1) and 1 give hypotenuse √n, which is then copied onto the number line with a compass."
           },
           {
             "id": "q8",
             "number": "8",
             "head": "<span class=\"qnum\">8</span><span class=\"qtext\"><span class=\"ln\">Try to extend this method for constructing line segments of lengths √3 and √5 using a ruler and a compass. Generalise this method to construct a line segment of any length of the form √n, where n is a positive integer.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Method for √2: OA = 1, AB ⟂ OA with AB = 1, so OB = √2; an arc from B gives √2 on the number line.</span>\n<span class=\"ln\">For √3: at the point √2 on the number line erect a perpendicular of length 1;</span>\n<span class=\"ln arrow-step\">hypotenuse = √((√2)² + 1²) = √3</span>\n<span class=\"ln\">For √5: at the point 2 = √4 erect a perpendicular of length 1;</span>\n<span class=\"ln arrow-step\">hypotenuse = √(2² + 1²) = √5</span>\n<span class=\"ln becuz\">if √(n − 1) is already marked, a perpendicular of 1 at that point gives hypotenuse √((n − 1) + 1) = √n,</span>\n<span class=\"ln imp-step\">⇒ by induction √n can be marked for every positive integer n.</span>\n<span class=\"ln\">Equivalent: the square-root spiral with OA₁ = 1, A₁A₂ = 1, A₂A₃ = 1, … gives OA₂ = √2, OA₃ = √3, OA₄ = √4, OA₅ = √5, …</span>\n<span class=\"ln\"><span class=\"box\">Erect a unit perpendicular at √(n − 1); the hypotenuse is √n, for any positive integer n</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "8. Try to extend this method for constructing line segments of lengths √3 and √5 using a ruler and a compass. Generalise this method to construct a line segment of any length of the form √n, where n is a positive integer. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Erect a unit perpendicular at the point √(n − 1) already marked on the number line; the hypotenuse is √n. This inductively gives √3, √5 and every √n."
           },
           {
             "id": "q9",
             "number": "9",
             "head": "<span class=\"qnum\">9</span><span class=\"qtext\"><span class=\"ln\">Try to find the decimal expansions of 10/3 and 11/12. What do you observe about the repetition of the digits after the decimal point?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln\">10/3 = 10 ÷ 3 = 3.333… = 3.3̄ (the digit 3 repeats).</span>\n<span class=\"ln\">11/12 = 11 ÷ 12 = 0.91666… = 0.916̄ (the digit 6 repeats, after the non-repeating 91).</span>\n<span class=\"ln becuz\">the remainders repeat: 10/3 has remainders 1, 1, 1, …; 11/12 has remainders 11, 2, 8, 8, 8, …</span>\n<span class=\"ln imp-step\">⇒ both expansions repeat; the repeating block starts immediately in 10/3 but after one non-repeating digit in 11/12.</span>\n<span class=\"ln\"><span class=\"box\">10/3 = 3.3̄; 11/12 = 0.916̄; digits repeat once a remainder repeats</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "9. Try to find the decimal expansions of 10/3 and 11/12. What do you observe about the repetition of the digits after the decimal point? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "10/3 = 3.333… = 3.3̄; 11/12 = 0.91666… = 0.916̄. The digits repeat once a remainder repeats."
           },
           {
             "id": "q10",
             "number": "10",
             "head": "<span class=\"qnum\">10</span><span class=\"qtext\"><span class=\"ln\">The decimal expansion of p/q will be terminating precisely when the prime factors of q are only 2, or 5 or both 2 and 5. Can you explain why?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">p/q in lowest terms; claim: the decimal terminates exactly when q has only the prime factors 2 and 5.</span>\n<span class=\"ln\">If q = 2^m · 5^n: multiply numerator and denominator by 2^(k−m)·5^(k−n), where k = max(m, n),</span>\n<span class=\"ln arrow-step\">p/q = p · 2^(k−m)·5^(k−n) / 10^k</span>\n<span class=\"ln becuz\">the denominator is now a power of 10, so the division gives a terminating decimal with at most k places,</span>\n<span class=\"ln imp-step\">⇒ q = 2^m·5^n gives a terminating expansion.</span>\n<span class=\"ln\">Conversely, if p/q terminates after k places, then p/q = N/10^k for some integer N,</span>\n<span class=\"ln arrow-step\">q divides 10^k = 2^k·5^k (in lowest terms)</span>\n<span class=\"ln becuz\">so q can have no prime factor other than 2 and 5.</span>\n<span class=\"ln\">If q had another prime factor r (r ≠ 2, 5), then r divides q but not any power of 10, so a remainder 0 is impossible,</span>\n<span class=\"ln imp-step\">⇒ the expansion repeats instead of terminating.</span>\n<span class=\"ln\"><span class=\"box\">A power of 10 has only the factors 2 and 5; terminating ⇔ q = 2^m·5^n</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "10. The decimal expansion of p/q will be terminating precisely when the prime factors of q are only 2, or 5 or both 2 and 5. Can you explain why? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Terminating ⇔ the denominator (in lowest terms) has only the prime factors 2 and 5, because only then can it be made a power of 10; any other prime factor forces repeating remainders."
           },
           {
             "id": "q11",
             "number": "11",
             "head": "<span class=\"qnum\">11</span><span class=\"qtext\"><span class=\"ln\">Consider this puzzle: What is the square root of −1? We know that 1 × 1 = 1. We also know that (−1) × (−1) = 1. There is no Real Number that, when multiplied by itself, results in a negative number. Thus, √−1 cannot exist on number line.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">The puzzle asks for a number whose square is −1.</span>\n<span class=\"ln\">Every real number x has x² ≥ 0: if x &gt; 0 then x² &gt; 0, if x &lt; 0 then x² &gt; 0, and 0² = 0.</span>\n<span class=\"ln becuz\">1 × 1 = 1 and (−1) × (−1) = 1 are both positive,</span>\n<span class=\"ln imp-step\">⇒ no real number has square −1, so √−1 is not on the number line.</span>\n<span class=\"ln\">Mathematicians define a new number i with i² = −1 (the imaginary unit).</span>\n<span class=\"ln\"><span class=\"box\">√−1 = i, an imaginary number; it has no place on the real number line</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "11. Consider this puzzle: What is the square root of −1? We know that 1 × 1 = 1. We also know that (−1) × (−1) = 1. There is no Real Number that, when multiplied by itself, results in a negative number. Thus, √−1 cannot exist on number line. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "√−1 is not a real number (no real number squares to −1); it is the imaginary unit i, with i² = −1, so it has no place on the number line."
           }
         ]
       }
@@ -1498,89 +1498,89 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">Try and find other patterns like this one. For example, you could consider 4 consecutive squares and see if you can find a pattern.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">For three consecutive squares (n − 1)², n², (n + 1)²: smallest + largest − 2 × middle = 2.</span>\n<span class=\"ln\">Pattern for four consecutive squares: n², (n + 1)², (n + 2)², (n + 3)².</span>\n<span class=\"ln arrow-step\">n² + (n + 3)² − [(n + 1)² + (n + 2)²]</span>\n<span class=\"ln indent\">= n² + n² + 6n + 9 − (n² + 2n + 1 + n² + 4n + 4)</span>\n<span class=\"ln indent\">= 2n² + 6n + 9 − (2n² + 6n + 5) = 4</span>\n<span class=\"ln becuz\">the n-terms cancel exactly, leaving a constant,</span>\n<span class=\"ln\">Examples: 1 + 16 − (4 + 9) = 4; 9 + 36 − (16 + 25) = 4.</span>\n<span class=\"ln imp-step\">⇒ for four consecutive squares the difference is always 4.</span>\n<span class=\"ln\"><span class=\"box\">n² + (n+3)² − (n+1)² − (n+2)² = 4</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. Try and find other patterns like this one. For example, you could consider 4 consecutive squares and see if you can find a pattern. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "For four consecutive squares: n² + (n+3)² − (n+1)² − (n+2)² = 4. Example: 1 + 16 − 4 − 9 = 4."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">What can you say about a and b if (a + b)² &lt; a² + b²?</span><span class=\"ln\">What can you say about a and b if (a + b)² &gt; a² + b²?</span><span class=\"ln\">When will (a + b)² be equal to a² + b²?</span><span class=\"ln\">Did you observe that (a + b)² and a² + b² are both positive? What term will decide which is larger? Use the expansion of (a + b)² to decide.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">(a + b)² = a² + 2ab + b².</span>\n<span class=\"ln arrow-step\">(a + b)² − (a² + b²) = 2ab</span>\n<span class=\"ln becuz\">both (a + b)² ≥ 0 and a² + b² ≥ 0, and the only term deciding which is larger is 2ab,</span>\n<span class=\"ln\">If (a + b)² &lt; a² + b² then 2ab &lt; 0 ⇒ ab &lt; 0 ⇒ a and b have opposite signs.</span>\n<span class=\"ln\">If (a + b)² &gt; a² + b² then 2ab &gt; 0 ⇒ ab &gt; 0 ⇒ a and b have the same sign.</span>\n<span class=\"ln\">If (a + b)² = a² + b² then 2ab = 0 ⇒ a = 0 or b = 0.</span>\n<span class=\"ln\"><span class=\"box\">Smaller ⇔ opposite signs; larger ⇔ same sign; equal ⇔ one of a, b is zero</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. What can you say about a and b if (a + b)² < a² + b²? What can you say about a and b if (a + b)² > a² + b²? When will (a + b)² be equal to a² + b²? Did you observe that (a + b)² and a² + b² are both positive? What term will decide which is larger? Use the expansion of (a + b)² to decide. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "(a+b)² − (a²+b²) = 2ab. If (a+b)² < a²+b² then ab < 0 (opposite signs); if > then ab > 0 (same sign); equal when a = 0 or b = 0."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">What if we replace b by −b in (a + b)² = a² + 2ab + b²?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Replace b by −b in (a + b)² = a² + 2ab + b².</span>\n<span class=\"ln arrow-step\">(a − b)² = a² + 2a(−b) + (−b)²</span>\n<span class=\"ln becuz\">(−b)² = b² and 2a(−b) = −2ab,</span>\n<span class=\"ln imp-step\">⇒ (a − b)² = a² − 2ab + b².</span>\n<span class=\"ln\">This is the second identity; it is used the same way, e.g. 29² = (30 − 1)² = 900 − 60 + 1 = 841.</span>\n<span class=\"ln\"><span class=\"box\">(a − b)² = a² − 2ab + b²</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. What if we replace b by −b in (a + b)² = a² + 2ab + b²? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Replacing b by −b gives (a − b)² = a² − 2ab + b², the second identity."
           },
           {
             "id": "q4",
             "number": "4",
             "head": "<span class=\"qnum\">4</span><span class=\"qtext\"><span class=\"ln\">Label the squares and rectangles in Fig. 4.4 so that it represents the identity (a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Fig. 4.4 is a square of side (a + b + c), cut into 9 regions.</span>\n<span class=\"ln\">Label the 3 squares on the diagonal: a² (a × a), b² (b × b), c² (c × c).</span>\n<span class=\"ln\">Label the 6 rectangles by their sides: ab (twice), bc (twice), ca (twice).</span>\n<span class=\"ln becuz\">the whole square has area (a + b + c)² and it is exactly the sum of the 9 pieces,</span>\n<span class=\"ln imp-step\">⇒ (a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca.</span>\n<span class=\"ln\"><span class=\"box\">Three squares a², b², c² and six rectangles 2ab, 2bc, 2ca</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "4. Label the squares and rectangles in Fig. 4.4 so that it represents the identity (a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Fig. 4.4 (square of side a+b+c) has three squares a², b², c² on the diagonal and six rectangles: two ab, two bc, two ca. Together: (a+b+c)² = a²+b²+c²+2ab+2bc+2ca."
           },
           {
             "id": "q5",
             "number": "5",
             "head": "<span class=\"qnum\">5</span><span class=\"qtext\"><span class=\"ln\">Try to evaluate the following using a suitable identity: (i) 35² (ii) 65² (iii) 85² (iv) 105². Do you observe any interesting pattern?</span><span class=\"ln\">Observe the two rows of figures below. They represent an algebraic identity. Try to identify it.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln\">(i) 35² = (30 + 5)² = 900 + 300 + 25 = 1225</span>\n<span class=\"ln\">(ii) 65² = (60 + 5)² = 3600 + 600 + 25 = 4225</span>\n<span class=\"ln\">(iii) 85² = (80 + 5)² = 6400 + 800 + 25 = 7225</span>\n<span class=\"ln\">(iv) 105² = (100 + 5)² = 10000 + 1000 + 25 = 11025</span>\n<span class=\"ln becuz\">for numbers ending in 5: (10k + 5)² = 100k(k + 1) + 25,</span>\n<span class=\"ln imp-step\">⇒ the answer always ends in 25, preceded by k(k + 1): 3·4 = 12, 6·7 = 42, 8·9 = 72, 10·11 = 110.</span>\n<span class=\"ln tiny-gap\">(2) The two rows of figures represent:</span>\n<span class=\"ln\">(a + b + c)² + (a + b − c)² + (a − b + c)² + (a − b − c)² = (2a)² + (2b)² + (2c)²</span>\n<span class=\"ln becuz\">expanding, all the cross terms cancel: the four squares add to 4a² + 4b² + 4c²,</span>\n<span class=\"ln indent\">and the red region is the same in both rows, so comparing areas gives exactly this identity.</span>\n<span class=\"ln\"><span class=\"box\">1225, 4225, 7225, 11025; the figure shows Σ(a ± b ± c)² = (2a)² + (2b)² + (2c)²</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "5. Try to evaluate the following using a suitable identity: (i) 35² (ii) 65² (iii) 85² (iv) 105². Do you observe any interesting pattern? Observe the two rows of figures below. They represent an algebraic identity. Try to identify it. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "(i) 1225 (ii) 4225 (iii) 7225 (iv) 11025; numbers ending in 5: (10k+5)² = 100k(k+1) + 25. The figure shows (a+b+c)² + (a+b−c)² + (a−b+c)² + (a−b−c)² = (2a)² + (2b)² + (2c)²."
           },
           {
             "id": "q6",
             "number": "6",
             "head": "<span class=\"qnum\">6</span><span class=\"qtext\"><span class=\"ln\">Suppose 7x is split as 2x + 5x; can a similar rectangular arrangement be formed? Consider other possibilities and check.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">x² + 7x + 12 with 7x split as 2x + 5x.</span>\n<span class=\"ln\">A rectangular tile arrangement needs the two parts of 7x to be the sides of a rectangle whose area is 12.</span>\n<span class=\"ln\">2x + 5x gives unit tiles 2 × 5 = 10 ≠ 12, so it forms x² + 7x + 10 = (x + 2)(x + 5), not x² + 7x + 12.</span>\n<span class=\"ln\">3x + 4x gives 3 × 4 = 12 ⇒ (x + 3)(x + 4) works.</span>\n<span class=\"ln becuz\">the split must satisfy sum 7 and product 12,</span>\n<span class=\"ln imp-step\">⇒ only 3x + 4x (in either order) works for x² + 7x + 12.</span>\n<span class=\"ln\"><span class=\"box\">No: 2x + 5x gives x² + 7x + 10; the split 3x + 4x is needed for x² + 7x + 12</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "6. Suppose 7x is split as 2x + 5x; can a similar rectangular arrangement be formed? Consider other possibilities and check. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "No for x² + 7x + 12 with 2x + 5x (2 × 5 = 10 ≠ 12): that split gives x² + 7x + 10 = (x+2)(x+5). The split 3x + 4x works."
           },
           {
             "id": "q7",
             "number": "7",
             "head": "<span class=\"qnum\">7</span><span class=\"qtext\"><span class=\"ln\">Algebra tiles can be used to represent products and find factors.</span><span class=\"ln\">Figure out the product of x + 2 and x + 3 using algebra tiles.</span><span class=\"ln\">Lay out algebra tiles for x² + 11x + 30 in such a way that you will see its factors.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Algebra tiles: x²-tile, x-tiles (1 × x), unit tiles (1 × 1).</span>\n<span class=\"ln\">(x + 2)(x + 3): 1 x²-tile, (2 + 3) = 5 x-tiles, 2 × 3 = 6 unit tiles</span>\n<span class=\"ln arrow-step\">= x² + 5x + 6</span>\n<span class=\"ln\">x² + 11x + 30: need a, b with a + b = 11 and ab = 30 ⇒ a = 5, b = 6</span>\n<span class=\"ln arrow-step\">x² + 11x + 30 = (x + 5)(x + 6)</span>\n<span class=\"ln becuz\">arrange the tiles as a rectangle with sides (x + 5) and (x + 6),</span>\n<span class=\"ln imp-step\">⇒ the factors are the side lengths of the rectangle.</span>\n<span class=\"ln\"><span class=\"box\">(x + 2)(x + 3) = x² + 5x + 6; x² + 11x + 30 = (x + 5)(x + 6)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "7. Algebra tiles can be used to represent products and find factors. Figure out the product of x + 2 and x + 3 using algebra tiles. Lay out algebra tiles for x² + 11x + 30 in such a way that you will see its factors. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "(x + 2)(x + 3) = x² + 5x + 6; x² + 11x + 30 = (x + 5)(x + 6)."
           },
           {
             "id": "q8",
             "number": "8",
             "head": "<span class=\"qnum\">8</span><span class=\"qtext\"><span class=\"ln\">We have seen that (x + 3)(x + 4) = x² + 7x + 12. Also (x + 6)(x + 7) = x² + 13x + 42. Generalise the pattern to get an expression for (x + a)(x + b).</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">(x + 3)(x + 4) = x² + 7x + 12 and (x + 6)(x + 7) = x² + 13x + 42.</span>\n<span class=\"ln\">The coefficient of x is the sum of the two numbers, the constant is their product.</span>\n<span class=\"ln arrow-step\">(x + a)(x + b) = x² + (a + b)x + ab</span>\n<span class=\"ln becuz\">(x + a)(x + b) = x² + ax + bx + ab by distributivity,</span>\n<span class=\"ln imp-step\">⇒ the general pattern is x² + (a + b)x + ab.</span>\n<span class=\"ln\"><span class=\"box\">(x + a)(x + b) = x² + (a + b)x + ab</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "8. We have seen that (x + 3)(x + 4) = x² + 7x + 12. Also (x + 6)(x + 7) = x² + 13x + 42. Generalise the pattern to get an expression for (x + a)(x + b). Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "(x + a)(x + b) = x² + (a + b)x + ab."
           },
           {
             "id": "q9",
             "number": "9",
             "head": "<span class=\"qnum\">9</span><span class=\"qtext\"><span class=\"ln\">James and Reshma were talking about algebraic identities they learnt in school. James: (a − b)² (a + b) = (a² − 2ab + b²)(a + b). Reshma: I have a different idea. (a − b)² (a + b) = (a − b) [(a − b) (a + b)] = (a − b)(a² − b²). I will find this product to get the answer.</span><span class=\"ln\">According to you, who is correct and why?</span><span class=\"ln\">Try to combine more such identities and find new results.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">James: (a − b)²(a + b) = (a² − 2ab + b²)(a + b); Reshma: = (a − b)(a² − b²).</span>\n<span class=\"ln\">James: (a² − 2ab + b²)(a + b) = a³ + a²b − 2a²b − 2ab² + ab² + b³ = a³ − a²b − ab² + b³</span>\n<span class=\"ln\">Reshma: (a − b)(a² − b²) = a³ − ab² − a²b + b³ = a³ − a²b − ab² + b³</span>\n<span class=\"ln becuz\">both used valid identities, and they get the same result,</span>\n<span class=\"ln imp-step\">⇒ both are correct; Reshma's grouping (a − b)(a + b) = a² − b² first is shorter.</span>\n<span class=\"ln\">More combined identities:</span>\n<span class=\"ln indent\">(a − b)(a + b)² = (a² − b²)(a + b) = a³ + a²b − ab² − b³</span>\n<span class=\"ln indent\">(a + b)(a − b)² = a³ − a²b − ab² + b³</span>\n<span class=\"ln indent\">[(a − b)(a + b)]² = (a² − b²)² = a⁴ − 2a²b² + b⁴</span>\n<span class=\"ln\"><span class=\"box\">Both are correct (same answer a³ − a²b − ab² + b³); Reshma's method is shorter</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "9. James and Reshma were talking about algebraic identities they learnt in school. James: (a − b)² (a + b) = (a² − 2ab + b²)(a + b). Reshma: I have a different idea. (a − b)² (a + b) = (a − b) [(a − b) (a + b)] = (a − b)(a² − b²). I will find this product to get the answer. According to you, who is correct and why? Try to combine more such identities and find new results. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Both are correct; both get a³ − a²b − ab² + b³. Reshma's grouping (a−b)(a+b) = a²−b² first is shorter."
           },
           {
             "id": "q10",
             "number": "10",
             "head": "<span class=\"qnum\">10</span><span class=\"qtext\"><span class=\"ln\">Do you think x − y is also a factor of x⁴ − y⁴?</span><span class=\"ln\">Can you see how x − y is a factor of x⁴ − y⁴?</span><span class=\"ln\">How about x⁵ − y⁵? Does this also have x − y as a factor?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">x² − y² = (x − y)(x + y) and x³ − y³ = (x − y)(x² + xy + y²).</span>\n<span class=\"ln\">x⁴ − y⁴ = (x²)² − (y²)² = (x² − y²)(x² + y²)</span>\n<span class=\"ln arrow-step\">= (x − y)(x + y)(x² + y²)</span>\n<span class=\"ln imp-step\">⇒ yes, x − y is a factor of x⁴ − y⁴.</span>\n<span class=\"ln\">x⁵ − y⁵ = (x − y)(x⁴ + x³y + x²y² + xy³ + y⁴)</span>\n<span class=\"ln becuz\">putting x = y makes x⁵ − y⁵ = 0, so by the factor theorem x − y divides it,</span>\n<span class=\"ln imp-step\">⇒ yes, x − y is also a factor of x⁵ − y⁵ (in fact of xⁿ − yⁿ for every n).</span>\n<span class=\"ln\"><span class=\"box\">Yes for both: x⁴ − y⁴ = (x − y)(x + y)(x² + y²); x⁵ − y⁵ = (x − y)(x⁴ + x³y + x²y² + xy³ + y⁴)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "10. Do you think x − y is also a factor of x⁴ − y⁴? Can you see how x − y is a factor of x⁴ − y⁴? How about x⁵ − y⁵? Does this also have x − y as a factor? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Yes for both: x⁴ − y⁴ = (x − y)(x + y)(x² + y²) and x⁵ − y⁵ = (x − y)(x⁴ + x³y + x²y² + xy³ + y⁴). In fact x − y divides xⁿ − yⁿ for every n."
           },
           {
             "id": "q11",
             "number": "11",
             "head": "<span class=\"qnum\">11</span><span class=\"qtext\"><span class=\"ln\">Try to simplify the following rational expression:</span><span class=\"ln\">(36s² − 12st + t²)/(t² + 2ts − 48s²) = (6s − t)²/((__ + __)(__ + __)).</span><span class=\"ln\">(Hint: Factor t² + 2ts − 48s² and simplify the rational expressions assuming that t² + 2ts − 48s² ≠ 0).</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">(36s² − 12st + t²)/(t² + 2ts − 48s²), denominator ≠ 0.</span>\n<span class=\"ln\">Numerator: 36s² − 12st + t² = (6s)² − 2(6s)(t) + t² = (6s − t)²</span>\n<span class=\"ln\">Denominator: t² + 2ts − 48s²; need numbers with sum 2s and product −48s²: 8s and −6s</span>\n<span class=\"ln arrow-step\">t² + 2ts − 48s² = (t + 8s)(t − 6s)</span>\n<span class=\"ln arrow-step\">= −(t + 8s)(6s − t)</span>\n<span class=\"ln\">Expression = (6s − t)² / [−(t + 8s)(6s − t)]</span>\n<span class=\"ln becuz\">cancel one factor (6s − t), which is non-zero since the denominator is,</span>\n<span class=\"ln imp-step\">= −(6s − t)/(t + 8s) = (t − 6s)/(t + 8s).</span>\n<span class=\"ln\">Blanks: (t + 8s)(t − 6s).</span>\n<span class=\"ln\"><span class=\"box\">(t + 8s)(t − 6s); simplified = (t − 6s)/(t + 8s)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "11. Try to simplify the following rational expression: (36s² − 12st + t²)/(t² + 2ts − 48s²) = (6s − t)²/((__ + __)(__ + __)). (Hint: Factor t² + 2ts − 48s² and simplify the rational expressions assuming that t² + 2ts − 48s² ≠ 0). Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "(t + 8s)(t − 6s); simplified: (t − 6s)/(t + 8s)."
           }
         ]
       }
@@ -2004,25 +2004,25 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">Jamuna has a circular piece of paper. She is trying to locate its centre. Amina gives her a suggestion. She follows the instructions and is thrilled to find that it works. Can you guess what Amina told her?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Jamuna has a circular paper and wants its centre.</span>\n<span class=\"ln\">Amina's suggestion: fold the circle in half, open it, fold it in half again in a different direction.</span>\n<span class=\"ln becuz\">each fold makes a diameter, and every diameter passes through the centre,</span>\n<span class=\"ln imp-step\">⇒ the intersection of the two creases is the centre.</span>\n<span class=\"ln\">Alternative: draw any two chords and their perpendicular bisectors; they meet at the centre.</span>\n<span class=\"ln\"><span class=\"box\">Fold twice; the centre is where the two diameter-creases cross</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. Jamuna has a circular piece of paper. She is trying to locate its centre. Amina gives her a suggestion. She follows the instructions and is thrilled to find that it works. Can you guess what Amina told her? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Fold the circle in half twice; the two creases are diameters, so their intersection is the centre."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">What are the rotational symmetries of a square? How many lines of reflection symmetry does it have? What about a regular pentagon? A regular hexagon?</span><span class=\"ln\">What is the length of the longest chord in a circle of radius 5 units? Is there a smallest chord?</span><span class=\"ln\">The locus of points at a given distance from a given point is a circle. What can we say about the locus of points equidistant from two given points?</span><span class=\"ln\">(Hint: We know that any point that is equidistant from two given points A and B lies on the perpendicular bisector of AB. Does this make the perpendicular bisector the locus? For this, we have to show that all the points on the perpendicular bisector are equidistant from A and B.)</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln\">Square: rotations by 90°, 180°, 270° (and 360°) ⇒ rotational symmetry of order 4; 4 lines of reflection symmetry.</span>\n<span class=\"ln\">Regular pentagon: order 5 rotations (72° steps); 5 lines of reflection symmetry.</span>\n<span class=\"ln\">Regular hexagon: order 6 rotations (60° steps); 6 lines of reflection symmetry.</span>\n<span class=\"ln becuz\">for a regular n-gon there are n rotations (order n) and n lines of symmetry,</span>\n<span class=\"ln\">Longest chord of a circle of radius 5 = diameter = 2 × 5 = 10 units.</span>\n<span class=\"ln\">Smallest chord: none, a chord can be made as short as we like (its length approaches 0 as the endpoints come together).</span>\n<span class=\"ln\">Locus equidistant from A and B: the perpendicular bisector of AB.</span>\n<span class=\"ln becuz\">if P is on the perpendicular bisector, △PAM ≅ △PBM (AM = MB, PM common, right angles) ⇒ PA = PB;</span>\n<span class=\"ln indent\">conversely, if PA = PB, P lies on the perpendicular bisector of AB,</span>\n<span class=\"ln imp-step\">⇒ the perpendicular bisector is exactly the locus.</span>\n<span class=\"ln\"><span class=\"box\">Square 4/4, pentagon 5/5, hexagon 6/6 (rotations/reflection lines); longest chord 10; no smallest chord; locus = perpendicular bisector</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. What are the rotational symmetries of a square? How many lines of reflection symmetry does it have? What about a regular pentagon? A regular hexagon? What is the length of the longest chord in a circle of radius 5 units? Is there a smallest chord? The locus of points at a given distance from a given point is a circle. What can we say about the locus of points equidistant from two given points? (Hint: We know that any point that is equidistant from two given points A and B lies on the perpendicular bisector of AB. Does this make the perpendicular bisector the locus? For this, we have to show that all the points on the perpendicular bisector are equidistant from A and B.) Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Square: order 4, 4 lines. Pentagon: order 5, 5 lines. Hexagon: order 6, 6 lines. Longest chord = 10 units; no smallest chord. Locus equidistant from A, B = perpendicular bisector of AB."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">How many circles pass through two points on a plane?</span><span class=\"ln\">Are there circles of all possible radii passing through A and B? What is the radius of the smallest circle passing through A and B? What is the radius of the largest circle passing through A and B?</span><span class=\"ln\">As you move away from segment AB along its perpendicular bisector, do the radii of the circles containing A and B increase or decrease?</span><span class=\"ln\">As you go along the perpendicular bisector, will the circle drawn from that point through A and B appear more curved or less curved?</span><span class=\"ln\">You are given two points A and B on a plane. How many squares can you draw on the same plane with A and B on the boundary? How many squares can you draw on the plane with A and B as the corners of the square?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Two fixed points A, B.</span>\n<span class=\"ln\">1. Infinitely many circles pass through A and B: every point on the perpendicular bisector of AB is a possible centre.</span>\n<span class=\"ln\">2. Radii: r ≥ AB/2. The smallest circle has its centre at the midpoint of AB and radius AB/2 (AB is a diameter).</span>\n<span class=\"ln indent\">There is no largest circle: as the centre moves far away, the radius grows without bound.</span>\n<span class=\"ln\">3. Moving away from AB along the perpendicular bisector, the radius r = √((AB/2)² + d²) increases.</span>\n<span class=\"ln\">4. As r grows the circle looks flatter ⇒ it appears less curved.</span>\n<span class=\"ln\">5. Squares with A and B on the boundary: infinitely many (choose any side s ≥ AB/√2 and place the square suitably).</span>\n<span class=\"ln indent\">Squares with A and B as corners: 3 (two with AB as a side, one with AB as a diagonal).</span>\n<span class=\"ln becuz\">with AB as side there are two squares, one on each side of AB; with AB as diagonal there is one,</span>\n<span class=\"ln\"><span class=\"box\">∞ circles; r ≥ AB/2; smallest AB/2, no largest; radius increases; less curved; ∞ squares with A, B on boundary, 3 with A, B as corners</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. How many circles pass through two points on a plane? Are there circles of all possible radii passing through A and B? What is the radius of the smallest circle passing through A and B? What is the radius of the largest circle passing through A and B? As you move away from segment AB along its perpendicular bisector, do the radii of the circles containing A and B increase or decrease? As you go along the perpendicular bisector, will the circle drawn from that point through A and B appear more curved or less curved? You are given two points A and B on a plane. How many squares can you draw on the same plane with A and B on the boundary? How many squares can you draw on the plane with A and B as the corners of the square? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Infinitely many circles; radius r ≥ AB/2, smallest AB/2, no largest; moving away increases the radius and the circle looks less curved; infinitely many squares with A, B on the boundary, 3 with A, B as corners."
           }
         ]
       }
@@ -2521,73 +2521,73 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">In my school, the playground is too small to have a 400 m track, so the school constructed a 200 m track instead. Does this mean that we need a smaller stagger for the race tracks in my school (i.e., smaller than the stagger used in the Olympics), for the same 4 × 100 m relay race?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">A 200 m track instead of a 400 m track; same lane width for a 4 × 100 m relay.</span>\n<span class=\"ln\">The extra distance run in an outer lane over one lap = 2π × (difference of radii) = 2πw.</span>\n<span class=\"ln becuz\">the difference of radii between neighbouring lanes is the lane width w, whatever the size of the track,</span>\n<span class=\"ln imp-step\">⇒ the stagger per lap does NOT become smaller on the smaller track.</span>\n<span class=\"ln\">On the 200 m track a 4 × 100 m relay runs 400 m = 2 laps, so the total extra distance is 2 × 2πw,</span>\n<span class=\"ln arrow-step\">⇒ the stagger needed is actually twice the 400 m track's, not smaller.</span>\n<span class=\"ln\"><span class=\"box\">No, the stagger is not smaller: it is 2πw per lap and the relay covers two laps on a 200 m track</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. In my school, the playground is too small to have a 400 m track, so the school constructed a 200 m track instead. Does this mean that we need a smaller stagger for the race tracks in my school (i.e., smaller than the stagger used in the Olympics), for the same 4 × 100 m relay race? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "No, the stagger does not become smaller: it is 2π × lane width per lap, independent of track size, and a 400 m relay is two laps on a 200 m track, so it is twice as large."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">What is the connection between this question and the one about the 400 m athletics track?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Question 2 is about the perimeter of a circle; Question 1 is about the stagger on an athletics track.</span>\n<span class=\"ln\">The curved parts of the track are semicircles; the distance around them is the circumference of a circle.</span>\n<span class=\"ln becuz\">the stagger is the difference between the circumferences of two circles whose radii differ by the lane width,</span>\n<span class=\"ln imp-step\">⇒ both need the formula for the perimeter of a circle, C = 2πr.</span>\n<span class=\"ln\"><span class=\"box\">Both use C = 2πr: stagger = 2π × (lane width)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. What is the connection between this question and the one about the 400 m athletics track? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Both need the formula for the perimeter of a circle, C = 2πr: the track's bends are semicircles, and the stagger is 2π × lane width."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">What is the difference in radius between the first and second lanes? Use the Fig. 6.11 to find the stagger needed by the runner in the second lane. Will an equal stagger be needed between the third and second lanes?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Lane width = 1.22 m (Fig. 6.11).</span>\n<span class=\"ln\">Difference in radius between lane 1 and lane 2 = 1.22 m.</span>\n<span class=\"ln\">Stagger = difference in circumference for one full lap = 2π × 1.22</span>\n<span class=\"ln arrow-step\">≈ 2 × 3.1416 × 1.22 ≈ 7.67 m</span>\n<span class=\"ln becuz\">each lap has two semicircles, together one full circle, and the radius grows by 1.22 m,</span>\n<span class=\"ln imp-step\">⇒ the runner in lane 2 needs a stagger of about 7.67 m.</span>\n<span class=\"ln\">Between lanes 3 and 2 the radius again differs by 1.22 m ⇒ the same stagger.</span>\n<span class=\"ln\"><span class=\"box\">Δr = 1.22 m; stagger ≈ 7.67 m; yes, equal stagger between every pair of neighbouring lanes</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. What is the difference in radius between the first and second lanes? Use the Fig. 6.11 to find the stagger needed by the runner in the second lane. Will an equal stagger be needed between the third and second lanes? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Δr = 1.22 m; stagger ≈ 2π × 1.22 ≈ 7.67 m; yes, the same stagger between lanes 2–3 (the radius difference is again 1.22 m)."
           },
           {
             "id": "q4",
             "number": "4",
             "head": "<span class=\"qnum\">4</span><span class=\"qtext\"><span class=\"ln\">What happens if the parallelogram is &#x27;thin&#x27; (Fig. 6.18) and the foot of the perpendicular from C to AD does not lie on side AD? The construction then does not seem to work. How do we fix this &#x27;gap&#x27;?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Thin parallelogram ABCD: the perpendicular from C meets AD (or its extension) outside side AD.</span>\n<span class=\"ln\">The simple rectangle transformation is then not inside the figure.</span>\n<span class=\"ln\">Fix 1 (cut and paste): choose D′ on DA near D and A′ on DA extended with A′A = D′D.</span>\n<span class=\"ln becuz\">A′BCD′ is a parallelogram and △CDD′ ≅ △BAA′, so its area equals ABCD's,</span>\n<span class=\"ln indent\">repeat until the foot of the perpendicular lies on the new side.</span>\n<span class=\"ln\">Fix 2: use area = base × height, where height = perpendicular distance from C to the LINE AD (extended if needed).</span>\n<span class=\"ln becuz\">the formula holds for the rectangle between the same parallels, whether or not the foot lies on the side.</span>\n<span class=\"ln\"><span class=\"box\">Area = AD × (distance from C to line AD); or cut off △BAA′ and paste it as △CDD′ to make a suitable parallelogram</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "4. What happens if the parallelogram is 'thin' (Fig. 6.18) and the foot of the perpendicular from C to AD does not lie on side AD? The construction then does not seem to work. How do we fix this 'gap'? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Use area = base × height with the perpendicular distance to the line AD (extended); or cut off △BAA′ and paste it as △CDD′ so the parallelogram becomes a normal one. The area formula does not fail."
           },
           {
             "id": "q5",
             "number": "5",
             "head": "<span class=\"qnum\">5</span><span class=\"qtext\"><span class=\"ln\">The area of a rectangle can be found when we know the lengths of its sides. Is the same true for a parallelogram? That is, can we find the area of a parallelogram when we know the lengths of its sides? Why or why not?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Parallelogram with side lengths a and b.</span>\n<span class=\"ln\">Area = base × height = a × (b sin θ), where θ is the angle between the sides.</span>\n<span class=\"ln becuz\">the height depends on θ: h = b sin θ,</span>\n<span class=\"ln\">θ = 90° gives the maximum area ab (rectangle); as θ → 0 the area → 0.</span>\n<span class=\"ln\">Example: sides 4 cm and 5 cm give area 20 cm² (rectangle), 10 cm² (θ = 30°), or nearly 0 (thin).</span>\n<span class=\"ln imp-step\">⇒ knowing the sides is NOT enough; the angle (or height) is also needed.</span>\n<span class=\"ln\"><span class=\"box\">No: area = ab sin θ depends on the angle too</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "5. The area of a rectangle can be found when we know the lengths of its sides. Is the same true for a parallelogram? That is, can we find the area of a parallelogram when we know the lengths of its sides? Why or why not? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "No. Area = ab sin θ depends on the angle between the sides; the same side lengths give areas from nearly 0 to ab."
           },
           {
             "id": "q6",
             "number": "6",
             "head": "<span class=\"qnum\">6</span><span class=\"qtext\"><span class=\"ln\">Since ΔABD and ΔACD have equal area, you may wonder—Can we divide ΔABD using straight cuts into two or more pieces that we can then rearrange to exactly cover ΔACD? What do you think? Is it possible?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">The median AD divides △ABC into △ABD and △ACD, which have equal area.</span>\n<span class=\"ln\">Can △ABD be cut into pieces rearranged to cover △ACD? Yes.</span>\n<span class=\"ln\">Construction: cut each triangle along the midline parallel to AD.</span>\n<span class=\"ln becuz\">each triangle has base AD and the same height h, so each has area ½·AD·h,</span>\n<span class=\"ln indent\">the piece below the midline is a trapezium, and the small top triangle turned through 180°</span>\n<span class=\"ln indent\">about the midpoint of a slant side fills the trapezium into the same parallelogram (base AD, height h/2).</span>\n<span class=\"ln imp-step\">⇒ both triangles rearrange into the same parallelogram, so one rearranges into the other.</span>\n<span class=\"ln\"><span class=\"box\">Yes: both are equidecomposable (each cut into 2 pieces gives the same parallelogram)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "6. Since ΔABD and ΔACD have equal area, you may wonder—Can we divide ΔABD using straight cuts into two or more pieces that we can then rearrange to exactly cover ΔACD? What do you think? Is it possible? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Yes: both triangles have base AD and equal heights, so each can be cut into 2 pieces that rearrange into the same parallelogram (base AD, height h/2)."
           },
           {
             "id": "q7",
             "number": "7",
             "head": "<span class=\"qnum\">7</span><span class=\"qtext\"><span class=\"ln\">Suppose we are given two polygons P and Q with equal area. Will it always be possible to divide one of them using straight cuts into two or more pieces and then rearrange the pieces to exactly cover the other polygon? Try this out for familiar shapes, e.g., 1. A square and non-square rectangle with equal area, 2. Two triangles with different shapes but equal area, 3. A triangle and a square with equal area. Formulate a conjecture of your own about this.</span><span class=\"ln\">Think of various rectangles with perimeter 40 units (the sides do not have to be integers). 1. How many such rectangles are there? 2. Among them, is there one whose area is the largest? What are its dimensions? 3. Among all these rectangles, is there one whose area is the smallest? What are its dimensions? Do either of these answers come as a surprise to you?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Two polygons P and Q with equal area.</span>\n<span class=\"ln\">Claim: one can always be cut into pieces and rearranged to cover the other (Wallace–Bolyai–Gerwien theorem).</span>\n<span class=\"ln becuz\">any polygon can be cut into triangles, and any triangle can be cut into pieces forming a rectangle; equal areas give congruent rectangles,</span>\n<span class=\"ln imp-step\">⇒ yes, always possible.</span>\n<span class=\"ln\">1. Square 4 × 4 and rectangle 8 × 2 (both area 16): cut the square into two 4 × 2 rectangles and cover the 8 × 2.</span>\n<span class=\"ln\">2. Two triangles of different shapes but equal area: turn each into the same rectangle (as above) and reverse one process.</span>\n<span class=\"ln\">3. Triangle and square of equal area: turn the triangle into a rectangle, then the rectangle into the square.</span>\n<span class=\"ln\">Conjecture: any two polygons of equal area are equidecomposable.</span>\n<span class=\"ln tiny-gap\">Rectangles with perimeter 40:</span>\n<span class=\"ln\">Sides a and 20 − a (0 &lt; a &lt; 20) ⇒ infinitely many.</span>\n<span class=\"ln\">Area = a(20 − a) = 100 − (a − 10)² ⇒ largest area 100 at a = 10: a 10 × 10 square.</span>\n<span class=\"ln becuz\">the area approaches 0 as a → 0 or a → 20,</span>\n<span class=\"ln imp-step\">⇒ there is no smallest area (only the limiting value 0); the square is the largest.</span>\n<span class=\"ln\"><span class=\"box\">Yes, equal-area polygons are equidecomposable; largest rectangle 10 × 10 (area 100); no smallest (area → 0)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "7. Suppose we are given two polygons P and Q with equal area. Will it always be possible to divide one of them using straight cuts into two or more pieces and then rearrange the pieces to exactly cover the other polygon? Try this out for familiar shapes, e.g., 1. A square and non-square rectangle with equal area, 2. Two triangles with different shapes but equal area, 3. A triangle and a square with equal area. Formulate a conjecture of your own about this. Think of various rectangles with perimeter 40 units (the sides do not have to be integers). 1. How many such rectangles are there? 2. Among them, is there one whose area is the largest? What are its dimensions? 3. Among all these rectangles, is there one whose area is the smallest? What are its dimensions? Do either of these answers come as a surprise to you? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Yes, always (Wallace–Bolyai–Gerwien): equal-area polygons are equidecomposable. Rectangles of perimeter 40: infinitely many; largest area 100 (10 × 10); no smallest area (it approaches 0)."
           },
           {
             "id": "q8",
             "number": "8",
             "head": "<span class=\"qnum\">8</span><span class=\"qtext\"><span class=\"ln\">What procedure would you use to square a given triangle? Here, the task is to construct a square whose area is equal to the area of some given triangle. Think carefully. How would you proceed?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Triangle with base b and height h; area = ½bh.</span>\n<span class=\"ln\">Step 1: construct a rectangle of the same area: length b/2 and breadth h.</span>\n<span class=\"ln\">Step 2: 'square' this rectangle, i.e. construct a square of equal area (Baudhāyana's construction, Fig. 6.30).</span>\n<span class=\"ln\">Or directly: s = √(½bh) = geometric mean of b/2 and h.</span>\n<span class=\"ln\">On a line take XY = b/2 + h; let Z be the junction point; draw a semicircle on XY;</span>\n<span class=\"ln indent\">the perpendicular at Z meets the semicircle at W, and ZW² = (b/2) · h.</span>\n<span class=\"ln becuz\">the altitude to the hypotenuse of a right triangle is the mean proportional of the two parts of the hypotenuse,</span>\n<span class=\"ln imp-step\">⇒ ZW is the side of the required square.</span>\n<span class=\"ln\"><span class=\"box\">Construct the rectangle (b/2) × h, then square it (or use s = √((b/2)·h) as the geometric mean)</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "8. What procedure would you use to square a given triangle? Here, the task is to construct a square whose area is equal to the area of some given triangle. Think carefully. How would you proceed? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Construct a rectangle (b/2) × h of the triangle's area, then square it (Baudhāyana's construction); or construct s = √((b/2)·h) as the geometric mean of b/2 and h on a semicircle."
           },
           {
             "id": "q9",
             "number": "9",
             "head": "<span class=\"qnum\">9</span><span class=\"qtext\"><span class=\"ln\">Why were human beings so fond of using circular shapes? Was this only for practical reasons, or could there have been other reasons too? What kinds of uses have human beings found for the circular shape?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln\">Practical reasons: a circle has no corners (nothing to catch or wear), it rolls smoothly (wheels),</span>\n<span class=\"ln indent\">and for a given perimeter it encloses the largest area (the most efficient shape).</span>\n<span class=\"ln becuz\">every point of a circle is at the same distance from the centre, it is easy to draw with a peg and a rope,</span>\n<span class=\"ln indent\">and it has complete rotational symmetry.</span>\n<span class=\"ln\">Other reasons: the sun, moon, ripples and eyes look circular; circles suggest completeness and balance (aesthetic, symbolic and ritual use).</span>\n<span class=\"ln\">Uses: wheels, gears, coins, plates, pots, drums, clocks, arches and domes, lenses, mirrors, compasses, festival decorations (rangoli, mandalas).</span>\n<span class=\"ln\"><span class=\"box\">Efficient (max area, rolls, no corners), symmetric and easy to draw, and visually pleasing; used in wheels, vessels, coins, clocks, arches, art</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "9. Why were human beings so fond of using circular shapes? Was this only for practical reasons, or could there have been other reasons too? What kinds of uses have human beings found for the circular shape? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Practical: no corners, rolls smoothly, largest area for a given perimeter, easy to draw (peg and rope), full symmetry. Also aesthetic and symbolic. Uses: wheels, vessels, coins, clocks, arches, drums, lenses, art."
           }
         ]
       }
@@ -2869,41 +2869,41 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">Such unpredictability can be useful sometimes! For example, in a cricket match, the fact that a coin is tossed to decide which team will bat first is considered to be a fair method. Can you explain why?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">A coin is tossed to decide which cricket team bats first.</span>\n<span class=\"ln\">A fair coin has two equally likely outcomes: heads (1/2) and tails (1/2).</span>\n<span class=\"ln becuz\">neither team can influence the result, and each has the same chance to win the toss,</span>\n<span class=\"ln imp-step\">⇒ the decision is fair (unbiased) and unpredictable.</span>\n<span class=\"ln\">It is also practical: both captains agree beforehand that the toss decides, so nobody can claim partiality.</span>\n<span class=\"ln\"><span class=\"box\">Fair because heads and tails are equally likely (1/2 each), so both teams have an equal chance and neither can influence it</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. Such unpredictability can be useful sometimes! For example, in a cricket match, the fact that a coin is tossed to decide which team will bat first is considered to be a fair method. Can you explain why? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "The coin toss is fair because heads and tails are equally likely (1/2 each), so both teams have an equal chance and neither can influence the result."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">Ask your friend to predict the outcome of a ₹1 coin you toss. Do you see that your friend could guess heads or tails but could not know for certain? That&#x27;s randomness! All possible results are known, but each individual try is unpredictable.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Toss a ₹1 coin and ask a friend to predict the result.</span>\n<span class=\"ln\">The possible outcomes are {H, T}, both known.</span>\n<span class=\"ln\">The friend can say H or T, but has no way to know which will actually appear.</span>\n<span class=\"ln becuz\">each toss is unpredictable even though the list of outcomes is known,</span>\n<span class=\"ln imp-step\">⇒ this is randomness: known possibilities, unknown result for each individual try.</span>\n<span class=\"ln\">The chance of a correct guess is 1/2 (theoretical probability).</span>\n<span class=\"ln\"><span class=\"box\">All results are known ({H, T}), but each try is unpredictable: randomness</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. Ask your friend to predict the outcome of a ₹1 coin you toss. Do you see that your friend could guess heads or tails but could not know for certain? That's randomness! All possible results are known, but each individual try is unpredictable. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "All possible results ({H, T}) are known, yet each toss is unpredictable: that is randomness. A friend can only guess, with probability 1/2 of being right."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">If I have rolled a 4 on a die 8 times in succession, the probability of rolling a 4 again is still only ≈ 0.16 (assuming the die is fair). Probability does not tell you what will happen next but predicts what will happen in the long run.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">A fair die was rolled and 4 came up 8 times in a row.</span>\n<span class=\"ln\">Each roll is independent: the die has no memory.</span>\n<span class=\"ln arrow-step\">P(4 on the next roll) = 1/6 ≈ 0.1667 ≈ 0.16</span>\n<span class=\"ln becuz\">past results do not change the six equally likely faces,</span>\n<span class=\"ln imp-step\">⇒ the next roll is still unpredictable; probability describes the long run, not the next result.</span>\n<span class=\"ln\">(Eight 4s in a row is rare, (1/6)⁸ ≈ 0.0000006, but that does not make the next 4 more or less likely.)</span>\n<span class=\"ln\"><span class=\"box\">Still 1/6 ≈ 0.16: rolls are independent, probability predicts the long run only</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. If I have rolled a 4 on a die 8 times in succession, the probability of rolling a 4 again is still only ≈ 0.16 (assuming the die is fair). Probability does not tell you what will happen next but predicts what will happen in the long run. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Still 1/6 ≈ 0.16: each roll is independent, the die has no memory. Probability predicts long-run behaviour, not the next roll."
           },
           {
             "id": "q4",
             "number": "4",
             "head": "<span class=\"qnum\">4</span><span class=\"qtext\"><span class=\"ln\">When we used the sample space {Rain, No Rain} in Example 1, we focused only on whether it will rain or not. However, if we want to include different amounts of rainfall like drizzle, light rain or heavy rain, we need to expand the sample space to {No Rain, Drizzle, Light Rain, Heavy Rain} so that it better matches the level of detail required for the question. It is important to ensure the sample space is detailed enough to suit the specific problem being studied.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Sample space {Rain, No Rain} versus {No Rain, Drizzle, Light Rain, Heavy Rain}.</span>\n<span class=\"ln\">Both list mutually exclusive possibilities and cover all cases.</span>\n<span class=\"ln becuz\">the second splits 'Rain' into three finer outcomes, {Rain} = {Drizzle, Light Rain, Heavy Rain},</span>\n<span class=\"ln imp-step\">⇒ the finer sample space carries more information and is better when the amount of rain matters.</span>\n<span class=\"ln\">The coarse one is enough if we only ask 'will it rain or not?'.</span>\n<span class=\"ln\">A sample space must be detailed enough for the question being studied, but no outcome should be listed twice.</span>\n<span class=\"ln\"><span class=\"box\">Both are valid; the expanded one is better when the amount of rainfall matters</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "4. When we used the sample space {Rain, No Rain} in Example 1, we focused only on whether it will rain or not. However, if we want to include different amounts of rainfall like drizzle, light rain or heavy rain, we need to expand the sample space to {No Rain, Drizzle, Light Rain, Heavy Rain} so that it better matches the level of detail required for the question. It is important to ensure the sample space is detailed enough to suit the specific problem being studied. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Both are valid sample spaces; the expanded one splits Rain into three finer outcomes and is better when the amount of rain matters. A sample space must be detailed enough for the question and list each outcome once."
           },
           {
             "id": "q5",
             "number": "5",
             "head": "<span class=\"qnum\">5</span><span class=\"qtext\"><span class=\"ln\">Can you calculate the probability of getting one head and one tail?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Two coins are tossed (or one coin twice): S = {HH, HT, TH, TT}.</span>\n<span class=\"ln\">Event 'one head and one tail' = {HT, TH}</span>\n<span class=\"ln arrow-step\">P = 2/4 = 1/2</span>\n<span class=\"ln becuz\">2 favourable outcomes out of 4 equally likely ones,</span>\n<span class=\"ln imp-step\">⇒ the probability is 1/2 = 0.5 = 50%.</span>\n<span class=\"ln\"><span class=\"box\">1/2</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "5. Can you calculate the probability of getting one head and one tail? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "P(one head and one tail) = 2/4 = 1/2, since {HT, TH} are 2 of the 4 equally likely outcomes."
           }
         ]
       }
@@ -3234,89 +3234,89 @@ export const MATHS_SOURCE_CHAPTERS: MathsSourceChapter[] = [
             "id": "q1",
             "number": "1",
             "head": "<span class=\"qnum\">1</span><span class=\"qtext\"><span class=\"ln\">Can you describe the pattern in each of the above sequences?</span><span class=\"ln\">Can you predict the next few numbers in these sequences?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Sequences: natural numbers 1, 2, 3, …; odd numbers 1, 3, 5, …; triangular 1, 3, 6, 10, …; squares 1, 4, 9, 16, …</span>\n<span class=\"ln\">Natural numbers: each term is 1 more than the previous ⇒ 7, 8, 9.</span>\n<span class=\"ln\">Odd numbers: add 2 each time ⇒ 13, 15, 17.</span>\n<span class=\"ln\">Triangular: differences 2, 3, 4, 5 ⇒ add 7, 8, 9 ⇒ 28, 36, 45.</span>\n<span class=\"ln\">Squares: n² ⇒ 49, 64, 81.</span>\n<span class=\"ln becuz\">each sequence has a fixed rule, so the next terms can be predicted from the rule,</span>\n<span class=\"ln imp-step\">⇒ all four patterns are predictable.</span>\n<span class=\"ln\"><span class=\"box\">+1; +2; add consecutive integers; n² ⇒ next terms 7,8,9 / 13,15,17 / 28,36,45 / 49,64,81</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "1. Can you describe the pattern in each of the above sequences? Can you predict the next few numbers in these sequences? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Natural numbers +1; odd numbers +2; triangular numbers add consecutive integers; squares n². Next terms: 7,8,9 / 13,15,17 / 28,36,45 / 49,64,81."
           },
           {
             "id": "q2",
             "number": "2",
             "head": "<span class=\"qnum\">2</span><span class=\"qtext\"><span class=\"ln\">Can you think of any other kinds of sequences?</span><span class=\"ln\">List out five different types of sequences and discuss their properties with your friends.</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln\">Five types of sequences:</span>\n<span class=\"ln\">1. Arithmetic progression (constant difference): 2, 5, 8, 11, … (d = 3).</span>\n<span class=\"ln\">2. Geometric progression (constant ratio): 2, 6, 18, 54, … (r = 3).</span>\n<span class=\"ln\">3. Square numbers 1, 4, 9, 16, … (second differences constant).</span>\n<span class=\"ln\">4. Triangular numbers 1, 3, 6, 10, … (differences 2, 3, 4, …).</span>\n<span class=\"ln\">5. Virahānka–Fibonacci type 1, 1, 2, 3, 5, 8, … (each term = sum of the previous two).</span>\n<span class=\"ln\">(Also harmonic 1, 1/2, 1/3, … whose reciprocals are in AP.)</span>\n<span class=\"ln becuz\">they differ in which quantity is constant: difference, ratio, or a rule using earlier terms,</span>\n<span class=\"ln\"><span class=\"box\">AP, GP, squares, triangular, Fibonacci; each has its own rule</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "2. Can you think of any other kinds of sequences? List out five different types of sequences and discuss their properties with your friends. Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Examples: AP 2,5,8,11…; GP 2,6,18,54…; squares 1,4,9…; triangular 1,3,6…; Fibonacci 1,1,2,3,5… (also harmonic 1,1/2,1/3…)."
           },
           {
             "id": "q3",
             "number": "3",
             "head": "<span class=\"qnum\">3</span><span class=\"qtext\"><span class=\"ln\">Why is it useful to have an explicit formula for the nᵗʰ term of a sequence?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">An explicit formula gives tₙ directly in terms of n.</span>\n<span class=\"ln\">It lets us compute any term at once: t₁₀₀ of 2n − 1 is 199, without listing 99 earlier terms.</span>\n<span class=\"ln\">It lets us check whether a number belongs to the sequence and at which position: 2n − 1 = 137 ⇒ n = 69.</span>\n<span class=\"ln\">It describes the whole sequence compactly and can be plotted and compared with other sequences.</span>\n<span class=\"ln becuz\">the formula encodes the pattern exactly,</span>\n<span class=\"ln imp-step\">⇒ it saves work and gives a complete description.</span>\n<span class=\"ln\"><span class=\"box\">Find any term directly, test membership, and describe the whole sequence at once</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "3. Why is it useful to have an explicit formula for the nᵗʰ term of a sequence? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "An explicit formula gives any term directly (e.g. t₁₀₀ = 199 for 2n−1), tests membership, and describes the whole sequence compactly."
           },
           {
             "id": "q4",
             "number": "4",
             "head": "<span class=\"qnum\">4</span><span class=\"qtext\"><span class=\"ln\">Can you find the rule describing the nᵗʰ term of the sequence of square numbers?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Square numbers: 1, 4, 9, 16, 25, …</span>\n<span class=\"ln\">Positions: n = 1 → 1, n = 2 → 4, n = 3 → 9, n = 4 → 16.</span>\n<span class=\"ln arrow-step\">tₙ = n²</span>\n<span class=\"ln becuz\">the nth term is the area of an n × n square, and n × n = n²,</span>\n<span class=\"ln imp-step\">⇒ tₙ = n².</span>\n<span class=\"ln\"><span class=\"box\">tₙ = n²</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "4. Can you find the rule describing the nᵗʰ term of the sequence of square numbers? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "tₙ = n²."
           },
           {
             "id": "q5",
             "number": "5",
             "head": "<span class=\"qnum\">5</span><span class=\"qtext\"><span class=\"ln\">Can you predict the number of squares in Stages 5 and 6 of the sequence?</span><span class=\"ln\">In Stages 10, 11 and 12?</span><span class=\"ln\">In Stage 20?</span><span class=\"ln\">At any stage?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Growing pattern of squares: stages 1, 2, 3, 4 give 1, 5, 9, 13.</span>\n<span class=\"ln\">Each stage adds 4 ⇒ tₙ = 4n − 3.</span>\n<span class=\"ln\">Stage 5: 17; Stage 6: 21.</span>\n<span class=\"ln\">Stages 10, 11, 12: 37, 41, 45.</span>\n<span class=\"ln\">Stage 20: 77.</span>\n<span class=\"ln\">Any stage: 4n − 3.</span>\n<span class=\"ln becuz\">consecutive terms differ by the constant 4,</span>\n<span class=\"ln\"><span class=\"box\">tₙ = 4n − 3; stages 5, 6 = 17, 21; 10, 11, 12 = 37, 41, 45; stage 20 = 77</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "5. Can you predict the number of squares in Stages 5 and 6 of the sequence? In Stages 10, 11 and 12? In Stage 20? At any stage? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "tₙ = 4n − 3. Stage 5: 17, Stage 6: 21; Stages 10, 11, 12: 37, 41, 45; Stage 20: 77."
           },
           {
             "id": "q6",
             "number": "6",
             "head": "<span class=\"qnum\">6</span><span class=\"qtext\"><span class=\"ln\">Consider all the sequences we have discussed so far in this chapter. Which ones are arithmetic progressions and which ones are not? Can you justify your claim?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Sequences discussed: natural numbers, odd numbers, 1, 4, 7, 10, …, triangular numbers, square numbers, 1, 1/2, 1/3, …, −7, −3, 1, 5, …, growing-squares pattern, Fibonacci, GP 3, 6, 12, …</span>\n<span class=\"ln\">APs (constant difference):</span>\n<span class=\"ln indent\">natural numbers (d = 1); odd numbers (d = 2); 1, 4, 7, 10, … (d = 3); −7, −3, 1, 5, … (d = 4);</span>\n<span class=\"ln indent\">growing squares 1, 5, 9, 13, … (d = 4); taxi fare 240, 280, 320, … (d = 40); 11, 7, 3, … (d = −4).</span>\n<span class=\"ln\">Not APs:</span>\n<span class=\"ln indent\">triangular 1, 3, 6, 10 (differences 2, 3, 4); squares 1, 4, 9, 16 (differences 3, 5, 7);</span>\n<span class=\"ln indent\">Fibonacci 1, 1, 2, 3, 5 (differences 0, 1, 1, 2); GP 3, 6, 12, 24 (differences 3, 6, 12); primes 2, 3, 5, 7 (differences 1, 2, 2); 1, 1/2, 1/3, … (differences −1/2, −1/6).</span>\n<span class=\"ln becuz\">a sequence is an AP exactly when tₙ − tₙ₋₁ is the same number for every n,</span>\n<span class=\"ln imp-step\">⇒ checking consecutive differences decides the claim.</span>\n<span class=\"ln\"><span class=\"box\">AP: natural, odd, 1,4,7,10, −7,−3,1,5, growing squares, fare, 11,7,3…; not AP: triangular, squares, Fibonacci, GP, primes, harmonic</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "6. Consider all the sequences we have discussed so far in this chapter. Which ones are arithmetic progressions and which ones are not? Can you justify your claim? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "AP: natural, odd, 1,4,7,10, −7,−3,1,5, growing squares, taxi fare, 11,7,3… Not AP: triangular, squares, Fibonacci, GP, primes, harmonic. Test: is tₙ − tₙ₋₁ constant?"
           },
           {
             "id": "q7",
             "number": "7",
             "head": "<span class=\"qnum\">7</span><span class=\"qtext\"><span class=\"ln\">Can the same approach be used to find the sum of 1 + 2 + 3 + ... + 100?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Sum 1 + 2 + 3 + … + 100.</span>\n<span class=\"ln\">Write S = 1 + 2 + … + 100 and S = 100 + 99 + … + 1.</span>\n<span class=\"ln\">Adding: 2S = (1 + 100) + (2 + 99) + … + (100 + 1) = 101 × 100.</span>\n<span class=\"ln arrow-step\">S = 101 × 100 / 2 = 5050</span>\n<span class=\"ln becuz\">the same pairing method works for any number; here there are 100 pairs, each summing to 101,</span>\n<span class=\"ln imp-step\">⇒ 1 + 2 + … + 100 = 5050.</span>\n<span class=\"ln\"><span class=\"box\">5050</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "7. Can the same approach be used to find the sum of 1 + 2 + 3 + ... + 100? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "Yes: 1 + 2 + … + 100 = (100 × 101)/2 = 5050, by pairing 1+100, 2+99, …"
           },
           {
             "id": "q8",
             "number": "8",
             "head": "<span class=\"qnum\">8</span><span class=\"qtext\"><span class=\"ln\">Can you use this formula to find S₂₀, S₅₀ or S₁₀₀₀?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Sₙ = n(n + 1)/2.</span>\n<span class=\"ln\">S₂₀ = 20 × 21 / 2 = 210</span>\n<span class=\"ln\">S₅₀ = 50 × 51 / 2 = 1275</span>\n<span class=\"ln\">S₁₀₀₀ = 1000 × 1001 / 2 = 500500</span>\n<span class=\"ln becuz\">substitute n in the formula,</span>\n<span class=\"ln imp-step\">⇒ S₂₀ = 210, S₅₀ = 1275, S₁₀₀₀ = 500500.</span>\n<span class=\"ln\"><span class=\"box\">210; 1275; 500500</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "8. Can you use this formula to find S₂₀, S₅₀ or S₁₀₀₀? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "S₂₀ = 210, S₅₀ = 1275, S₁₀₀₀ = 500500."
           },
           {
             "id": "q9",
             "number": "9",
             "head": "<span class=\"qnum\">9</span><span class=\"qtext\"><span class=\"ln\">Let us revisit the sequence tₙ of triangular numbers 1, 3, 6, 10, 15, ... shown in Fig. 8.1. Note that the nᵗʰ term of this sequence is the sum of the first n natural numbers. Thus tₙ = n(n+1)/2.</span><span class=\"ln\">Can you use this to find the 10ᵗʰ, 17ᵗʰ and 80ᵗʰ triangular numbers?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">Triangular numbers tₙ = n(n + 1)/2.</span>\n<span class=\"ln\">t₁₀ = 10 × 11 / 2 = 55</span>\n<span class=\"ln\">t₁₇ = 17 × 18 / 2 = 153</span>\n<span class=\"ln\">t₈₀ = 80 × 81 / 2 = 3240</span>\n<span class=\"ln becuz\">the nth triangular number is the sum of the first n natural numbers,</span>\n<span class=\"ln imp-step\">⇒ 55, 153, 3240.</span>\n<span class=\"ln\"><span class=\"box\">10th: 55; 17th: 153; 80th: 3240</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "9. Let us revisit the sequence tₙ of triangular numbers 1, 3, 6, 10, 15, ... shown in Fig. 8.1. Note that the nᵗʰ term of this sequence is the sum of the first n natural numbers. Thus tₙ = n(n+1)/2. Can you use this to find the 10ᵗʰ, 17ᵗʰ and 80ᵗʰ triangular numbers? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "t₁₀ = 55, t₁₇ = 153, t₈₀ = 3240."
           },
           {
             "id": "q10",
             "number": "10",
             "head": "<span class=\"qnum\">10</span><span class=\"qtext\"><span class=\"ln\">Can you predict the number of squares in Stages 5 and 6 of the pattern?</span><span class=\"ln\">In Stages 10, 11 and 12?</span><span class=\"ln\">In Stage 20?</span><span class=\"ln\">At any stage?</span><span class=\"ln\">How is this different from the growing pattern in Fig. 8.3?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln given\">GP pattern: stages 1, 2, 3, 4 give 3, 6, 12, 24.</span>\n<span class=\"ln\">Each stage doubles ⇒ tₙ = 3 × 2ⁿ⁻¹.</span>\n<span class=\"ln\">Stage 5: 48; Stage 6: 96.</span>\n<span class=\"ln\">Stages 10, 11, 12: 1536, 3072, 6144.</span>\n<span class=\"ln\">Stage 20: 3 × 2¹⁹ = 1,572,864.</span>\n<span class=\"ln\">Any stage: 3 × 2ⁿ⁻¹.</span>\n<span class=\"ln becuz\">in Fig. 8.3 (AP) a fixed number of squares is ADDED each stage, so the graph is a straight line;</span>\n<span class=\"ln indent\">here the number MULTIPLIES by 2, so differences grow and the graph curves upward (GP).</span>\n<span class=\"ln\"><span class=\"box\">tₙ = 3·2ⁿ⁻¹; 5,6: 48, 96; 10,11,12: 1536, 3072, 6144; 20: 1,572,864; differs from Fig. 8.3 because it doubles instead of adding 4</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "10. Can you predict the number of squares in Stages 5 and 6 of the pattern? In Stages 10, 11 and 12? In Stage 20? At any stage? How is this different from the growing pattern in Fig. 8.3? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "tₙ = 3·2ⁿ⁻¹. Stage 5: 48, Stage 6: 96; Stages 10, 11, 12: 1536, 3072, 6144; Stage 20: 1,572,864. Unlike Fig. 8.3 (add 4), here each stage doubles, so the graph curves upward."
           },
           {
             "id": "q11",
             "number": "11",
             "head": "<span class=\"qnum\">11</span><span class=\"qtext\"><span class=\"ln\">Observe the Sierpiński triangle and try to answer the following questions</span><span class=\"ln\">(a) How many black triangles are there in Stages 0 to 3 of Fig. 8.7?</span><span class=\"ln\">(b) Can you predict the number of black triangles at Stages 4 and 5?</span><span class=\"ln\">(c) Can you find a rule for the number of black triangles at the nᵗʰ stage?</span><span class=\"ln\">(d) Suppose the area of the triangle (that is, the black region) in Stage 0 is 1 square unit. What is the area of the black region in Stages 1, 2 and 3? What will be the area of the black region in Stages 4 and 5? Find a rule for the area of the black region at the nᵗʰ stage. What happens to this area as n, the number of stages, goes on increasing?</span></span>",
-            "body": "<span class=\"ln\">Refer to the Think and Reflect discussion in the textbook on this page.</span>",
+            "body": "<span class=\"ln\">(a) Black triangles in Stages 0–3: 1, 3, 9, 27.</span>\n<span class=\"ln\">(b) Stages 4 and 5: 81 and 243.</span>\n<span class=\"ln\">(c) Each stage triples the number: tₙ = 3ⁿ.</span>\n<span class=\"ln\">(d) Black area with Stage 0 = 1:</span>\n<span class=\"ln indent\">Stage 1: 3/4; Stage 2: 9/16; Stage 3: 27/64.</span>\n<span class=\"ln indent\">Stage 4: 81/256; Stage 5: 243/1024.</span>\n<span class=\"ln indent\">Rule: sₙ = (3/4)ⁿ.</span>\n<span class=\"ln becuz\">each step removes the middle quarter, keeping 3/4 of the area, while creating 3 times as many triangles,</span>\n<span class=\"ln imp-step\">as n increases, (3/4)ⁿ → 0: the number of triangles grows without bound but the black area shrinks to 0.</span>\n<span class=\"ln\"><span class=\"box\">tₙ = 3ⁿ; sₙ = (3/4)ⁿ; sₙ → 0 as n → ∞</span> <span class=\"ans-tag\">Ans.</span></span>",
             "plainText": "11. Observe the Sierpiński triangle and try to answer the following questions (a) How many black triangles are there in Stages 0 to 3 of Fig. 8.7? (b) Can you predict the number of black triangles at Stages 4 and 5? (c) Can you find a rule for the number of black triangles at the nᵗʰ stage? (d) Suppose the area of the triangle (that is, the black region) in Stage 0 is 1 square unit. What is the area of the black region in Stages 1, 2 and 3? What will be the area of the black region in Stages 4 and 5? Find a rule for the area of the black region at the nᵗʰ stage. What happens to this area as n, the number of stages, goes on increasing? Refer to the Think and Reflect discussion in the textbook.",
-            "answerKey": "See the textbook discussion."
+            "answerKey": "(a) 1, 3, 9, 27. (b) 81, 243. (c) tₙ = 3ⁿ. (d) Areas 3/4, 9/16, 27/64, then 81/256, 243/1024; sₙ = (3/4)ⁿ → 0 as n → ∞."
           }
         ]
       }
