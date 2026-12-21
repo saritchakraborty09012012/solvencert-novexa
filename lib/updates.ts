@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'science-text-audit-fixes',
+    date: '2026-12-21',
+    type: 'fix',
+    title: 'Science: 23 answers fixed, fake exercises gone',
+    summary: 'Science questions now match the book; the made-up “Chapter Exercises” in Ch6 and Ch7 were removed.',
+    body: 'Science (Class 9): 10 question texts were corrected to the book wording (Ch 6, 8, 9, 10, 11, 12), 11 answer keys/solutions were fixed (Ch 2, 4, 5, 7, 9, 10, 11, 13) and 2 solutions were rewritten in full (Ch 1 Q3, Ch 4 Q13). The “Chapter Exercises” in Ch 6 and Ch 7 did not exist in the book (they duplicated Pause and Ponder), so they were removed. Ch 4 Q7 was checked against Fig. 4.28 and needed no change.',
+    href: '/class-9/science/exploration',
+    hrefLabel: 'Open Science',
+  },
+  {
     id: 'maths-p1-reflect-answers',
     date: '2026-12-21',
     type: 'content',

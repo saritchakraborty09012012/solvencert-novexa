@@ -81,10 +81,10 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q3",
             "number": "3",
-            "text": "In Example 1.3, air occupies a measurable volume. What does this illustrate about using measurement and standard units in a scientific description?",
+            "text": "Estimate how many litres of air you breathe in one day. Start by estimating how many breaths you take per minute, and the volume of one breath. Your aim is not to find an exact answer, but a reasonable estimate.",
             "answer": {
-              "answerKey": "A measurable quantity should be expressed with a number and an appropriate standard unit so that observations can be compared and reproduced.",
-              "solution": "Scientific descriptions become comparable and reproducible when quantities are measured and reported with standard units (for example, litres for volume)."
+              "answerKey": "About 10,000 litres a day (≈ 20,000 breaths × 0.5 L per breath); cross-check ≈ 8,600 L by the balloon method.",
+              "solution": "Breaths per day: at rest we take about 12-15 breaths a minute, and there are 60 × 24 = 1440 minutes in a day, so 12-15 × 1440 ≈ 18,000-22,000, i.e. about 20,000 breaths a day.\nVolume of one breath: it takes about 4-5 breaths to fill a 2 L party balloon, so one breath ≈ 2 L / 4 = 0.5 L.\nAir per day ≈ 20,000 × 0.5 L = <u>about 10,000 L</u>.\nCross-check: blowing up a balloon takes about 20 s, so about 3 balloons a minute: 3 balloons/min × 2 L × 1440 min = about 8,640 L - reasonably close to 10,000 L for an estimate. (We would tire quickly blowing balloons nonstop, unlike normal breathing.)"
             }
           }
         ]
@@ -299,7 +299,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "The cell membrane of a cell is made up of proteins and lipids. Which cell organelles help in the synthesis of cell membrane? Write the path of these compounds from their site of synthesis to the cell membrane and show this through a labelled diagram.",
             "answer": {
               "answerKey": "Ribosomes (proteins) + SER (lipids) → Golgi body → vesicles → cell membrane.",
-              "solution": "Proteins synthesised by <u>ribosomes</u> on RER; lipids by <u>SER</u>. Both transported to <u>Golgi body</u> for processing into vesicles. Vesicles fuse with <u>cell membrane</u> supplying new components."
+              "solution": "Proteins are synthesised by <u>ribosomes on the rough ER (RER)</u> and lipids by the <u>smooth ER (SER)</u>. These materials pass from the ER to the <u>Golgi apparatus</u>, which modifies and packs them into vesicles. The vesicles move to the <u>cell membrane</u> and fuse with it, adding new membrane material (and releasing their contents outside the cell if required). The labelled diagram below shows this path: RER/SER → Golgi → vesicle → cell membrane.\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"290\" viewBox=\"0 0 600 290\" role=\"img\" aria-label=\"Pathway of cell membrane synthesis\"><rect width=\"600\" height=\"290\" fill=\"#f8fafc\" rx=\"8\"/><g font-family=\"Georgia, serif\"><rect x=\"40\" y=\"16\" width=\"210\" height=\"50\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"145.0\" y=\"37.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Ribosomes on RER</text><text x=\"145.0\" y=\"53.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#0f172a\">make proteins</text><rect x=\"330\" y=\"16\" width=\"190\" height=\"50\" rx=\"7\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.2\"/><text x=\"425.0\" y=\"37.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Smooth ER (SER)</text><text x=\"425.0\" y=\"53.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#0f172a\">makes lipids</text><line x1=\"145\" y1=\"66\" x2=\"145\" y2=\"102\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"145.0,108.0 141.5,101.0 148.5,101.0\" fill=\"#334155\"/><line x1=\"425\" y1=\"66\" x2=\"425\" y2=\"102\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"425.0,108.0 421.5,101.0 428.5,101.0\" fill=\"#334155\"/><rect x=\"200\" y=\"110\" width=\"210\" height=\"50\" rx=\"7\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.2\"/><text x=\"305.0\" y=\"131.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Golgi apparatus</text><text x=\"305.0\" y=\"147.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#0f172a\">modifies and packs</text><line x1=\"305\" y1=\"160\" x2=\"305\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"305.0,202.0 301.5,195.0 308.5,195.0\" fill=\"#334155\"/><rect x=\"205\" y=\"204\" width=\"200\" height=\"44\" rx=\"7\" fill=\"#fce7f3\" stroke=\"#db2777\" stroke-width=\"1.2\"/><text x=\"305.0\" y=\"230.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Secretory vesicles</text><line x1=\"405\" y1=\"226\" x2=\"452\" y2=\"226\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"458.0,226.0 451.0,229.5 451.0,222.5\" fill=\"#334155\"/><rect x=\"460\" y=\"204\" width=\"110\" height=\"44\" rx=\"7\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"1.2\"/><text x=\"515.0\" y=\"222.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Cell</text><text x=\"515.0\" y=\"238.5\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"normal\" fill=\"#0f172a\">membrane</text><text x=\"300\" y=\"276\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Proteins and lipids travel: RER/SER → Golgi → vesicle → membrane</text></g></svg>"
             }
           },
           {
@@ -697,8 +697,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "A ball rolls down an inclined track as shown in Fig. 4.6. Is its motion, a straight line motion? Assuming the starting point of the ball (O) to be the origin, can its motion from O to D be depicted using a horizontal line as shown in Fig. 4.3? Are the values of total distance travelled and magnitude of displacement from O equal or different at positions A, B, C and D?",
               "figure": "/figs/science-ex4-pp-q3-fig4-6.png",
             "answer": {
-              "answerKey": "Motion is curved. Distance > displacement at A, B, C. They may be approximately equal at D.",
-              "solution": "The ball follows the <u>curved inclined path</u>, not a true straight line. At intermediate positions A, B, C: total distance > displacement (path curves). Only near flat portion D might they be approximately equal."
+              "answerKey": "Yes - it is straight-line motion: the ball rolls down a straight incline in one direction. Yes - the positions can be shown on a horizontal line as in Fig. 4.3. At A, B, C and D the total distance travelled equals the magnitude of displacement (40 cm, 50 cm, 70 cm and 100 cm from O).",
+              "solution": "The track in Fig. 4.6 is a straight incline and the ball rolls down it without turning back, so the motion is one-dimensional (<u>straight-line motion</u>). Every position O, A, B, C, D lies on that single straight path, so the motion can be represented on a horizontal line with O as origin, exactly as in Fig. 4.3. Because the ball always moves in the same direction, the book's note applies: <u>total distance travelled and magnitude of displacement are equal if the object moves without turning back</u>. From Fig. 4.6: OA = 40 cm, AB = 10 cm, BC = 20 cm, CD = 30 cm, so at A: 40 cm; at B: 50 cm; at C: 70 cm; at D: 100 cm - distance and displacement are equal at each position."
             }
           },
           {
@@ -843,8 +843,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "A girl is preparing for her first marathon by running on a straight road. She uses a smartwatch to calculate her running speed at different intervals. The graph (Fig. 4.31) depicts her velocity versus time. Estimate the distance she ran based on the graph.",
               "figure": "/figs/science-ex4-rr-q13-fig4-31.png",
             "answer": {
-              "answerKey": "Area under velocity-time graph = total distance ≈ 774 m.",
-              "solution": "Estimate <u>area under v-t graph</u> using geometric shapes (triangles/rectangles/trapezoids).\n\nPer book data: <u>Total distance ≈ 774 m</u>\n\nMethod: Break graph into triangles and rectangles; We calculate each area and sum."
+              "answerKey": "Area under the velocity-time graph ≈ 46 km.",
+              "solution": "Distance = area under the velocity-time graph (km h⁻¹ × h = km).\nReading the graph: 0 h → 7.0; 0.5 h → 7.0; 1.5 h → 7.5; 3 h → 7.5; 4.5 h → 7.0; 5.5 h → 6.5; 6.5 h → 6.5 km h⁻¹.\nSplit the area into trapeziums:\n0-0.5 h: ½(7.0 + 7.0) × 0.5 = 3.5 km\n0.5-1.5 h: ½(7.0 + 7.5) × 1 = 7.25 km\n1.5-3 h: 7.5 × 1.5 = 11.25 km\n3-4.5 h: ½(7.5 + 7.0) × 1.5 = 10.875 km\n4.5-5.5 h: ½(7.0 + 6.5) × 1 = 6.75 km\n5.5-6.5 h: 6.5 × 1 = 6.5 km\nTotal ≈ 46 km (about 46 km; a marathon is 42.2 km, so the estimate is reasonable)."
             }
           },
           {
@@ -966,8 +966,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "Refer to the solubility curves given in Activity 5.2. If equal masses of hot, saturated solutions of compounds 'A' and 'B' are cooled from 80 °C to 60 °C, which solution is likely to deposit more solid?",
               "figure": "/figs/science-ex5-pp-q4-solubility.png",
             "answer": {
-              "answerKey": "The compound whose solubility decreases more sharply between 80°C and 60°C deposits more solid.",
-              "solution": "The amount of solid deposited equals the <u>decrease in solubility</u> × mass of solvent. The compound with a steeper solubility curve between 80°C and 60°C has greater decrease in solubility → deposits more crystals."
+              "answerKey": "Compound \"B\" - between 80 °C and 60 °C its solubility falls by about 70 g per 100 g of water (≈ 360 → 287), while \"A\" falls by only about 10 g (≈ 66 → 56), so B deposits much more solid.",
+              "solution": "From the solubility curves in Activity 5.2 (Fig. 5.6):\nAt 80 °C: B ≈ 360 g and A ≈ 66 g per 100 g of water.\nAt 60 °C: B = 287 g and A ≈ 56 g per 100 g of water.\nOn cooling, the solid deposited = (solubility at 80 °C − solubility at 60 °C) per 100 g of water:\nB: ≈ 360 − 287 = 73 g\nA: ≈ 66 − 56 = 10 g\nHence <u>compound \"B\" deposits much more solid</u> (about seven times as much). B is the compound whose solubility decreases more steeply with temperature."
             }
           },
           {
@@ -1098,8 +1098,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "number": "8",
             "text": "Two miscible liquids, A and B, are present in a mixture. The boiling point of A is 60 °C and the boiling point of B is 90 °C. Suggest a method to separate them. Also, draw a labelled diagram of the method suggested.",
             "answer": {
-              "answerKey": "Fractional distillation — A distils at 60°C first, then B at 90°C.",
-              "solution": "Method: <u>Fractional Distillation</u>. Heat mixture in a round-bottom flask. Liquid A (b.p. 60°C) vaporises first → passes through fractionating column → condenses → collected. Raise temperature to 90°C → B distils.\nDiagram: flask → fractionating column → condenser → collection flask."
+              "answerKey": "Simple distillation (the boiling points differ by 30 °C, i.e. more than 25 °C): A (b.p. 60 °C) distils first, then B (b.p. 90 °C).",
+              "solution": "Method: <u>Simple distillation</u>. The two liquids are miscible and their boiling points differ by 90 − 60 = 30 °C. The book's rule is that simple distillation separates liquids whose boiling points differ by at least about 25 °C (fractional distillation is used for differences smaller than 25 °C), so a fractionating column is not needed here.\nProcedure: Heat the mixture in a round-bottom flask fitted with a thermometer. A (b.p. 60 °C) vaporises first; its vapour passes into the condenser, condenses and is collected. When the thermometer reaches 90 °C, B distils and is collected separately. (Fractional distillation would also work and would give a sharper separation.)\nLabelled diagram:\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"720\" height=\"344\" viewBox=\"0 0 720 344\" role=\"img\" aria-label=\"Simple distillation apparatus for separating miscible liquids A and B\"><rect width=\"720\" height=\"344\" fill=\"#f8fafc\" rx=\"8\"/><g font-family=\"Georgia, serif\"><polygon points=\"118,292 164,292 156,270 126,270\" fill=\"#64748b\"/><polygon points=\"141,270 126,250 141,230 156,250\" fill=\"#f97316\"/><polygon points=\"141,262 134,250 141,238 148,250\" fill=\"#fde047\"/><circle cx=\"141\" cy=\"200\" r=\"52\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"128\" y=\"116\" width=\"26\" height=\"60\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M91.6,212 A 52,52 0 0 0 190.4,212 Z\" fill=\"#bae6fd\"/><rect x=\"136\" y=\"54\" width=\"9\" height=\"82\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#b91c1c\"/><circle cx=\"140\" cy=\"138\" r=\"7\" fill=\"#b91c1c\"/><text x=\"158\" y=\"64\" font-size=\"12\" fill=\"#0f172a\">Thermometer</text><path d=\"M154,128 L 250,128 L 292,170\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"290\" y=\"152\" width=\"190\" height=\"38\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"1.6\"/><line x1=\"282\" y1=\"171\" x2=\"490\" y2=\"171\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"310\" y1=\"214\" x2=\"310\" y2=\"192\" stroke=\"#0369a1\" stroke-width=\"1.6\"/><polygon points=\"310.0,188.0 313.5,195.0 306.5,195.0\" fill=\"#0369a1\"/><text x=\"318\" y=\"226\" font-size=\"12\" fill=\"#0369a1\">Cold water in</text><line x1=\"460\" y1=\"150\" x2=\"460\" y2=\"132\" stroke=\"#0369a1\" stroke-width=\"1.6\"/><polygon points=\"460.0,126.0 463.5,133.0 456.5,133.0\" fill=\"#0369a1\"/><text x=\"468\" y=\"124\" font-size=\"12\" fill=\"#0369a1\">Warm water out</text><text x=\"352\" y=\"146\" font-size=\"12\" fill=\"#0f172a\">Condenser</text><line x1=\"490\" y1=\"171\" x2=\"510\" y2=\"171\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M510,171 L 560,171 L 560,200 L 590,262 L 530,262 L 510,200 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M536,262 L 584,262 L 570,228 L 548,228 Z\" fill=\"#bae6fd\"/><text x=\"560\" y=\"286\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0f172a\">Receiver</text><text x=\"320\" y=\"330\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0f172a\">Round-bottom flask with mixture of A (b.p. 60 °C) and B (b.p. 90 °C)</text></g></svg>"
             }
           },
           {
@@ -1447,7 +1447,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q13",
             "number": "13",
-            "text": "Football (0.4 kg) kicked to 108 km/h. Force applied = 800 N. Calculate time of contact.",
+            "text": "An ace footballer converted a penalty shot by kicking the football with a speed of 108 km h⁻¹. The estimated force they imparted was 800 N. The mass of the football was 0.4 kg. Calculate the time of contact between their foot and the ball.",
             "answer": {
               "answerKey": "Time = 0.015 s.",
               "solution": "v = 108 km h⁻¹ = 30 m s⁻¹; u = 0; m = 0.4 kg; F = 800 N\n\nImpulse: F×t = m(v–u) → 800×t = 0.4×30 = 12\n\n<u>t</u> = 12/800 = <strong>0.015 s</strong>"
@@ -1456,7 +1456,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q14",
             "number": "14",
-            "text": "Object: 2 kg, moving at 10 m/s. Friction = 7 N, additional opposing force = 3 N applied simultaneously. Find distance before stop.",
+            "text": "An object of mass 2 kg moving with a constant velocity of 10 m s⁻¹ encounters a rough patch where the force of friction on the object is 7 N. At the same time, an additional constant force of 3 N opposing the motion is applied on the object. After entering the rough patch, how much distance does the object travel before coming to rest?",
             "answer": {
               "answerKey": "Distance = 10 m.",
               "solution": "m = 2 kg; u = 10 m s⁻¹; v = 0\n\nTotal retarding force = 7 + 3 = 10 N; a = –F/m = –10/2 = –5 m s⁻²\n\nv² = u² + 2as → 0 = 100 – 10s → <u>s = 10 m</u>"
@@ -1465,7 +1465,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q15",
             "number": "15",
-            "text": "Tractor pulls harrow (mass m₁) with force F at acceleration a₁. Pulls trolley (m₂) with same F at acceleration a₂. If both pulled together by same F, find acceleration.",
+            "text": "A tractor pulls a harrow (a ploughing tool) of mass m₁ with a net force F resulting in an acceleration of a₁. The same tractor pulls a trolley of mass m₂ with a force F producing an acceleration of a₂. If the tractor now pulls the trolley with the harrow placed on it (with the same force F), then obtain an expression for the resulting acceleration in terms of a₁ and a₂. Ignore friction.",
             "answer": {
               "answerKey": "Resulting acceleration = a₁a₂/(a₁ + a₂).",
               "solution": "m₁ = F/a₁; m₂ = F/a₂\n\nCombined mass: F/a₁ + F/a₂ = F(a₁+a₂)/(a₁a₂)\n\n<u>New acceleration</u> a = F ÷ [F(a₁+a₂)/(a₁a₂)] = <strong>a₁a₂/(a₁+a₂)</strong>"
@@ -1479,102 +1479,6 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "answer": {
               "answerKey": "Forces are equal, but compass needle has negligible mass — small force gives it large acceleration.",
               "solution": "Newton's Third Law holds: both experience equal and opposite magnetic forces. The compass needle has very small mass → by Newton's Second Law, a = F/m → <u>large acceleration</u> → rotates noticeably. Bar magnet has much larger mass → negligible acceleration."
-            }
-          }
-        ]
-      },
-      {
-        "id": "ex6.eoc",
-        "title": "Chapter Exercises",
-        "questions": [
-          {
-            "id": "q1",
-            "number": "1",
-            "text": "A weightlifter lifts a barbell. List two forces acting on the barbell. Are these forces balanced if the weightlifter keeps the barbell steady?",
-            "answer": {
-              "answerKey": "Weight (gravity) downwards and muscular normal force upwards — balanced (net force zero) when steady.",
-              "solution": "Two forces: <u>weight (gravity)</u> pulling down and the lifter’s <u>upward muscular force</u>. Since the barbell is steady (no acceleration), the net force is <u>zero</u> — the two forces are <u>balanced</u>."
-            }
-          },
-          {
-            "id": "q2",
-            "number": "2",
-            "text": "Two players R and S are arm-wrestling. At the instant the arms tilt out of the page towards you, are the forces exerted by the players balanced? If not, which player exerted the larger force?",
-            "answer": {
-              "answerKey": "Not balanced — the player driving the motion exerts the larger force.",
-              "solution": "Motion means a <u>net force</u> exists, so the forces are <u>unbalanced</u>. The player whose push <u>dominates and moves the arms</u> in that direction is exerting the <u>larger force</u> at that instant."
-            }
-          },
-          {
-            "id": "q3",
-            "number": "3",
-            "text": "An object is moving with a constant velocity. Is there a net force acting upon it?",
-            "answer": {
-              "answerKey": "No — constant velocity means zero acceleration, hence zero net force.",
-              "solution": "By Newton’s First Law, <u>constant velocity</u> (fixed speed and direction) means <u>zero acceleration</u>, so the <u>net force is zero</u>. Individual forces may act, but they cancel out."
-            }
-          },
-          {
-            "id": "q4",
-            "number": "4",
-            "text": "Suppose no net force acts on an object. Which are possible: (i) stays at rest if at rest; (ii) keeps moving with constant velocity; (iii) moves with constant acceleration?",
-            "answer": {
-              "answerKey": "Only (i) and (ii) are possible; acceleration needs a net force.",
-              "solution": "With zero net force, acceleration is zero: a resting object <u>stays at rest (i)</u> and a moving object <u>keeps its velocity (ii)</u>. <u>(iii) is impossible</u> — constant acceleration requires a constant net force (F = ma)."
-            }
-          },
-          {
-            "id": "q5",
-            "number": "5",
-            "text": "In the real world no object is force-free, yet net force can be zero by applying additional forces. Explain with an example.",
-            "answer": {
-              "answerKey": "A book resting on a table: gravity is cancelled by the normal reaction — net force zero.",
-              "solution": "Example: a <u>book on a table</u> — gravity pulls it down while the table pushes up with an equal <u>normal force</u>; they cancel → <u>net force zero</u>, book stays put. Similarly a car at steady speed: engine force cancels friction and air drag."
-            }
-          },
-          {
-            "id": "q6",
-            "number": "6",
-            "text": "A toy car of mass 100 g moves with a constant velocity of 0.5 m/s. What is the net force acting on it?",
-            "answer": {
-              "answerKey": "Zero — constant velocity implies zero acceleration and zero net force.",
-              "solution": "Mass and speed are distractors. Since velocity is <u>constant</u>, acceleration a = 0, so F = ma = <u>0 N</u>. The net force on the toy car is <u>zero</u>."
-            }
-          },
-          {
-            "id": "q7",
-            "number": "7",
-            "text": "Two children of different masses sit on identical swings. To give both the same initial acceleration, for which child must you apply a larger force? Why?",
-            "answer": {
-              "answerKey": "The heavier child — by F = ma, more mass needs more force for the same acceleration.",
-              "solution": "By <u>F = ma</u>, force and mass are directly proportional for fixed acceleration. So the <u>heavier child</u> needs the <u>larger push</u> to achieve the same initial acceleration as the lighter child."
-            }
-          },
-          {
-            "id": "q8",
-            "number": "8",
-            "text": "How does packing glass items in bubble wrap or hay protect them during transportation?",
-            "answer": {
-              "answerKey": "Soft packing extends collision time, reducing the impact force (impulse spread over longer time).",
-              "solution": "A sudden stop delivers a fixed <u>impulse</u> (change in momentum). Bubble wrap/hay <u>extends the stopping time</u>, so the same impulse acts with a much <u>smaller force</u> (F = impulse ÷ time) — below the glass’s breaking limit."
-            }
-          },
-          {
-            "id": "q9",
-            "number": "9",
-            "text": "Why does a firefighter sometimes struggle while holding a pipe issuing water?",
-            "answer": {
-              "answerKey": "The fast water jet exerts an equal backward reaction force on the pipe (Newton’s Third Law).",
-              "solution": "The pipe pushes water forward at high speed; by <u>Newton’s Third Law</u> the water pushes the pipe <u>backwards with equal force</u>. This strong, jerky reaction is what the firefighter must wrestle to control."
-            }
-          },
-          {
-            "id": "q10",
-            "number": "10",
-            "text": "A spacecraft moves where gravity is negligible. How can it change its velocity?",
-            "answer": {
-              "answerKey": "By expelling mass (thrusters) — the reaction pushes the craft the opposite way.",
-              "solution": "It must throw something away: firing <u>thrusters</u> expels gas backwards, and the <u>reaction pushes the craft forwards</u> (Newton’s Third Law — same principle as a balloon rocket). Steering uses small side thrusters; nothing to push against is needed."
             }
           }
         ]
@@ -1858,7 +1762,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "On a seesaw with sliding seats, a child is sitting on one side and an adult on the other side. The adult weighs twice that of the child. The seesaw however is balanced. Draw a figure which depicts this situation showing the distances from the fulcrum where the child and the adult are seated.",
             "answer": {
               "answerKey": "Child at 2d; Adult at d from fulcrum (W × 2d = 2W × d).",
-              "solution": "Principle of Moments: Clockwise moment = Anticlockwise moment.\n\nChild's weight W × 2d = Adult's weight 2W × d → balanced.\n\nDiagram: Fulcrum centre; <u>Child</u> at 2 units from fulcrum; <u>Adult</u> at 1 unit from fulcrum."
+              "solution": "Principle of moments: for a balanced seesaw, clockwise moment = anticlockwise moment. Child's weight W at distance 2d gives W × 2d; adult's weight 2W at distance d gives 2W × d. These are equal, so the seesaw balances - the child must sit twice as far from the fulcrum as the adult.\nLabelled figure:\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"235\" viewBox=\"0 0 420 235\" role=\"img\" aria-label=\"Balanced seesaw: child of weight W at distance 2d, adult of weight 2W at distance d from the fulcrum\"><rect width=\"420\" height=\"235\" fill=\"#f8fafc\" rx=\"8\"/><g font-family=\"Georgia, serif\"><rect x=\"40\" y=\"100\" width=\"340\" height=\"10\" rx=\"4\" fill=\"#a16207\"/><polygon points=\"210,110 182,170 238,170\" fill=\"#64748b\"/><text x=\"210\" y=\"188\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">Fulcrum</text><circle cx=\"110\" cy=\"64\" r=\"11\" fill=\"#fbbf24\" stroke=\"#b45309\"/><line x1=\"110\" y1=\"75\" x2=\"110\" y2=\"100\" stroke=\"#b45309\" stroke-width=\"5\"/><text x=\"110\" y=\"44\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Child (W)</text><circle cx=\"290\" cy=\"52\" r=\"13\" fill=\"#94a3b8\" stroke=\"#475569\"/><line x1=\"290\" y1=\"65\" x2=\"290\" y2=\"100\" stroke=\"#475569\" stroke-width=\"6\"/><text x=\"290\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Adult (2W)</text><line x1=\"110\" y1=\"112\" x2=\"110\" y2=\"132\" stroke=\"#b91c1c\" stroke-width=\"2\"/><polygon points=\"110.0,138.0 106.5,131.0 113.5,131.0\" fill=\"#b91c1c\"/><text x=\"94\" y=\"146\" text-anchor=\"end\" font-size=\"12\" fill=\"#b91c1c\">W</text><line x1=\"290\" y1=\"112\" x2=\"290\" y2=\"132\" stroke=\"#b91c1c\" stroke-width=\"2\"/><polygon points=\"290.0,138.0 286.5,131.0 293.5,131.0\" fill=\"#b91c1c\"/><text x=\"306\" y=\"146\" text-anchor=\"start\" font-size=\"12\" fill=\"#b91c1c\">2W</text><line x1=\"110\" y1=\"205\" x2=\"210\" y2=\"205\" stroke=\"#0f172a\" stroke-width=\"1.2\"/><line x1=\"110\" y1=\"198\" x2=\"110\" y2=\"212\" stroke=\"#0f172a\"/><line x1=\"210\" y1=\"198\" x2=\"210\" y2=\"212\" stroke=\"#0f172a\"/><text x=\"160\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">2d</text><line x1=\"210\" y1=\"205\" x2=\"290\" y2=\"205\" stroke=\"#0f172a\" stroke-width=\"1.2\"/><line x1=\"290\" y1=\"198\" x2=\"290\" y2=\"212\" stroke=\"#0f172a\"/><text x=\"250\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">d</text></g></svg>"
             }
           },
           {
@@ -1876,8 +1780,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "A 10.0 kg block is moving on horizontal floor with negligible friction. As shown in the Fig. 7.37, a variable force is applied on the block in its direction of motion from its position at 0 m till 4 m. If the block had a kinetic energy of 180 J when it was at 0 m, find the block's speed (i) at 0 m, and (ii) at 4 m. Does the block have negative acceleration in any portion of its motion?",
               "figure": "/figs/science-ex7-rr-q11-fig7-37.png",
             "answer": {
-              "answerKey": "(i) v = 6 m/s. (ii) v = √66 m/s ≈ 8.1 m/s.",
-              "solution": "(i) KE = ½mv² → 180 = ½×10×v² → <u>v = 6 m s⁻¹</u>\n(ii) We work done (area under graph, 0–4 m) = 150 J\nKE at 4 m = 180 + 150 = 330 J\n½×10×v² = 330 → <u>v = √66 ≈ 8.1 m s⁻¹</u>"
+              "answerKey": "(i) 6 m s⁻¹. (ii) √66 ≈ 8.1 m s⁻¹. No - the acceleration is never negative: the force stays in the direction of motion; it only decreases from 3 m to 4 m (acceleration falls to zero at 4 m).",
+              "solution": "(i) At 0 m: KE = ½mv² → 180 = ½ × 10 × v² → v² = 36 → <u>v = 6 m s⁻¹</u>.\n(ii) Work done by the force = area under the force-displacement graph:\n0-1 m (triangle): ½ × 1 × 50 = 25 J\n1-3 m (rectangle): 50 × 2 = 100 J\n3-4 m (triangle): ½ × 1 × 50 = 25 J\nTotal work = 25 + 100 + 25 = 150 J.\nKE at 4 m = 180 + 150 = 330 J → ½ × 10 × v² = 330 → v² = 66 → <u>v = √66 ≈ 8.1 m s⁻¹</u>.\nNegative acceleration? <u>No.</u> Acceleration a = F/m follows the force, and the force is always in the direction of motion (positive) - it is never negative. From 3 m to 4 m the force decreases from 50 N to 0, so the acceleration decreases (to zero at 4 m), but the block never decelerates while moving from 0 to 4 m."
             }
           },
           {
@@ -1916,66 +1820,6 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "answer": {
               "answerKey": "(i) ≈ 14.1 m/s. (ii) 0.05 m.",
               "solution": "(i) v² = 2gh = 2×10×10 = 200 → <u>v = 10√2 ≈ 14.1 m s⁻¹</u>\n(ii) KE at impact = ½×1.5×200 = 150 J\nWork by sand = F×d → 3000×d = 150 → <u>d = 0.05 m (5 cm)</u>"
-            }
-          }
-        ]
-      },
-      {
-        "id": "ex7.eoc",
-        "title": "Chapter Exercises",
-        "questions": [
-          {
-            "id": "q1",
-            "number": "1",
-            "text": "A weightlifter holds a barbell steady in her hands. Is she doing any work on the barbell while holding it steady?",
-            "answer": {
-              "answerKey": "No — work needs displacement; holding steady moves nothing.",
-              "solution": "We work = force × <u>displacement in the force’s direction</u>. The barbell does not move, so displacement is <u>zero</u> → work done is <u>zero</u>, however tired her muscles feel (that energy goes into body heat, not the barbell)."
-            }
-          },
-          {
-            "id": "q2",
-            "number": "2",
-            "text": "Is the work done by friction on the sliding coin-stack — positive, negative or zero?",
-            "answer": {
-              "answerKey": "Negative — friction opposes the displacement.",
-              "solution": "Friction acts <u>opposite</u> to the stack’s motion, so the angle between force and displacement is 180° → work = F·s·cos180° = <u>negative</u>. That is why friction <u>removes kinetic energy</u> and slows the stack."
-            }
-          },
-          {
-            "id": "q3",
-            "number": "3",
-            "text": "When you pedal a bicycle on a flat road, your muscles supply energy. In what forms does this muscular energy appear as you ride?",
-            "answer": {
-              "answerKey": "Kinetic energy of motion, heat in the body, plus losses to friction, air drag and sound.",
-              "solution": "Muscular (chemical) energy becomes: <u>kinetic energy</u> of rider + cycle; <u>heat</u> in muscles and from tyre/chain <u>friction</u>; energy lost to <u>air resistance</u> and a little <u>sound</u>. At steady speed the input exactly balances these losses."
-            }
-          },
-          {
-            "id": "q4",
-            "number": "4",
-            "text": "Two objects A (mass m) and B (mass 4m) have the same kinetic energy. What is the ratio of the magnitudes of their velocities?",
-            "answer": {
-              "answerKey": "v_A : v_B = 2 : 1.",
-              "solution": "½mv_A² = ½(4m)v_B² → v_A² = 4v_B² → v_A = <u>2v_B</u>. So the lighter object must move <u>twice as fast</u>; ratio v_A : v_B = <u>2 : 1</u>."
-            }
-          },
-          {
-            "id": "q5",
-            "number": "5",
-            "text": "Does the kinetic energy of an object moving with constant velocity change with its position?",
-            "answer": {
-              "answerKey": "No — KE depends only on mass and speed, not on position.",
-              "solution": "KE = <u>½mv²</u>: with constant velocity, v never changes, so KE stays <u>identical at every position</u>. (Potential energy may still vary with height — that is a separate store.)"
-            }
-          },
-          {
-            "id": "q6",
-            "number": "6",
-            "text": "Does the potential energy of an object near Earth’s surface change moving horizontally at constant velocity? What if it is gradually raised vertically?",
-            "answer": {
-              "answerKey": "No change horizontally (height fixed); PE rises with vertical lift (PE = mgh).",
-              "solution": "Gravitational PE = <u>mgh</u> depends only on <u>height</u>. Moving <u>horizontally</u>, h is fixed → PE <u>unchanged</u>. Raised <u>vertically</u>, h grows → PE <u>increases</u>, the extra energy coming from the work done in lifting."
             }
           }
         ]
@@ -2307,7 +2151,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q13",
             "number": "13",
-            "text": "Complete Table 8.5: (Row 1) Z=5, n=6; (Row 2) A=14, e=7; (Row 3) A=24, Z=12; (Row 4) Z=15, n=16; (Row 5) A=1, n=0.",
+            "text": "Complete Table 8.5: Row 1 - Atomic number = 5, Number of neutrons = 6; Row 2 - Mass number = 14, Number of electrons = 7, Name of the element = Nitrogen; Row 3 - Mass number = 24, Number of protons = 12; Row 4 - Atomic number = 15, Number of neutrons = 16; Row 5 - Mass number = 1, Number of neutrons = 0. Fill in every missing entry (mass number, number of neutrons, protons and electrons, and the names of the elements).",
             "answer": {
               "answerKey": "Boron; Nitrogen; Magnesium; Phosphorus; Hydrogen.",
               "solution": "Row 1: Z=5, n=6, A=11, <u>Boron (B)</u>\nRow 2: e=7→Z=7, n=7, A=14, <u>Nitrogen (N)</u>\nRow 3: Z=12, n=12, A=24, <u>Magnesium (Mg)</u>\nRow 4: Z=15, n=16, A=31, <u>Phosphorus (P)</u>\nRow 5: Z=1, n=0, A=1, <u>Hydrogen (H)</u>"
@@ -2470,7 +2314,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "Show the formation of cations of potassium (K) and calcium (Ca) atoms, and the formation of their corresponding chlorides using diagrams.",
             "answer": {
               "answerKey": "K forms K⁺ by losing one electron and KCl forms with one Cl⁻; Ca forms Ca²⁺ by losing two electrons and CaCl₂ forms with two Cl⁻.",
-              "solution": "Potassium: <strong>K → K⁺ + e⁻</strong>, then K⁺ + Cl⁻ → KCl. Calcium: <strong>Ca → Ca²⁺ + 2e⁻</strong>, then Ca²⁺ + 2Cl⁻ → CaCl₂. Lewis/electron-dot diagrams should show the electron transfer and the resulting stable ions."
+              "solution": "Potassium (K, 2,8,8,1) loses its single valence electron: <strong>K → K⁺ + e⁻</strong>, forming K⁺ (2,8,8). The electron is transferred to chlorine (Cl, 2,8,7): <strong>Cl + e⁻ → Cl⁻</strong> (2,8,8). Then K⁺ + Cl⁻ → KCl.\nCalcium (Ca, 2,8,8,2) loses its two valence electrons: <strong>Ca → Ca²⁺ + 2e⁻</strong>, forming Ca²⁺ (2,8,8). Each chlorine atom gains one electron: <strong>2 Cl + 2e⁻ → 2 Cl⁻</strong>. Then Ca²⁺ + 2 Cl⁻ → CaCl₂.\nThe diagrams below show the shells and the transferred electrons (electron-dot/Lewis diagrams may be used instead of shell diagrams):\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"700\" height=\"268\" viewBox=\"0 0 700 268\" role=\"img\" aria-label=\"Electron transfer diagrams: K and Ca atoms form cations by losing electrons to chlorine atoms\"><rect width=\"700\" height=\"268\" fill=\"#f8fafc\" rx=\"8\"/><g font-family=\"Georgia, serif\"><g transform=\"translate(8,8)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"K electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"72.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"72.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"35\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"9.0\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">K</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">K atom</text></g><line x1=\"100\" y1=\"52\" x2=\"160\" y2=\"52\" stroke=\"#b91c1c\" stroke-width=\"1.8\"/><polygon points=\"168.0,52.0 162.0,55.0 162.0,49.0\" fill=\"#b91c1c\"/><text x=\"134.0\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">loses 1 e⁻</text><g transform=\"translate(172,8)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"K electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"72.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"72.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">K</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">K⁺ ion</text></g><g transform=\"translate(330,8)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"Cl electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.9\" cy=\"26.5\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"71.3\" cy=\"50.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"56.1\" cy=\"69.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"31.9\" cy=\"69.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.7\" cy=\"50.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"22.1\" cy=\"26.5\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">Cl</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">Cl atom</text></g><line x1=\"422\" y1=\"52\" x2=\"482\" y2=\"52\" stroke=\"#b91c1c\" stroke-width=\"1.8\"/><polygon points=\"490.0,52.0 484.0,55.0 484.0,49.0\" fill=\"#b91c1c\"/><text x=\"456.0\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">gains 1 e⁻</text><g transform=\"translate(494,8)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"Cl electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"72.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"72.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">Cl</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">Cl⁻ ion</text></g><text x=\"614\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">KCl</text><text x=\"614\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ionic compound</text><line x1=\"10\" y1=\"128\" x2=\"690\" y2=\"128\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><g transform=\"translate(8,140)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"Ca electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"72.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"72.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"35\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"9.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"79.0\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">Ca</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">Ca atom</text></g><line x1=\"100\" y1=\"184\" x2=\"160\" y2=\"184\" stroke=\"#b91c1c\" stroke-width=\"1.8\"/><polygon points=\"168.0,184.0 162.0,187.0 162.0,181.0\" fill=\"#b91c1c\"/><text x=\"134.0\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">loses 2 e⁻</text><g transform=\"translate(172,140)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"Ca electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"72.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"72.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">Ca</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">Ca²⁺ ion</text></g><g transform=\"translate(330,140)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"Cl electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.9\" cy=\"26.5\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"71.3\" cy=\"50.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"56.1\" cy=\"69.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"31.9\" cy=\"69.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.7\" cy=\"50.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"22.1\" cy=\"26.5\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">Cl</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">Cl atom</text></g><line x1=\"422\" y1=\"184\" x2=\"482\" y2=\"184\" stroke=\"#b91c1c\" stroke-width=\"1.8\"/><polygon points=\"490.0,184.0 484.0,187.0 484.0,181.0\" fill=\"#b91c1c\"/><text x=\"456.0\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">gains 1 e⁻ each</text><g transform=\"translate(494,140)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"88\" viewBox=\"0 0 88 88\" role=\"img\" aria-label=\"Cl electron shells\"><circle cx=\"44.0\" cy=\"44.0\" r=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"14\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"30.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"58.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"21\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"23.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"65.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"58.8\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"65.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"58.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"23.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"29.2\" cy=\"29.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"44.0\" r=\"28\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"0.8\"/><circle cx=\"44.0\" cy=\"16.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"72.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"63.8\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"44.0\" cy=\"72.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"63.8\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"16.0\" cy=\"44.0\" r=\"1.7\" fill=\"#0f172a\"/><circle cx=\"24.2\" cy=\"24.2\" r=\"1.7\" fill=\"#0f172a\"/><text x=\"44.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0f172a\">Cl</text></svg><text x=\"44\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">Cl⁻ ion</text></g><text x=\"614\" y=\"188\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">CaCl₂</text><text x=\"614\" y=\"204\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">ionic compound</text></g></svg>"
             }
           },
           {
@@ -2572,7 +2416,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q1",
             "number": "1",
-            "text": "Element A has 1 electron in third shell. Element B has 6 electrons in second shell. (i)–(vi) as given.",
+            "text": "A particular element (A) has one electron in its third shell. There is another element (B) with six electrons in its second shell. (i) How many electrons does A tend to give or take to become stable? (ii) What kind of ion would it form? (iii) How many electrons does B tend to give or take to become stable? (iv) What kind of ion would it form? (v) If A and B were to combine, what kind of bond would be formed? (vi) What would be the formula for the compound thus formed?",
             "answer": {
               "answerKey": "(i) A gives 1e⁻. (ii) A⁺. (iii) B takes 2e⁻. (iv) B²⁻. (v) Ionic. (vi) A₂B.",
               "solution": "(i) A: valence e⁻=1 → gives 1 electron. (ii) Forms <u>Cation A⁺</u>. (iii) B: valence e⁻=6 → needs 2 more → takes 2 electrons. (iv) Forms <u>Anion B²⁻</u>. (v) Metal + non-metal → <u>Ionic bond</u>. (vi) 2A⁺ + B²⁻ → <u>A₂B</u>"
@@ -2841,7 +2685,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q10",
             "number": "10",
-            "text": "Compare the speeds in different media by finding the ratio of (i) the speed of sound in water with respect to the speed in the air (ii) the speed of sound in steel with respect to the speed in the water.",
+            "text": "Table 10.1 gives the approximate speed of sound in a few media at 15 °C - steel (solid): 5000 m s⁻¹, water (liquid): 1500 m s⁻¹, air (gas): 340 m s⁻¹. Compare the speeds in different media by finding the ratio of (i) the speed of sound in water with respect to the speed in the air, (ii) the speed of sound in steel with respect to the speed in the water.",
             "answer": {
               "answerKey": "(i) 75:17; (ii) 10:3.",
               "solution": "Water:air = 1500:340 = <strong>75:17</strong>. Steel:water = 5000:1500 = <strong>10:3</strong>."
@@ -2923,8 +2767,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "Graphs representing two sound waves are given in Fig. 10.30. If the scales on the X and Y axes of the two graphs are the same, which of the two sound waves has (i) greater wavelength, and (ii) smaller amplitude?",
               "figure": "/figs/science-ex10-rr-q5-fig10-30.png",
             "answer": {
-              "answerKey": "(i) Graph with wider wave pattern. (ii) Graph with lower height.",
-              "solution": "(i) <u>Greater wavelength</u>: wave with more spread-out crests and troughs (longer distance between successive compressions). (ii) <u>Smaller amplitude</u>: wave with less height of compressions — lower intensity/volume."
+              "answerKey": "(i) (a) - greater wavelength. (ii) (a) - smaller amplitude.",
+              "solution": "Comparing the two graphs in Fig. 10.30 (same scales): wave (a) has fewer cycles over the same distance, i.e. its crests are farther apart, so <u>(a) has the greater wavelength</u>. The crests and troughs of (a) are shorter than those of (b), so <u>(a) has the smaller amplitude</u>. Wave (b) - more closely spaced and taller waves - has the shorter wavelength and the larger amplitude (it would sound louder and higher-pitched)."
             }
           },
           {
@@ -2942,8 +2786,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "number": "7",
             "text": "Draw a graph for a sound wave with density amplitude = 3 units and wavelength = 4 cm.",
             "answer": {
-              "answerKey": "Sinusoidal wave: y-axis amplitude = ±3 units; x-axis one full cycle every 4 cm.",
-              "solution": "We draw a <u>sinusoidal (sine) wave</u>:\nY-axis (density): peak at +3, trough at –3, equilibrium at 0.\nX-axis (distance in cm): one complete cycle every 4 cm.\nLabel: <u>amplitude = 3 units</u>, <u>wavelength = 4 cm</u>."
+              "answerKey": "Sinusoidal wave: density amplitude = ±3 units on the y-axis; one full cycle every 4 cm on the x-axis.",
+              "solution": "Draw a sine curve with density on the vertical axis and distance on the horizontal axis: mark ±1, ±2, ±3 units on the y-axis and 1 cm divisions on the x-axis. Starting at 0, the curve rises to +3 units at 1 cm, returns to 0 at 2 cm, falls to −3 units at 3 cm and completes one cycle at 4 cm; the pattern repeats every 4 cm. The graph below shows the required wave.\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"520\" height=\"190\" viewBox=\"0 0 520 190\" role=\"img\" aria-label=\"Sound wave graph with density amplitude 3 units and wavelength 4 cm\"><rect width=\"520\" height=\"190\" fill=\"#f8fafc\" rx=\"8\"/><g font-family=\"Georgia, serif\"><line x1=\"50\" y1=\"50\" x2=\"450\" y2=\"50\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"70\" x2=\"450\" y2=\"70\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"90\" x2=\"450\" y2=\"90\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"110\" x2=\"450\" y2=\"110\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"130\" x2=\"450\" y2=\"130\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"150\" x2=\"450\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"170\" x2=\"450\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"90\" y1=\"50\" x2=\"90\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"130\" y1=\"50\" x2=\"130\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"50\" x2=\"170\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"210\" y1=\"50\" x2=\"210\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"250\" y1=\"50\" x2=\"250\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"50\" x2=\"290\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"330\" y1=\"50\" x2=\"330\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"370\" y1=\"50\" x2=\"370\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"410\" y1=\"50\" x2=\"410\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"450\" y1=\"50\" x2=\"450\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"110\" x2=\"468\" y2=\"110\" stroke=\"#334155\" stroke-width=\"1.4\"/><polygon points=\"474.0,110.0 467.0,113.5 467.0,106.5\" fill=\"#334155\"/><line x1=\"50\" y1=\"170\" x2=\"50\" y2=\"36\" stroke=\"#334155\" stroke-width=\"1.4\"/><polygon points=\"50.0,30.0 53.5,37.0 46.5,37.0\" fill=\"#334155\"/><polyline points=\"50.0,110.0 54.0,100.6 58.0,91.5 62.0,82.8 66.0,74.7 70.0,67.6 74.0,61.5 78.0,56.5 82.0,52.9 86.0,50.7 90.0,50.0 94.0,50.7 98.0,52.9 102.0,56.5 106.0,61.5 110.0,67.6 114.0,74.7 118.0,82.8 122.0,91.5 126.0,100.6 130.0,110.0 134.0,119.4 138.0,128.5 142.0,137.2 146.0,145.3 150.0,152.4 154.0,158.5 158.0,163.5 162.0,167.1 166.0,169.3 170.0,170.0 174.0,169.3 178.0,167.1 182.0,163.5 186.0,158.5 190.0,152.4 194.0,145.3 198.0,137.2 202.0,128.5 206.0,119.4 210.0,110.0 214.0,100.6 218.0,91.5 222.0,82.8 226.0,74.7 230.0,67.6 234.0,61.5 238.0,56.5 242.0,52.9 246.0,50.7 250.0,50.0 254.0,50.7 258.0,52.9 262.0,56.5 266.0,61.5 270.0,67.6 274.0,74.7 278.0,82.8 282.0,91.5 286.0,100.6 290.0,110.0 294.0,119.4 298.0,128.5 302.0,137.2 306.0,145.3 310.0,152.4 314.0,158.5 318.0,163.5 322.0,167.1 326.0,169.3 330.0,170.0 334.0,169.3 338.0,167.1 342.0,163.5 346.0,158.5 350.0,152.4 354.0,145.3 358.0,137.2 362.0,128.5 366.0,119.4 370.0,110.0 374.0,100.6 378.0,91.5 382.0,82.8 386.0,74.7 390.0,67.6 394.0,61.5 398.0,56.5 402.0,52.9 406.0,50.7 410.0,50.0 414.0,50.7 418.0,52.9 422.0,56.5 426.0,61.5 430.0,67.6 434.0,74.7 438.0,82.8 442.0,91.5 446.0,100.6 450.0,110.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><line x1=\"462\" y1=\"110\" x2=\"462\" y2=\"50\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/><polygon points=\"462.0,44.0 465.0,50.0 459.0,50.0\" fill=\"#b91c1c\"/><polygon points=\"462.0,116.0 459.0,110.0 465.0,110.0\" fill=\"#b91c1c\"/><text x=\"482\" y=\"82\" font-size=\"12\" fill=\"#b91c1c\" transform=\"rotate(-90 482 82)\" text-anchor=\"middle\">amplitude = 3 units</text><line x1=\"50\" y1=\"34\" x2=\"210\" y2=\"34\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"44.0,34.0 50.0,31.0 50.0,37.0\" fill=\"#7c3aed\"/><polygon points=\"216.0,34.0 210.0,37.0 210.0,31.0\" fill=\"#7c3aed\"/><text x=\"130\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7c3aed\">wavelength = 4 cm</text><text x=\"352\" y=\"128\" font-size=\"12\" fill=\"#334155\">Distance (cm)</text><text x=\"18\" y=\"110\" font-size=\"12\" fill=\"#334155\" transform=\"rotate(-90 18 110)\" text-anchor=\"middle\">Density</text></g></svg>"
             }
           },
           {
@@ -3211,8 +3055,8 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "number": "11",
             "text": "In many animals, the young ones can walk or find food soon after birth but human babies are completely dependent on adults for a long time. What might be some advantages and disadvantages of this for humans as a species?",
             "answer": {
-              "answerKey": "Human young are born with prolonged developmental needs and their brains/body systems continue to mature after birth, so extended parental care is needed.",
-              "solution": "Human babies require prolonged care because many physical, behavioural and cognitive capacities continue developing after birth. Adults provide <u>food, protection, warmth and learning support</u> for an extended period."
+              "answerKey": "Advantages: the long childhood lets a large brain develop and lets children learn language, skills and culture from adults, building strong social bonds. Disadvantages: very long parental investment, slow reproduction (few offspring at a time) and years of helplessness that make the young vulnerable.",
+              "solution": "Advantages: (i) The brain grows and matures after birth - the baby's head can pass through the birth canal, and the brain more than triples in size while the child is cared for. (ii) The long period allows <u>learning</u> - language, skills, culture and social behaviour - to an extent no other animal manages. (iii) Care builds strong family and community bonds.\nDisadvantages: (i) Parents must invest years of time, energy and resources in each child. (ii) Reproduction is <u>slow</u> - usually one baby at a time with long intervals - so populations grow slowly. (iii) The young are helpless for years and depend completely on adults for survival."
             }
           }
         ]
@@ -3305,7 +3149,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q10",
             "number": "10",
-            "text": "Suresh makes pollen slides in sugar concentrations 0%, 2.5%, 5%, 7.5%, 10%. (i) Hypotheses? (ii) Parameters to keep same?",
+            "text": "Suresh prepares slides with pollen grains in different sugar concentrations (0%, 2.5%, 5%, 7.5%, 10%) to study the germination of pollen. (i) What are the different hypotheses which can be tested using this set-up? (ii) What parameters should be kept the same in this set-up?",
             "answer": {
               "answerKey": "(i) Optimal sugar concentration triggers pollen germination. (ii) Temperature, humidity, time, species, volume.",
               "solution": "(i) Hypotheses: (a) Minimum sugar concentration needed for germination. (b) Optimal concentration for maximum germination. (c) Too high inhibits germination. (ii) Constants: <u>temperature, humidity, time of observation, volume of solution, pollen source, light conditions</u>."
@@ -3314,7 +3158,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q11",
             "number": "11",
-            "text": "From pictures of tomato, wheat, and papaya — which type(s) of pollination might have occurred?",
+            "text": "Look at the picture given below and think in line with the given prompts and find out which type(s) of pollination might have been followed in these flowers - Tomato: stamens cover the stigma. Wheat: flowers open after pollination. Papaya: male and female flowers are often borne on different papaya trees.",
               "figure": "/figs/science-ex11-rr-q11-pollination.png",
             "answer": {
               "answerKey": "Tomato: self-pollination. Wheat: self-pollination. Papaya: cross-pollination.",
@@ -3324,7 +3168,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q12",
             "number": "12",
-            "text": "Apple orchards: Place A (natural pollinators), Place B (beekeeping added). (i) Hypotheses? (ii) Parameters? (iii) Compare data. (iv) Inference?",
+            "text": "In the lower Himalayan region of northern India, apples are an important cash crop that contribute significantly to farmer's livelihoods. The fruit yield in apple cultivation is declining continuously, associated with climate change and a significant decline in the population of natural pollinators. A researcher-farmer group set up two experimental apple orchards at two distinct locations: Places A and B. In apple orchards at Place A, they allowed natural pollinators to pollinate the flowers of the apple. In apple orchards at Place B, they applied mixed farming techniques of beekeeping. Along with honey, the farmer yielded apples. The yield of apples is depicted in Fig. 11.24, in terms of fruit setting (number of fruits/the total number of corresponding fruit-bearing branches) and fruit drop (premature falling of developing fruits) in the two types of experimental places of apple orchards. (i) What are the hypotheses the researcher-farmers group has thought of for this investigation? (ii) What are the different parameters in the experiment? (iii) Compare and analyse the data of two experimental orchards Places A and B, in terms of high yields of apple fruits. (iv) Based on your analysis, what do you infer from the data?",
               "figure": "/figs/science-ex11-rr-q12-fig11-24.png",
             "answer": {
               "answerKey": "Beekeeping improves pollination. Place B has higher fruit setting and lower fruit drop. Bees boost apple yield.",
@@ -3554,11 +3398,11 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
           {
             "id": "q15",
             "number": "15",
-            "text": "During a long-term ecological study, students examined organisms collected from three different environments — a freshwater pond, damp soil near decaying logs and the digestive tract of animals. Instead of naming organisms directly, scientists recorded only structural, cellular and nutritional features as given in the table below. Based on the case study, answer: (i) Identify one organism that clearly belongs to Kingdom Fungi and state one supporting observation. (ii) Which organism belongs to Kingdom Monera and what characteristic justifies it? (iii) Organisms R and Q are both eukaryotic, yet are placed in different kingdoms. Analyse the criteria that separate them. (iv) Explain why S cannot be classified using mode of nutrition alone. (v) T does not fit any of the five kingdoms. Which fundamental characteristic does it lack and what does this reveal about limitations of classification systems?",
+            "text": "During a long-term ecological study, students examined organisms collected from three different environments - a freshwater pond, damp soil near decaying logs and the digestive tract of animals. Instead of naming organisms directly, scientists recorded only structural, cellular and nutritional features as given in the table below. P: Microscopic; no true nucleus; rigid cell covering; survives high salinity and temperature. Q: Multicellular; filamentous body; cell wall present; no chlorophyll; grows on dead organic matter. R: Unicellular; true nucleus; contractile vacuole present; moves using flagella; shows photosynthesis in light but heterotrophic in the absence of light. S: Multicellular; well-differentiated tissues; backbone present; aquatic respiration during early life stage. T: Acellular; contains genetic material; remains inactive outside a host cell. The students realised that some organisms fit neatly into Whittaker's five kingdom classification, while others challenged the very basis of this classification. Based on the case study, answer the following questions - (i) Identify one organism that clearly belongs to the Kingdom Fungi. State one observation that supports your answer. (ii) Which organism would be placed in the Kingdom Monera? Mention one characteristic that justifies this placement. (iii) Organisms R and Q are both eukaryotic, yet they are placed in different kingdoms. Analyse the criteria that separate them. (iv) Explain why organism S cannot be classified using the mode of nutrition alone. (v) Organism T does not fit into any of the five kingdoms. Which fundamental characteristic used in classification does it lack and what does this reveal about the limitations of classification systems? (vi) If classification were based only on habitat, which organisms might be incorrectly grouped together? Explain the scientific consequences of such a classification. (vii) Imagine scientists discover a new organism that is multicellular, eukaryotic, lacks chlorophyll and absorbs nutrients from a host externally. Should it be placed under fungi or animalia? Justify your reasoning using classification criteria.",
               "figure": "/figs/science-ex12-rr-q15-table.png",
             "answer": {
-              "answerKey": "(i) Q—multicellular, filamentous, cell wall, no chlorophyll, grows on dead organic matter. (ii) P—no true nucleus/prokaryotic. (iii) R is unicellular Protista with specialised features; Q is multicellular, filamentous Fungi with absorptive nutrition. (iv) S must be classified using multiple structural features, not nutrition alone. (v) T is acellular and lacks cellular organisation, showing the limits of a cellular five-kingdom scheme.",
-              "solution": "<strong>(i)</strong> Q belongs to <u>Fungi</u>; it is multicellular and filamentous, has a cell wall, lacks chlorophyll and grows on dead organic matter. <strong>(ii)</strong> P belongs to <u>Monera</u>; it has no true nucleus, so it is prokaryotic. <strong>(iii)</strong> R is a unicellular eukaryote with a contractile vacuole, flagellar movement and flexible nutritional strategy, fitting <u>Protista</u>; Q is multicellular and filamentous with absorptive nutrition, fitting <u>Fungi</u>. <strong>(iv)</strong> S has multicellular organisation, differentiated tissues and a backbone; structural organisation and other characters are needed, not nutrition alone. <strong>(v)</strong> T is <u>acellular</u>, lacking the cellular organisation used by the five-kingdom system, illustrating a limitation of that classification."
+              "answerKey": "(i) Q - multicellular, filamentous, cell wall, no chlorophyll, grows on dead organic matter. (ii) P - no true nucleus/prokaryotic. (iii) R is unicellular Protista with specialised features; Q is multicellular, filamentous Fungi with absorptive nutrition. (iv) S must be classified using multiple structural features, not nutrition alone. (v) T is acellular and lacks cellular organisation, showing the limits of a cellular five-kingdom scheme. (vi) Habitat alone would merge unlike organisms (e.g. aquatic P, R and S); unrelated organisms would share one group and real differences would be lost. (vii) Fungi - external absorption of nutrients is absorptive nutrition, a fungal criterion; animals ingest food.",
+              "solution": "<strong>(i)</strong> Q belongs to <u>Fungi</u>; it is multicellular and filamentous, has a cell wall, lacks chlorophyll and grows on dead organic matter. <strong>(ii)</strong> P belongs to <u>Monera</u>; it has no true nucleus, so it is prokaryotic. <strong>(iii)</strong> R is a unicellular eukaryote with a contractile vacuole, flagellar movement and flexible nutritional strategy, fitting <u>Protista</u>; Q is multicellular and filamentous with absorptive nutrition, fitting <u>Fungi</u>. <strong>(iv)</strong> S has multicellular organisation, differentiated tissues and a backbone; structural organisation and other characters are needed, not nutrition alone. <strong>(v)</strong> T is <u>acellular</u>, lacking the cellular organisation used by the five-kingdom system, illustrating a limitation of that classification. <strong>(vi)</strong> If habitat alone were used, organisms from the same place but of completely different kinds would be grouped together - for example aquatic P (prokaryote), R (protist) and S (animal), or soil-dwelling Q (fungus) and T (virus of a host). The group would then have no predictive value: cellular organisation, nutrition and reproduction would differ within it, so medically and ecologically important distinctions (prokaryote vs eukaryote, pathogen vs harmless) would be lost. <strong>(vii)</strong> It should be placed under <u>Fungi</u>: being multicellular, eukaryotic, without chlorophyll and absorbing nutrients externally are fungal characters (absorptive heterotrophy); animals are ingestive heterotrophs without cell walls. The external absorption from a host suggests a parasitic fungus, so Fungi is the better fit."
             }
           }
         ]
@@ -3793,7 +3637,7 @@ export const SCIENCE_CHAPTERS: ScienceChapter[] = [
             "text": "Explain the path that carbon takes to go back to the atmosphere. Start from plants using CO₂.",
             "answer": {
               "answerKey": "Plants absorb CO₂ → photosynthesis → organic compounds → eaten by animals → respiration/decomposition → CO₂ released.",
-              "solution": "Plants absorb CO₂ and fix it as <u>glucose</u> (photosynthesis). Plants eaten by animals → carbon moves through food chains. All organisms release CO₂ through <u>cellular respiration</u>. When organisms die, <u>decomposers</u> (bacteria, fungi) break down organic matter, releasing CO₂ back to atmosphere."
+              "solution": "Plants absorb CO₂ from the atmosphere and fix it as <u>glucose</u> by photosynthesis. Carbon then passes along food chains to animals that eat the plants. It returns to the atmosphere as CO₂ mainly by: (i) <u>respiration</u> of plants, animals and microbes (glucose + O₂ → CO₂ + H₂O); (ii) <u>decomposition</u> - bacteria and fungi break down dead organisms, fallen leaves and animal wastes, releasing CO₂; and (iii) <u>combustion</u> - burning wood and fossil fuels releases the carbon stored in them as CO₂. The diagram below summarises the cycle.\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"350\" viewBox=\"0 0 640 350\" role=\"img\" aria-label=\"Carbon cycle diagram: photosynthesis, feeding, respiration and decomposition\"><rect width=\"640\" height=\"350\" fill=\"#f8fafc\" rx=\"8\"/><g font-family=\"Georgia, serif\"><rect x=\"190\" y=\"14\" width=\"260\" height=\"50\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"320\" y=\"44\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Atmosphere (CO₂)</text><rect x=\"50\" y=\"150\" width=\"160\" height=\"50\" rx=\"7\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.2\"/><text x=\"130\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Plants</text><text x=\"130\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">photosynthesis</text><rect x=\"260\" y=\"150\" width=\"160\" height=\"50\" rx=\"7\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.2\"/><text x=\"340\" y=\"180\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Animals</text><rect x=\"170\" y=\"280\" width=\"200\" height=\"50\" rx=\"7\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"1.2\"/><text x=\"270\" y=\"302\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Decomposers</text><text x=\"270\" y=\"318\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">bacteria and fungi</text><path d=\"M230,64 C 210,95 170,105 138,144\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"135.0,150.0 135.6,142.2 141.6,145.8\" fill=\"#334155\"/><text x=\"128\" y=\"112\" text-anchor=\"end\" font-size=\"12\" fill=\"#334155\">Photosynthesis</text><line x1=\"210\" y1=\"175\" x2=\"252\" y2=\"175\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"258.0,175.0 251.0,178.5 251.0,171.5\" fill=\"#334155\"/><text x=\"234\" y=\"167\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">Feeding</text><path d=\"M50,165 C 12,165 12,40 184,40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.6\"/><polygon points=\"190.0,40.0 183.0,43.5 183.0,36.5\" fill=\"#0f766e\"/><text x=\"22\" y=\"105\" font-size=\"12\" fill=\"#0f766e\" transform=\"rotate(-90 22 105)\" text-anchor=\"middle\">Respiration</text><path d=\"M420,160 C 470,160 470,70 444,44\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.6\"/><polygon points=\"440.0,39.0 446.3,43.7 440.0,46.8\" fill=\"#0f766e\"/><text x=\"486\" y=\"108\" font-size=\"12\" fill=\"#0f766e\" transform=\"rotate(-90 486 108)\" text-anchor=\"middle\">Respiration</text><path d=\"M100,200 C 100,245 150,240 160,274\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"163.0,280.0 157.2,274.8 163.6,272.2\" fill=\"#334155\"/><text x=\"88\" y=\"230\" text-anchor=\"end\" font-size=\"12\" fill=\"#334155\">Death, litter</text><path d=\"M350,200 C 350,245 320,240 310,274\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/><polygon points=\"307.0,280.0 306.4,272.2 312.8,274.8\" fill=\"#334155\"/><text x=\"362\" y=\"230\" font-size=\"12\" fill=\"#334155\">Death, wastes</text><path d=\"M370,305 C 560,305 560,75 456,68\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/><polygon points=\"450.0,67.0 457.7,65.7 455.7,72.4\" fill=\"#7c3aed\"/><text x=\"578\" y=\"190\" font-size=\"12\" fill=\"#7c3aed\" transform=\"rotate(-90 578 190)\" text-anchor=\"middle\">Decomposition releases CO₂</text></g></svg>"
             }
           },
           {
