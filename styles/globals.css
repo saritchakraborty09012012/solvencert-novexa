@@ -499,6 +499,15 @@ textarea:focus-visible {
 }
 .method-tab-scroll::-webkit-scrollbar { display: none; }
 
+/* Compact variant for crowded tab rows (e.g. Answer Key + School Level +
+   Shorter Coordinate Solution) so all tabs fit on one line. */
+.method-tab.method-tab-compact {
+  padding: 7px 10px;
+  font-size: 0.72rem;
+  gap: 4px;
+  border-radius: 12px;
+}
+
 /* Equal-width spread section buttons inside a chapter */
 .section-nav {
   display: grid;

@@ -306,17 +306,17 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
           ) : (
             <div className="qbody">
               {/* Answer type buttons */}
-              <div className="flex items-center gap-2 flex-wrap mb-2">
+              <div className="method-tab-scroll items-center flex-nowrap mb-2 !gap-1.5 !p-0">
                 <button onClick={onToggleKey}
-                  className={cn('method-tab text-xs', showKey ? 'method-tab-active' : 'method-tab-inactive')}><KeyRound size={12}/> Answer Key</button>
+                  className={cn('method-tab method-tab-compact text-xs shrink-0', showKey ? 'method-tab-active' : 'method-tab-inactive')}><KeyRound size={12}/> Answer Key</button>
                 <button onClick={onToggleSol}
-                  className={cn('method-tab text-xs', showSol ? 'method-tab-active' : 'method-tab-inactive')}><BookOpen size={12}/> School Level Solution</button>
+                  className={cn('method-tab method-tab-compact text-xs shrink-0', showSol ? 'method-tab-active' : 'method-tab-inactive')}><BookOpen size={12}/> School Level Solution</button>
                 {q.coordinateMethod && (
                   <button onClick={onToggleCoord}
-                    className={cn('method-tab text-xs', showCoord ? 'method-tab-active' : 'method-tab-inactive')}><Crosshair size={12}/> Shorter Coordinate Solution</button>
+                    className={cn('method-tab method-tab-compact text-xs shrink-0', showCoord ? 'method-tab-active' : 'method-tab-inactive')}><Crosshair size={12}/> Shorter Coordinate Solution</button>
                 )}
                 {/* Save stays available whichever view is shown */}
-                <span className="ml-auto">
+                <span className="ml-auto shrink-0 pl-1">
                   <BookmarkButton
                     subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
                     questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
