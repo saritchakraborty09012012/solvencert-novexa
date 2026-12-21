@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p1-audit-fixes',
+    date: '2026-12-21',
+    type: 'fix',
+    title: 'Maths I: 65 audited answers fixed',
+    summary: 'Wrong answers, missing parts and unusable diagrams across Maths Part I Ch1–Ch8 corrected against the book.',
+    body: 'A chapter-by-chapter comparison of Maths Part I with the textbook fixed 65 items: 53 solutions rewritten, 22 answer keys and 22 question texts corrected (e.g. Ex 4.5 Q1 simplified expressions, Ex 6 end Q26 rectangle-area formula, Ex 7 end Q12 missing sub-parts, Ex 8 end Q11 GP terms, Ex 8.1 Q1(iii) sequence). Circumcircle diagrams in Ex 5.1 now really pass through the triangle’s vertices, and every numeric answer was recomputed.',
+    href: '/class-9/maths/ganita-manjari',
+    hrefLabel: 'Open Maths',
+  },
+  {
     id: 'science-figures-fixed',
     date: '2026-12-21',
     type: 'fix',
