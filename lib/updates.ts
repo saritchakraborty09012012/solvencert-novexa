@@ -60,6 +60,17 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p2-ch12-end-q24-figure-recropped',
+    date: '2026-12-21',
+    type: 'fix',
+    title: 'Maths II Ch12 end Q24: full figure',
+    summary: 'Fig. 12.43 for “What fraction of the square is shaded?” now shows the complete square, not just the inner part.',
+    body: 'Maths Part II, Chapter 12, End-of-Chapter Q24: the figure is now a complete high-resolution crop of Fig. 12.43 from the book (outer square with its midpoint marks, the crossing lines and the shaded inner square). A verification pass over all 85 replaced figures confirmed the other 84 are genuine improvements.',
+    href: '/class-9/maths/ganita-manjari/0904ch12/quadrilaterals/ex12.end',
+    hrefLabel: 'Open Chapter 12',
+    partTwo: true,
+  },
+  {
     id: 'english-extract-passages',
     date: '2026-12-21',
     type: 'content',
