@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import type { GetServerSideProps } from 'next';
 import Link from 'next/link';
 import { Search, BookOpen, X, Mic, MicOff } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
@@ -25,9 +26,11 @@ function hitToResult(h: AlgoliaHit): SearchResult {
   };
 }
 
-export default function SearchPage() {
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState<SearchResult[]>([]);
+export default function SearchPage({ initialQuery = '' }: { initialQuery?: string }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [results, setResults] = useState<SearchResult[]>(() =>
+    initialQuery.trim() ? smartSearch(initialQuery) : []
+  );
   const [listening, setListening] = useState(false);
   const recogRef = useRef<SpeechRecognition | null>(null);
   const requestRef = useRef(0);
@@ -169,3 +172,20 @@ export default function SearchPage() {
     </Layout>
   );
 }
+
+// Search Console cleanup (see pages/index.tsx): the old SearchAction schema made
+// Google crawl `/search?q={search_term_string}` literally, and it still reports
+// that URL as "Alternate page with proper canonical tag" (last crawled 24 Nov,
+// before the schema was removed). 308 the phantom template URL to the clean
+// /search (noindex) so it drops out of the index report. Real ?q= values are
+// passed through and run as an actual search instead of being ignored.
+export const getServerSideProps: GetServerSideProps<{ initialQuery: string }> = async ({ query }) => {
+  const raw = Array.isArray(query.q) ? query.q[0] : query.q;
+  const q = typeof raw === 'string' ? raw : '';
+  let decoded = q;
+  try { decoded = decodeURIComponent(q); } catch { /* keep raw value */ }
+  if (decoded.includes('{search_term_string}')) {
+    return { redirect: { destination: '/search', permanent: true } };
+  }
+  return { props: { initialQuery: q } };
+};
