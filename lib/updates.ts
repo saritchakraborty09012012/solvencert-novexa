@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'arts-sst-figures-added',
+    date: '2026-12-21',
+    type: 'content',
+    title: 'Arts & SST I: 44 book figures added',
+    summary: 'Arts questions finally show the artworks they ask about, and SST Part I gets its missing maps and diagrams.',
+    body: 'Arts (Madhurima) had no images at all although 26 questions ask about figures and artworks (Fig. 13.13 Milky Way, Fig. 14.5 Jamini Roy, dance figures 10.29–10.32 and 11.9–11.16, history figures, …) — all are now shown, cropped from the textbooks at 220 dpi and checked one by one. Social Science Part I got 17 figures for questions that said “the map above” or “Fig. 9.8 shows …”.',
+    href: '/class-9/arts',
+    hrefLabel: 'Open Arts',
+  },
+  {
     id: 'science-text-audit-fixes',
     date: '2026-12-21',
     type: 'fix',
