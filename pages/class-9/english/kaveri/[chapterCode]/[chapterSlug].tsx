@@ -52,7 +52,7 @@ export function QuestionBlock({ q, sectionId, sectionTitle, chapterCode, content
           </span>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-medium text-[var(--text-primary)] leading-relaxed flex-1 min-w-0">{q.text}</p>
+              <p className="text-sm font-medium text-[var(--text-primary)] leading-relaxed flex-1 min-w-0 whitespace-pre-line">{q.text}</p>
               <BookmarkButton
                 subject="english" chapterCode={chapterCode} chapterSlug={contentSlug} chapterTitle={contentTitle}
                 questionId={`${sectionId}-${q.id}`} questionNumber={q.number} questionText={q.text}

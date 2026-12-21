@@ -130,7 +130,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's5', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "The phrase 'never seen her cry in the most difficult situations' tells us that the grandmother was ...", answer: 'Strong-willed' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nWhen I came back to my village, I saw my grandmother in tears. I was surprised, for I had never seen her cry even in the most difficult situations. What had happened? I was worried.\n\n‘Avva, is everything all right? Are you okay?’\n\nI used to call her Avva, which means mother in the Kannada spoken in north Karnataka.\n\nShe nodded but did not reply. I did not understand and forgot about it. In the night, after dinner, we were sleeping in the open terrace of our house. It was a summer night and there was a full moon. Avva came and sat next to me. Her affectionate hands touched my forehead.\n\nThe phrase \'never seen her cry in the most difficult situations\' tells us that the grandmother was ...', answer: 'Strong-willed' },
               { id: 'q2', number: '(ii)', text: 'Grandmother did not reply because she might have been too ...', answer: 'Emotional' },
               { id: 'q3', number: '(iii)', text: 'Identify the clue that indicates a rural setting.', answer: '"Sleeping in the open terrace ... summer night ... full moon."' },
               { id: 'q4', number: '(iv)', text: 'Which lines establish a tender atmosphere?', answer: '"Her affectionate hands touched my forehead."' },
@@ -140,7 +140,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "What does the grandmother's statement 'I want to be independent' reveal?", answer: 'She desires self-sufficiency.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\n‘I have decided I want to learn the Kannada alphabet from tomorrow onwards. I will work very hard. I will keep Saraswati Puja day during Dassara as the deadline. That day I should be able to read a novel on my own. I want to be independent.’\n\nI saw the determination on her face. Yet I laughed at her.\n\n‘Avva, at this age of sixty-two you want to learn the alphabet? All your hair is grey, your hands are wrinkled, you wear spectacles and you work so much in the kitchen...’\n\nChildishly I made fun of the old lady. But she just smiled.\n\n‘For a good cause if you are determined, you can overcome any obstacle. I will work harder than anybody but I will do it. For learning there is no age bar.’\n\nWhat does the grandmother\'s statement \'I want to be independent\' reveal?', answer: 'She desires self-sufficiency.' },
               { id: 'q2', number: '(ii)', text: "The grandmother's determination shows that learning has no ...", answer: 'Age limit.' },
               { id: 'q3', number: '(iii)', text: "Why does the narrator laugh at her grandmother's decision?", answer: 'Because she assumed sixty-two was too old to learn.' },
               { id: 'q4', number: '(iv)', text: 'List any two qualities displayed by the grandmother. (30–40 words)', answer: 'The grandmother displayed determination and patience. Despite her age, she worked tirelessly to learn the Kannada alphabet. Her perseverance and calm acceptance of challenges showed her strong will and eagerness to achieve independence through education.' },
@@ -176,7 +176,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's10', title: 'Listen and Respond (Digital Literacy)', type: 'listening',
             questions: [
-              { id: 'q1', number: '1', text: 'Literacy these days includes the ability to use _______.', answer: 'digital tools (effectively and responsibly)' },
+              { id: 'q1', number: '1', text: 'Literacy these days includes the ability to use _______.\n\n(Transcript for teacher on page 259.)', answer: 'digital tools (effectively and responsibly)' },
               { id: 'q2', number: '2', text: 'Digital literacy is also about protecting _______.', answer: 'personal data' },
               { id: 'q3', number: '3', text: 'Digital literacy enables the elderly to _______.', answer: 'stay connected' },
               { id: 'q4', number: '4', text: 'Digital literacy encourages using the internet safely by helping us recognise _______ and _______.', answer: 'misinformation; scams (and cyber threats)' },
@@ -246,7 +246,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection', type: 'reading',
             questions: [
-              { id: 'q1', number: '1', text: "The word 'mighty' refers to the ... of the Himavant.", answer: 'Strength and grandeur.' },
+              { id: 'q1', number: '1', text: 'Read this extract:\n\nThe mighty Himavant is ours-\nthere’s no equal anywhere on earth.\nThe generous Ganga is ours-\nwhich other river can match her grace?\nThe sacred Upanishads are ours-\nwhat scriptures else to name with them?\n\nThe word \'mighty\' refers to the ... of the Himavant.', answer: 'Strength and grandeur.' },
               { id: 'q2', number: '2', text: 'The question mark at the end of lines is used to ...', answer: 'Emphasise a point.' },
               { id: 'q3', number: '3', text: 'Why is the Ganga described as generous?', answer: 'Because it provides water, fertility, and sustains millions of lives selflessly.' },
               { id: 'q4', number: '4', text: "Why is the river's movement described as graceful?", answer: 'Its flowing nature is calm, smooth, and life-giving, symbolising beauty and dignity.' },
@@ -280,7 +280,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's7', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'You will listen to four people talk about the places they like to travel to. Write the speaker number for the two pictures given.', answer: 'Picture 1 (a traveller filming amid green/forest terrain) → Speaker 4 (the travel vlogger who loves forests). Picture 2 (a person climbing a rocky mountain slope) → Speaker 2 (the adventure-seeker who loves mountains).' },
+              { id: 'q1', number: 'I', text: 'You will listen to four people talk about the places they like to travel to. Write the speaker number for the two pictures given.\n\n(Transcript for teacher on page 260. The two pictures are printed on page 30.)', answer: 'Picture 1 (a traveller filming amid green/forest terrain) → Speaker 4 (the travel vlogger who loves forests). Picture 2 (a person climbing a rocky mountain slope) → Speaker 2 (the adventure-seeker who loves mountains).' },
               { id: 'q2', number: 'II', text: 'Listen again and match the given statements to the speakers. (Two statements are not needed.)', answer: '1. The green surroundings look beautiful visually → Speaker 4.\n3. The quietness of the environment here leads to a peaceful experience → Speaker 1.\n4. The risk and thrill in such an area is what is most appealing → Speaker 2.\n6. The sight of such beauty is very inviting and has to be captured → Speaker 3.\n(Statements 2 and 5 are not needed.)' }
             ]
           },
@@ -337,7 +337,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Identify the reason.', answer: 'A. Pot making is tiresome and long, with little earnings.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nPounding the stubborn clay inside bamboo cylinders to soften it, is also tedious. So many times I’ve dropped the mould out of sheer exhaustion and have had to start all over again. It takes months to bring out a batch of pots after so much labour. And the reward? A few rupees. But if Sentila learns weaving, she can make much more money besides providing enough cloth for the family. Weaving is not messy like pot making and can be done indoors in all seasons. Also, the time spent on weaving one shawl is much less and the return is handsome.\n\nIdentify the reason.', answer: 'A. Pot making is tiresome and long, with little earnings.' },
               { id: 'q2', number: '(ii)', text: 'Why did Arenla want Sentila to learn weaving instead?', answer: 'Because it was easier, profitable, and less tiring.' },
               { id: 'q3', number: '(iii)', text: 'What advantage does weaving have?', answer: 'Weaving takes less time and gives better returns.' },
               { id: 'q4', number: '(iv)', text: 'Identify the correct sentence.', answer: 'B. They will make a handsome profit selling this property.' },
@@ -347,7 +347,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's5', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "Why did Onula feel Sentila's effort was clumsy?", answer: 'Because she was tense and lacked confidence.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nOnula saw her taking out some clay and the implements from her basket quietly. She watched Sentila’s clumsy efforts to make a pot and noticed that Sentila was too tense. As a result, the clay seemed unable or unwilling to yield the right shape. When Sentila wearily let the misshapen lump fall flat on the ground, Onula went to her and said, “Don\'t worry, little one, I shall teach you how to make a perfect pot.” Sentila watched in amazement as Onula fashioned a beautiful pot and asked her to try again.\n\nWhy did Onula feel Sentila\'s effort was clumsy?', answer: 'Because she was tense and lacked confidence.' },
               { id: 'q2', number: '(ii)', text: 'What kind of person was Onula?', answer: 'Sincere and generous.' },
               { id: 'q3', number: '(iii)', text: 'Identify the effect described.', answer: 'A. As a result, the clay seemed unable to yield the right shape.' },
               { id: 'q4', number: '(iv)', text: "What does 'fashioned' mean?", answer: 'Created.' },
@@ -386,7 +386,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's9', title: 'Listen and Respond (Stone Statues)', type: 'listening',
             questions: [
-              { id: 'q1', number: '1', text: 'A statue is carved to create a shape that is 1. _______. Among the many things stone is used for, making stone 2. _______ is one of them. India has some of the most 3. _______ stone sculptures.', answer: '1. visually interesting; 2. sculptures; 3. fascinating and mesmerising.' },
+              { id: 'q1', number: '1', text: 'A statue is carved to create a shape that is 1. _______. Among the many things stone is used for, making stone 2. _______ is one of them. India has some of the most 3. _______ stone sculptures.\n\n(Transcript for teacher on page 261.)', answer: '1. visually interesting; 2. sculptures; 3. fascinating and mesmerising.' },
               { id: 'q2', number: '2', text: 'Select the six correct steps for making stone statues (out of nine).', answer: 'The six correct steps: choose the stone; measure the weight and dimensions of the statue; carve to remove large unwanted portions of the stone; work to bring out the imagined shape; refine the creation within the stone; detach the creation from the stone as the final statue. (Not steps: setting up tools, leaving the statue in water overnight, and carving from the centre.)' }
             ]
           },
@@ -425,7 +425,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection', type: 'reading',
             questions: [
-              { id: 'q1', number: '1', text: "The poet says the shoemakers 'affirm' the quality of their work. What does 'affirm' refer to here?", answer: "To declare with confidence. ‘Affirm’ means the shoemakers openly stand by the quality of their work, expressing pride and ownership rather than making adjustments, labelling goods, or justifying their efforts." },
+              { id: 'q1', number: '1', text: 'Read this extract:\n\nThe shoemakers affirming the quality of their work, for the feet that walk, dance, run, jump, return home.\n\nThe delicious singing of the cook, or the rhythm of designer, mason, each celebrating what belongs to them and to none else,\n\nThe poet says the shoemakers \'affirm\' the quality of their work. What does \'affirm\' refer to here?', answer: "To declare with confidence. ‘Affirm’ means the shoemakers openly stand by the quality of their work, expressing pride and ownership rather than making adjustments, labelling goods, or justifying their efforts." },
               { id: 'q2', number: '2', text: 'What do quality shoes help with, according to the poet?', answer: 'Good shoes protect and support the feet through every activity — walking, dancing, running, jumping and returning home safely. According to the poet, quality footwear sustains the body’s movement, comfort and freedom, honouring the worker whose craft makes it possible.' },
               { id: 'q3', number: '3', text: "What does 'return home' symbolise besides the literal act of returning?", answer: '‘Return home’ symbolises safety, rest, belonging and emotional fulfilment after a day’s labour. Beyond the literal act, it suggests life’s purpose: all work and wandering find meaning when the worker comes back to family, warmth and home.' },
               { id: 'q4', number: '4', text: 'Identify the phrase that tells us every worker’s contribution is distinct.', answer: '"...each celebrating what belongs to them and to none else."' },
@@ -467,7 +467,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'What does the boy use to understand the details of the tools?', answer: 'Toy cars (he uses toy cars to discuss details and usage with his father).' },
+              { id: 'q1', number: 'I', text: 'What does the boy use to understand the details of the tools?\n\n(Transcript for teacher on page 262.)', answer: 'Toy cars (he uses toy cars to discuss details and usage with his father).' },
               { id: 'q2', number: 'II', text: "Select the correct option: 1) The girl is ___ about taking food for her mother. 2) The boy thinks the mother's job carries a lot of ___. 3) The girl ___ why the boy is good at science exhibitions. 4) The girl shares her ___ about joining the weekend discussion on tools.", answer: '1. happy\n2. responsibility\n3. realises\n4. wish' },
             ]
           },
@@ -520,7 +520,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'True/False: Pankhas were one of the most popular items of commerce.', answer: 'True' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nOver time, pankhas became significant cultural goods distributed through trade routes. They were considered exotic and stylish. Although there was substantial commonality in their use across India, different villages and towns developed their own varieties of traditional pankhas. Each place developed pankhas with distinct materials or a variety of intricate designs, that set them apart from one another.\n\nTrue/False: Pankhas were one of the most popular items of commerce.', answer: 'True' },
               { id: 'q2', number: '(ii)', text: "Why has the word 'traditional' been used?", answer: 'Because pankhas represent cultural heritage and age-old craftsmanship passed down generations.' },
               { id: 'q3', number: '(iii)', text: 'Why is "exotic and stylish" an opinion?', answer: 'Because it reflects personal perception of beauty, not a factual statement.' },
               { id: 'q4', number: '(iv)', text: 'Reason for commonality in use across India.', answer: 'They were practical tools for cooling and widely needed in temples, courts, and homes.' },
@@ -530,7 +530,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Negative impact of technology.', answer: 'Traditional pankhas lost popularity as electric fans replaced them.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nWith time and the advent of technology and innovative creations, the beautiful culture of pankhas runs the risk of slowly losing its presence among Indians. Once made for personal use, over time this handicraft has transformed into a commercial business and now provides some form of livelihood to India’s artisans. The slight increase in popularity and demand is significantly factored by the different versions of the pankha being crafted.\n\nNegative impact of technology.', answer: 'Traditional pankhas lost popularity as electric fans replaced them.' },
               { id: 'q2', number: '(ii)', text: "Why does the writer call pankhas a 'culture'?", answer: 'Because they embody stories, artistry, and traditions beyond being mere objects.' },
               { id: 'q3', number: '(iii)', text: 'Identify the line showing change in role.', answer: '"Once made for personal use, over time this handicraft has transformed into a commercial business."' },
               { id: 'q4', number: '(iv)', text: 'One benefit of increased demand.', answer: 'It provides livelihood and income to artisans.' },
@@ -560,7 +560,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6b', title: 'Listen and Respond (Choosing a Pankha)', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'You will listen to a dialogue between a boy and a girl discussing which type of pankha they should choose as a gift. Choose four statements out of seven that are true.', answer: "True: 1. Rohan thinks Grandma prefers heavier items because they feel more substantial. 2. Priya suggests getting a pankha that can be easily moved around (a medium option, not too heavy or light). 3. Rohan believes Grandma enjoys sitting in the verandah during the evenings. 6. Priya suggests choosing between a bamboo pankha with beadwork or an embroidered pankha with mirror work.\nFalse: 4 (it was Rohan, not Priya, who said Grandma likes to keep special items close), 5 (neither felt intricate designs were too delicate — both admired them), 7 (they decide TO consult their mom, not avoid her)." },
+              { id: 'q1', number: 'I', text: 'You will listen to a dialogue between a boy and a girl discussing which type of pankha they should choose as a gift. Choose four statements out of seven that are true.\n\n(Transcript for teacher on page 263.)', answer: "True: 1. Rohan thinks Grandma prefers heavier items because they feel more substantial. 2. Priya suggests getting a pankha that can be easily moved around (a medium option, not too heavy or light). 3. Rohan believes Grandma enjoys sitting in the verandah during the evenings. 6. Priya suggests choosing between a bamboo pankha with beadwork or an embroidered pankha with mirror work.\nFalse: 4 (it was Rohan, not Priya, who said Grandma likes to keep special items close), 5 (neither felt intricate designs were too delicate — both admired them), 7 (they decide TO consult their mom, not avoid her)." },
             ]
           },
           {
@@ -609,7 +609,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "The poet has used a metaphor in 'Brushstrokes of seeds'. Which option uses a metaphor?", answer: 'B. She has a heart of gold.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nBrushstrokes of seeds, planted true,\nAwaiting spring’s vibrant hue.\n\nThe poet has used a metaphor in \'Brushstrokes of seeds\'. Which option uses a metaphor?', answer: 'B. She has a heart of gold.' },
               { id: 'q2', number: '(ii)', text: "Complete the sentence: The phrase 'planted true' is significant because it implies ______.", answer: 'that the seeds were planted with care, accuracy and sincerity, reflecting the gardener\u2019s dedication and honest effort.' },
               { id: 'q3', number: '(iii)', text: "Why has the poet used the word 'hue' instead of 'colours' in the extract?", answer: "'Hue' is a more poetic and precise word, suggesting subtle shades and depth of colour, which fits the poem's artistic, painting-related imagery better than the plain word 'colours'." },
               { id: 'q4', number: '(iv)', text: 'Complete the analogy: Summer : hot :: Spring : ______.', answer: 'vibrant (as in \u201cawaiting spring\u2019s vibrant hue\u201d)' },
@@ -619,7 +619,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3b', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "What does 'Each plot' refer to in this extract?", answer: 'Each individual patch or bed of land in the garden that a gardener cultivates.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nEach plot, a canvas wide,\nWhere art and life coincide.\n\nWhat does \'Each plot\' refer to in this extract?', answer: 'Each individual patch or bed of land in the garden that a gardener cultivates.' },
               { id: 'q2', number: '(ii)', text: 'Select the option that imitates the rhyme scheme of the extract.', answer: 'A. \u201cbeautiful and clear / laughter and cheer\u201d (clear\u2013cheer rhyme, like wide\u2013coincide in the extract).' },
               { id: 'q3', number: '(iii)', text: 'Select the line that conveys that gardening blends aesthetic beauty with natural growth.', answer: '"Each plot, a canvas wide, / Where art and life coincide."' },
               { id: 'q4', number: '(iv)', text: 'Complete: The plot is likened to a canvas suggesting that ______.', answer: 'gardening is a creative, artistic act — the gardener shapes living plants the way a painter shapes a work of art on canvas.' },
@@ -656,7 +656,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6', title: 'Listen and Respond (School Garden)', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'Listen to a girl describe her school garden. Identify which of the points 1–3 (shown as pictures) she does not talk about.', answer: 'She talks about the flowers, the potted plants and the decorated bricks/bench, but does not talk about a pond or water feature (she describes flowers, useful/evergreen plants, brick borders, the banyan tree, and waste-material craft items — no pond is mentioned).' },
+              { id: 'q1', number: 'I', text: 'Listen to a girl describe her school garden. Identify which of the points 1–3 (shown as pictures) she does not talk about.\n\n(Transcript for teacher on page 264. The pictures for points 1–3 are printed on page 93.)', answer: 'She talks about the flowers, the potted plants and the decorated bricks/bench, but does not talk about a pond or water feature (she describes flowers, useful/evergreen plants, brick borders, the banyan tree, and waste-material craft items — no pond is mentioned).' },
               { id: 'q2', number: 'II', text: 'Listen again and circle the correct answers from the options given.', answer: '1. Colour of flowers in the first row → pink.\n2. Type of flowers in the second row → rose.\n3. Position of the useful plants → left corners.\n4. Number of potted evergreen plants → 20.\n5. Paint colour on the bordering bricks → red and white.\n6. Type of tree in the centre of the garden → banyan.\n7. Things created with waste material → dustbins (also scarecrows and pin wheels).' }
             ]
           },
@@ -730,7 +730,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's5', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Identify the emotion.', answer: 'Nostalgic' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nGrandpa hated the noise and bustle of city life and when they were on their own, he often spoke longingly of his small brick house in town. “Such a wonderful place…! With that big mango tree in the garden! It is so quiet that at dusk you can even hear a leaf fall!” But then Grandpa had slipped and fallen in the garden late one evening while he was pottering around and lain outside all night because there was no one at home to help him up.\n\nIdentify the emotion.', answer: 'Nostalgic' },
               { id: 'q2', number: '(ii)', text: 'Why did Grandpa hate city life?', answer: 'Because it was noisy and crowded.' },
               { id: 'q3', number: '(iii)', text: 'Why did he come to the city?', answer: 'He slipped in his garden and needed care.' },
               { id: 'q4', number: '(iv)', text: 'Identify the expression used.', answer: 'Pin drop silence' },
@@ -740,7 +740,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Identify the tone.', answer: 'Calm' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\n“I had a quiet morning, but I don’t know about Ravi. He just disappeared instead of staying at home to look after me like you told him to,” answered Grandpa coolly, while Ravi just looked confused and embarrassed.\n\nGrandpa had another surprise for Ravi. A gift-wrapped parcel!\n\n“But, Papa, Ravi’s birthday was three months ago. Have you forgotten?” exclaimed Ravi’s mother, impatiently.\n\nIdentify the tone.', answer: 'Calm' },
               { id: 'q2', number: '(ii)', text: 'Why was Ravi confused and embarrassed?', answer: "Because Grandpa revealed he hadn't stayed home as instructed." },
               { id: 'q3', number: '(iii)', text: "Why was Ravi's mother impatient?", answer: "Because she believed Grandpa's memory was failing — he was giving Ravi a birthday gift even though Ravi's actual birthday had passed three months earlier." },
               { id: 'q4', number: '(iv)', text: 'True or False, with reason.', answer: "False — Grandpa had not forgotten; the gift was not for Ravi's birthday at all, but part of Grandpa's own tradition of gifting everyone on his birthday." },
@@ -784,7 +784,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's9b', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: '1', text: 'Meditation is a form of yoga that usually refreshes the mind and helps with _______.', answer: 'stress management (relaxation and stress management)' },
+              { id: 'q1', number: '1', text: 'Meditation is a form of yoga that usually refreshes the mind and helps with _______.\n\n(Transcript for teacher on page 266.)', answer: 'stress management (relaxation and stress management)' },
               { id: 'q2', number: '2', text: 'Meditation leads to a better health condition both _______.', answer: 'physically and emotionally' },
               { id: 'q3', number: '3', text: 'Meditation also aids in lessening undesirable feelings and improving _______.', answer: 'self-awareness' },
               { id: 'q4', number: '4', text: 'It is advised that we meditate every day so that it becomes a _______.', answer: 'routine' },
@@ -844,7 +844,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'The poet is reminded of his mother during his ______.', answer: 'play / playtime (\u201cin the midst of my play\u201d)' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nI cannot remember my mother\nonly sometimes in the midst of my play\na tune seems to hover over my playthings,\n\nThe poet is reminded of his mother during his ______.', answer: 'play / playtime (\u201cin the midst of my play\u201d)' },
               { id: 'q2', number: '(ii)', text: "What is the primary emotion conveyed by the line 'a tune seems to hover over my playthings'?", answer: 'C. It activates memories of the mother.' },
               { id: 'q3', number: '(iii)', text: "What role does the hovering tune play during the speaker's playtime?", answer: 'It quietly triggers a memory of his mother, drifting into his play without disrupting it, gently reconnecting him to her presence through sound alone.' },
               { id: 'q4', number: '(iv)', text: 'True or False: The poet experiences the tune lingering over playthings only occasionally during playtime.', answer: 'True (\u201conly sometimes in the midst of my play\u201d).' },
@@ -854,7 +854,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4b', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "What does the poet suggest about the stillness of his mother's gaze spreading over the sky?", answer: "B. The sky is a symbolic extension of the mother's presence." },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nI feel that the stillness of\nmy mother’s gaze on my face\nhas spread all over the sky.\n\nWhat does the poet suggest about the stillness of his mother\'s gaze spreading over the sky?', answer: "B. The sky is a symbolic extension of the mother's presence." },
               { id: 'q2', number: '(ii)', text: "What emotion does the poet associate with the 'stillness' of his mother's gaze?", answer: 'D. a sense of serenity.' },
               { id: 'q3', number: '(iii)', text: "True or False: The poet suggests that the mother's gaze has a tangible and visual effect on the sky.", answer: "False — it is a felt, imagined presence, not a literal, physical effect on the sky." },
               { id: 'q4', number: '(iv)', text: "What is the purpose of likening the mother's gaze to the sky?", answer: "To show that her presence feels vast, boundless and ever-present — as wide and enduring as the sky itself, greater than any single image or memory could hold." },
@@ -880,7 +880,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: '1', text: 'Listen to four short extracts of people expressing childhood memories. Match each statement 1–6 to a speaker (i)–(iv). (Two statements are not needed.)', answer: '1 (seaside memories not the same anymore) → Speaker (iv).\n2 (grandfather\'s encouragement in difficulty) → Speaker (i).\n4 (freedom and outdoor pleasures) → Speaker (ii).\n5 (grandparents and funny tales) → Speaker (iii).\nNot needed: statements 3 and 6.' }
+              { id: 'q1', number: '1', text: 'Listen to four short extracts of people expressing childhood memories. Match each statement 1–6 to a speaker (i)–(iv). (Two statements are not needed.)\n\n(Transcript for teacher on page 266.)', answer: '1 (seaside memories not the same anymore) → Speaker (iv).\n2 (grandfather\'s encouragement in difficulty) → Speaker (i).\n4 (freedom and outdoor pleasures) → Speaker (ii).\n5 (grandparents and funny tales) → Speaker (iii).\nNot needed: statements 3 and 6.' }
             ]
           },
           {
@@ -935,7 +935,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Why is she compared to a caterpillar turning into a butterfly?', answer: 'Because she transformed tragedy into opportunity, creating a new life.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nI had two choices—squander my life in remorse or transform it to a world of limitless possibilities. I love sports and had been a swimmer too, so I decided to switch to para-athletics. This is how my Paralympics journey began. My breakthrough moment came in the 2016 Rio Paralympic Games, when I secured the silver medal in the shot-put event. In hindsight, I feel it was a moment of personal victory and a step forward in changing perceptions.\n\nWhy is she compared to a caterpillar turning into a butterfly?', answer: 'Because she transformed tragedy into opportunity, creating a new life.' },
               { id: 'q2', number: '(ii)', text: 'Why could she switch comfortably?', answer: 'Because she already loved sports and had been a swimmer.' },
               { id: 'q3', number: '(iii)', text: 'Why was Rio 2016 a breakthrough?', answer: 'Because she won silver and changed perceptions.' },
               { id: 'q4', number: '(iv)', text: "What does 'in hindsight' mean here?", answer: 'B. reflective' },
@@ -945,7 +945,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Identify the tone.', answer: 'A and D (appreciative, optimistic)' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nHonestly, I feel sports, especially Paralympics, have the extraordinary ability to challenge stereotypes and change attitudes towards disability. When people witness the strength, skill, and competitive spirit of para-athletes, it breaks down preconceived notions. Paralympics has given me a new lease of life and helped me push boundaries.\n\nIdentify the tone.', answer: 'A and D (appreciative, optimistic)' },
               { id: 'q2', number: '(ii)', text: 'Identify the analogy.', answer: 'preconceived notions : stereotypes' },
               { id: 'q3', number: '(iii)', text: 'True or False, with reason.', answer: 'True — Paralympics showcase abilities and challenge stereotypes.' },
               { id: 'q4', number: '(iv)', text: "What does 'push boundaries' mean here?", answer: 'She overcame limits and achieved beyond expectations.' },
@@ -979,7 +979,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6b', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: '1', text: 'The venue for the special assembly is the _______.', answer: 'school auditorium' },
+              { id: 'q1', number: '1', text: 'The venue for the special assembly is the _______.\n\n(Transcript for teacher on page 268.)', answer: 'school auditorium' },
               { id: 'q2', number: '2', text: 'A presentation on inclusion will be made by the _______.', answer: 'Interact Club' },
               { id: 'q3', number: '3', text: 'The dance performance will focus on the themes of _______ and _______.', answer: 'diversity; acceptance' },
               { id: 'q4', number: '4', text: 'A _______ will be conducted by experts who support inclusion.', answer: 'panel discussion' },
@@ -1031,7 +1031,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "The phrase 'pulled up on their heels' means that the runners ______.", answer: 'B. stopped running.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nThe eight other runners pulled up on their heels\nThe ones who had trained for so long to compete\nOne by one they all turned round and went back to help him\nAnd brought the young boy to his feet.\n\nThe phrase \'pulled up on their heels\' means that the runners ______.', answer: 'B. stopped running.' },
               { id: 'q2', number: '(ii)', text: 'Mention one character trait common to all the eight other runners.', answer: 'Compassion — they showed genuine care and kindness for a fellow competitor over their own chance to win.' },
               { id: 'q3', number: '(iii)', text: 'What is the tone of the poet in these lines?', answer: 'Admiring and warm, as the poet highlights the runners\u2019 selflessness and kindness with evident approval.' },
               { id: 'q4', number: '(iv)', text: 'How might the young athlete have felt on being helped by the others?', answer: 'Grateful, relieved and encouraged — comforted that his fall did not end the race for him, and touched by his fellow runners\u2019 kindness.' },
@@ -1041,7 +1041,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3b', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'How did the nine contestants feel when they reached the finishing line together?', answer: 'They felt joyful, proud and united, as shown by their beaming faces and the fact that they finished still holding hands.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nThat’s how the race ended, with nine gold medals\nThey came to the finish line holding hands still\nAnd a standing ovation and nine beaming faces\nSaid more than these words ever will.\n\nHow did the nine contestants feel when they reached the finishing line together?', answer: 'They felt joyful, proud and united, as shown by their beaming faces and the fact that they finished still holding hands.' },
               { id: 'q2', number: '(ii)', text: 'Why do you think all the nine contestants were given gold medals?', answer: 'Because their act of compassion — stopping to help a fallen competitor — mattered more than winning, embodying the true spirit of the Special Olympics.' },
               { id: 'q3', number: '(iii)', text: 'Complete the sentence: The holding of hands signifies a feeling of ______.', answer: 'unity, togetherness and shared triumph.' },
               { id: 'q4', number: '(iv)', text: "The spectators giving a 'standing ovation' indicates that they were ______.", answer: 'A. amazed.' },
@@ -1071,7 +1071,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4c', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'Listen to a radio talk about Patrick Gomes, a coach of special athletes. Write true or false.', answer: '1. Patrick Gomes began his career in sports with track events. \u2192 True.\n2. Patrick Gomes has been coaching special athletes for 10 years. \u2192 False (he has coached for over 15 years).\n3. Patrick Gomes does all the household work himself. \u2192 True.' },
+              { id: 'q1', number: 'I', text: 'Listen to a radio talk about Patrick Gomes, a coach of special athletes. Write true or false.\n\n(Transcript for teacher on page 268.)', answer: '1. Patrick Gomes began his career in sports with track events. \u2192 True.\n2. Patrick Gomes has been coaching special athletes for 10 years. \u2192 False (he has coached for over 15 years).\n3. Patrick Gomes does all the household work himself. \u2192 True.' },
               { id: 'q2', number: 'II', text: 'Listen again and choose the correct option for each question.', answer: "1. 'Push your boundaries' wants listeners to \u2192 (i) challenge themselves.\n2. Patrick Gomes is at present a \u2192 (ii) coach of special athletes.\n3. The Special Olympics at Connecticut was a \u2192 (ii) turning point for him.\n4. As a special athlete, he mostly participated in \u2192 (iii) football.\n5. He believes sports is essential because it encourages \u2192 (i) a positive outlook, along with fitness." },
             ]
           },
@@ -1144,7 +1144,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's5', title: 'Critical Reflection: Extract 1 (Shruti & Iqbal)', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "Shruti's situation.", answer: 'D. in a dilemma' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nShruti: There is need to worry Iqbal! You don’t know papa. He is very strict about these things. He will think it a desecration of the violin to be played to Western tunes. Papa firmly believes that Classical Hindustani music, with its ragas and aalaaps, is the only kind of music that an artist of any worth should play. I don’t want papa to feel that I don’t care about his opinions, because I do. It’s just that I want to give this a try too. I just don’t know how to tell him in the right way!\n\nIqbal: All ways are right ways, Shruti. He is your father, he will understand.\n\nShruti\'s situation.', answer: 'D. in a dilemma' },
               { id: 'q2', number: '(ii)', text: "What does 'right way' mean here?", answer: "A respectful manner that won't hurt her father's feelings." },
               { id: 'q3', number: '(iii)', text: 'Describe the generational gap.', answer: 'Father values tradition, Shruti wants to explore modern fusion.' },
               { id: 'q4', number: '(iv)', text: "What did Iqbal's words assure her of?", answer: 'That her father would eventually understand.' },
@@ -1154,7 +1154,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6', title: "Critical Reflection: Extract 2 (Nabin's acceptance)", type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Bridge between what?', answer: 'B. traditional values and modern expressions.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nNabin: I underestimated the power of our own music. I was afraid you would be lost to us. I realise that my fears were baseless. After all each bay, its own wind. I trust you Shruti and I will root for your group at the concert!\n\n(Shruti hugs both of her parents)\n\nBridge between what?', answer: 'B. traditional values and modern expressions.' },
               { id: 'q2', number: '(ii)', text: "What does 'lost' mean here?", answer: 'Losing musicality and losing connection with family.' },
               { id: 'q3', number: '(iii)', text: 'Which word is not conveyed?', answer: 'Duty.' },
               { id: 'q4', number: '(iv)', text: "What can we infer?", answer: "Shruti's future will be bright, with her father's trust and support." },
@@ -1197,7 +1197,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's10', title: 'Listen and Respond (The Yazh)', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'Look at the given stringed musical instruments and decide which one could be the yazh [yāḻ].', answer: 'Model: the yazh is an ancient Tamil harp — a curved string instrument with a boat-shaped resonator. Choose the picture showing a harp-like instrument with many strings.' },
+              { id: 'q1', number: 'I', text: 'Look at the given stringed musical instruments and decide which one could be the yazh [yāḻ].\n\n(Transcript for teacher on page 270. The instrument pictures are printed on page 188.)', answer: 'Model: the yazh is an ancient Tamil harp — a curved string instrument with a boat-shaped resonator. Choose the picture showing a harp-like instrument with many strings.' },
               { id: 'q2', number: 'II', text: 'Listen to a musician describing the yazh and check if your choice was correct.', answer: 'Model answer: after listening, confirm whether the instrument you chose matches the description (harp-like, strings over a resonator, played with fingers).' },
               { id: 'q3', number: 'III', text: 'Listen again. Complete the notes with not more than three words (type, design, resonator, design variety).', answer: 'Model answer: type — ancient harp; design — curved with strings; resonator — boat-shaped wooden body; variation — smaller/larger sizes in different regions.' }
             ]
@@ -1244,7 +1244,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "Complete: the phrase 'feel blue' indicates ______.", answer: 'feeling sad or low.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nMusic is the therapy\nI need when I feel blue.\nMusic lifts my spirits\nTo make sure I pull through.\n\nComplete: the phrase \'feel blue\' indicates ______.', answer: 'feeling sad or low.' },
               { id: 'q2', number: '(ii)', text: 'Identify the line which shows music makes the poet happy.', answer: '"Music lifts my spirits / To make sure I pull through."' },
               { id: 'q3', number: '(iii)', text: 'What does the last line of the extract signify?', answer: '"To make sure I pull through" signifies that music gives her the strength and resilience to overcome difficult times.' },
               { id: 'q4', number: '(iv)', text: "True or False: Music plays a vital role in the poet's life.", answer: 'True.' },
@@ -1272,7 +1272,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'Before you listen, read the questions and guess the responses.', answer: 'Model predictions before listening — to be checked against the actual conversation.' },
+              { id: 'q1', number: 'I', text: 'Before you listen, read the questions and guess the responses.\n\n(Transcript for teacher on page 270.)', answer: 'Model predictions before listening — to be checked against the actual conversation.' },
               { id: 'q2', number: 'II', text: 'Listen to the conversation and check/rectify your answers.', answer: '1. How are the speakers connected? \u2192 (i) parent\u2013child.\n2. Where is the conversation taking place? \u2192 (i) music centre.\n3. Which instrument is the reason for the problem? \u2192 (ii) santoor.\n4. What is the problem? \u2192 (ii) irregularity of the music class (the santoor teacher visits only twice a week).\n5. Unsuccessful solution tried? \u2192 (iii) watching videos about playing the instrument.\n6. Final decision? \u2192 (iii) purchase the musical instrument (meanwhile, borrowing one to practise at home).' },
             ]
           },
@@ -1343,7 +1343,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection: Extract 1 (Famine & bajra)', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Why does one crop make little difference?', answer: 'Because it cannot feed a family for long.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\n“Akaal or famine is a way of life here. In a good year, I get one crop of bajra. That cannot feed my family of five. We would starve without this job,” he says. And for each family which resides in this arid land, survival is partly dependent on money orders remitted by a relative.\n\nWhy does one crop make little difference?', answer: 'Because it cannot feed a family for long.' },
               { id: 'q2', number: '(ii)', text: 'Why is famine a way of life?', answer: 'Because droughts are frequent in the desert.' },
               { id: 'q3', number: '(iii)', text: 'Why did he have to take the job?', answer: 'To earn money for survival.' },
               { id: 'q4', number: '(iv)', text: 'Identify the analogy.', answer: 'Other families: money orders :: Khetaram: GDS job.' },
@@ -1353,7 +1353,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's5', title: 'Critical Reflection: Extract 2 (Death letters)', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Identify the correct option.', answer: 'B. Sender of the letter.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nThere is one letter delivery he dreads. The envelope with the right corner torn off, which signifies that the missive bears news of death. “Ashubh Samachar cannot be carried into the house,” says Khetaram. So, he stands outside, reads out the letter twice, then tears it to bits. “Bad news must be destroyed,” he mutters philosophically.\n\nIdentify the correct option.', answer: 'B. Sender of the letter.' },
               { id: 'q2', number: '(ii)', text: 'Why did he read twice?', answer: 'To ensure clarity and respect for the family.' },
               { id: 'q3', number: '(iii)', text: 'Identify his philosophy.', answer: 'Bad news must be destroyed; he tore the letter after reading.' },
               { id: 'q4', number: '(iv)', text: 'True or False.', answer: 'False — his action matched his belief.' },
@@ -1383,7 +1383,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's7b', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'Listen to a girl talking about an event. Fill in the blank with the suitable word: The speaker concluded her talk with a _______ (suggestion/request/advice).', answer: 'request (she says, "I request all the students to actively participate...").' },
+              { id: 'q1', number: 'I', text: 'Listen to a girl talking about an event. Fill in the blank with the suitable word: The speaker concluded her talk with a _______ (suggestion/request/advice).\n\n(Transcript for teacher on page 272.)', answer: 'request (she says, "I request all the students to actively participate...").' },
               { id: 'q2', number: 'II', text: 'Listen again and choose the correct option.', answer: "1. Occasion: \u2192 (iii) Indian Postal Day.\n2. India Post is famous for having the most extensive network \u2192 (ii) in the world.\n3. Letter writing is being revived as this art form has been \u2192 (iii) forgotten.\n4. Part of the letter writing carnival \u2192 (i) calligraphy and graphology.\n5. What the postal department will add \u2192 (i) interactive demonstrations." },
             ]
           },
@@ -1436,7 +1436,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "Why has the poet referred to the heart as 'a pilgrim'?", answer: 'Because, like a pilgrim journeying in search of something sacred, the heart travels through life seeking genuine comfort and meaning, which mere words often fail to provide.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nThe heart, a pilgrim upon earth,\nFinds often, when it needs,\nThat words are of as little worth\nAs just so many weeds.\n\nWhy has the poet referred to the heart as \'a pilgrim\'?', answer: 'Because, like a pilgrim journeying in search of something sacred, the heart travels through life seeking genuine comfort and meaning, which mere words often fail to provide.' },
               { id: 'q2', number: '(ii)', text: "When would a heart 'need' words?", answer: 'The heart needs words at times of sorrow, loneliness or distress, when it seeks comfort, reassurance or connection from others.' },
               { id: 'q3', number: '(iii)', text: 'Complete: The words are like weeds because ______.', answer: 'like weeds, they grow easily and in abundance but serve no real purpose or value, offering nothing of true worth to the heart.' },
               { id: 'q4', number: '(iv)', text: "Mention two emotions the heart might be experiencing when it finds words to be of 'little worth'.", answer: 'Disappointment and loneliness — the heart feels let down that words cannot offer the comfort it seeks, deepening its sense of isolation.' },
@@ -1446,7 +1446,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3b', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "How can words 'satisfy the chest'?", answer: 'Words can satisfy the chest (the heart/emotions) when they are sincere and meaningful, genuinely comforting and fulfilling an emotional need.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nIf words could satisfy the chest,\nThe world might hold a feast;\nBut words, when summoned to the test,\nOft satisfy the least!\n\nHow can words \'satisfy the chest\'?', answer: 'Words can satisfy the chest (the heart/emotions) when they are sincere and meaningful, genuinely comforting and fulfilling an emotional need.' },
               { id: 'q2', number: '(ii)', text: "How can words be 'summoned to the test'?", answer: 'Words are \u2018tested\u2019 when we actually rely on them in moments of real need, to see whether they can truly comfort or satisfy us.' },
               { id: 'q3', number: '(iii)', text: "What does 'the world' holding 'a feast' imply?", answer: 'It implies universal celebration and joy — that if mere words could truly satisfy, the whole world would be joyfully content.' },
               { id: 'q4', number: '(iv)', text: 'Complete: The poet mentions that words satisfy the least because ______.', answer: 'they are often empty and insincere, sounding impressive without carrying real emotional substance or truth.' },
@@ -1473,7 +1473,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3e', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'Listen to a conversation between a girl and a boy about a declamation contest. Mark four statements from 1–6 that are true.', answer: 'True: 1 (the girl was excited to participate), 2 (the boy asked, somewhat doubtfully, whether the topic could lead to an engaging talk), 4 (the boy was unaware of the role of body language, asking "Body language? How?").\nFalse: 3 (the girl actually says people WANT to share and relate experiences, not keep them to themselves), 5 (the girl stresses body language has a SIGNIFICANT role, not an insignificant one). The four true statements are 1, 2, 4 and 6 (by elimination, since 3 and 5 directly contradict the dialogue).' },
+              { id: 'q1', number: 'I', text: 'Listen to a conversation between a girl and a boy about a declamation contest. Mark four statements from 1–6 that are true.\n\n(Transcript for teacher on page 273.)', answer: 'True: 1 (the girl was excited to participate), 2 (the boy asked, somewhat doubtfully, whether the topic could lead to an engaging talk), 4 (the boy was unaware of the role of body language, asking "Body language? How?").\nFalse: 3 (the girl actually says people WANT to share and relate experiences, not keep them to themselves), 5 (the girl stresses body language has a SIGNIFICANT role, not an insignificant one). The four true statements are 1, 2, 4 and 6 (by elimination, since 3 and 5 directly contradict the dialogue).' },
             ]
           },
           {
@@ -1527,7 +1527,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's3', title: 'Critical Reflection: Extract 1', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'Identify the analogy.', answer: 'enthusiasm : passion :: belief : conviction' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nIt starts with a passion for a particular interest, then comes the conviction that it is imperative to realise it. Count the cost in years of effort, financial investments and sacrifice. Then if it is still burning in your blood and you are ready to commit yourself to the task, plunge. It could be in any field—sports, science, arts, business, or design. The road may be uphill most of the way and often you are buoyed up only by the knowledge that you are doing what you love best and are doing the right thing. When stamina is running out, the prospect of success will keep you on track.\n\nIdentify the analogy.', answer: 'enthusiasm : passion :: belief : conviction' },
               { id: 'q2', number: '(ii)', text: 'Identify the correct option.', answer: 'B. an early abandonment of the dream' },
               { id: 'q3', number: '(iii)', text: "What does the word 'plunge' mean here?", answer: 'Complete involvement.' },
               { id: 'q4', number: '(iv)', text: 'Why is intrinsic motivation important here?', answer: 'Because doing what you love gives inner satisfaction and keeps you motivated without external rewards.' },
@@ -1537,7 +1537,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection: Extract 2', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: 'What does this reveal about dreams?', answer: 'Dreams are dynamic/evolving.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nFrom my own experience, life itself may change a person’s dreams. These hopes and aspirations are no less than the original dream of younger days. To fulfil them you will need to negotiate a path through a maze of hurdles. The dream will take a much longer time to realise, and the people who are participants in your dreamscape would be many more.\n\nWhat does this reveal about dreams?', answer: 'Dreams are dynamic/evolving.' },
               { id: 'q2', number: '(ii)', text: 'What does this mean?', answer: "It means that even changed dreams are valuable and worth pursuing." },
               { id: 'q3', number: '(iii)', text: 'Identify the phrase.', answer: '"maze of hurdles."' },
               { id: 'q4', number: '(iv)', text: 'Give the reason.', answer: "Because as life changes, more people become part of one's journey." },
@@ -1570,7 +1570,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6b', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: '1', text: 'Vocational courses will begin in the month of _______.', answer: 'April' },
+              { id: 'q1', number: '1', text: 'Vocational courses will begin in the month of _______.\n\n(Transcript for teacher on page 275.)', answer: 'April' },
               { id: 'q2', number: '2', text: 'The objective of the courses is to prepare you with _______ for future studies and jobs.', answer: 'practical skills' },
               { id: 'q3', number: '3', text: 'Offered courses include Graphic Design, _______, Web Application, and Entrepreneurship Skills, etc.', answer: 'Basic Coding' },
               { id: 'q4', number: '4', text: 'Classes will be conducted by _______ at school.', answer: 'trained professionals' },
@@ -1634,7 +1634,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's4', title: 'Critical Reflection', type: 'reading',
             questions: [
-              { id: 'q1', number: '(i)', text: "What does the line, 'There is no crowd to see' suggest about facing challenges?", answer: 'It suggests that facing challenges is a deeply personal journey, undertaken alone rather than for an audience, with the true purpose being self-growth, not external validation.' },
+              { id: 'q1', number: '(i)', text: 'Read this extract:\n\nStep up to the challenge\nThere is no crowd to see,\nIt’s just you and the future\nAnd where you want to be.\n\nWhat does the line, \'There is no crowd to see\' suggest about facing challenges?', answer: 'It suggests that facing challenges is a deeply personal journey, undertaken alone rather than for an audience, with the true purpose being self-growth, not external validation.' },
               { id: 'q2', number: '(ii)', text: "Complete: The line 'It's just you and the future' suggests that ______.", answer: 'ultimately, only you can decide and shape your own path forward, since success depends on individual effort, courage and vision rather than on others.' },
               { id: 'q3', number: '(iii)', text: 'Fill in the blank with the appropriate word/phrase from the extract: Latha will ______ her efforts to improve her vocal performance by practising harder each day.', answer: 'step up (echoing the poem\u2019s opening line, \u2018Step up to the challenge\u2019).' },
               { id: 'q4', number: '(iv)', text: 'Select the most suitable title for the extract.', answer: 'C. A Journey of Growth.' },
@@ -1661,7 +1661,7 @@ export const ENGLISH_CHAPTERS: EnglishChapter[] = [
           {
             id: 's6b', title: 'Listen and Respond', type: 'listening',
             questions: [
-              { id: 'q1', number: 'I', text: 'Listen to a conversation between two friends. Answer in one to three exact words.', answer: '1. How did the boy feel before the play? → nervous.\n2. According to the girl, where does confidence come from? → taking action.\n3. What was the girl finally sure about regarding the boy? → you\'ll shine.' },
+              { id: 'q1', number: 'I', text: 'Listen to a conversation between two friends. Answer in one to three exact words.\n\n(Transcript for teacher on page 275.)', answer: '1. How did the boy feel before the play? → nervous.\n2. According to the girl, where does confidence come from? → taking action.\n3. What was the girl finally sure about regarding the boy? → you\'ll shine.' },
               { id: 'q2', number: 'II', text: 'Listen again and select the four true statements from 1–7.', answer: 'True: 2 (the girl encourages him to trust his preparation), 4 (self-doubt is a normal part of preparing for a big performance), 5 (he doubts his abilities despite having practised), 7 (pushing through nervousness helps him grow and build confidence).\nFalse: 1 (he is not confident, he is nervous throughout), 3 (not stated), 6 (she never suggests avoiding nervousness or performing perfectly).' },
             ]
           },

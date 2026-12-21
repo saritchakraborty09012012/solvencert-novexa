@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'english-extract-passages',
+    date: '2026-12-21',
+    type: 'content',
+    title: 'English: extract passages added',
+    summary: 'All Critical Reflection extract questions now show the passage they ask about, verbatim from the book.',
+    body: 'English (Kaveri): every Critical Reflection extract section was missing the passage it quotes. All 28 extracts now start with “Read this extract:” followed by the exact book text (checked against the rendered book pages). Listen-and-Respond sections point to the book’s transcript page where one exists. Also fixed: Maths I Ch 6 end-of-chapter questions 19 and 26 now appear in numeric order.',
+    href: '/class-9/english/kaveri',
+    hrefLabel: 'Open English',
+  },
+  {
     id: 'maths-p1-audit-fixes',
     date: '2026-12-21',
     type: 'fix',
