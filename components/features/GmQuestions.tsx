@@ -315,19 +315,18 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                   <button onClick={onToggleCoord}
                     className={cn('method-tab method-tab-compact text-xs shrink-0', showCoord ? 'method-tab-active' : 'method-tab-inactive')}><Crosshair size={12}/> Shorter Coordinate Solution</button>
                 )}
-                {/* Save stays available whichever view is shown */}
-                <span className="ml-auto shrink-0 pl-1">
-                  <BookmarkButton
-                    subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
-                    questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
-                    onGuestBlock={onGuestBlock}
-                  />
-                </span>
               </div>
 
               {showKey && (
                 <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40 mb-2">
-                  <p className="font-bold text-amber-600 uppercase tracking-wider mb-1.5">Answer Key</p>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <p className="font-bold text-amber-600 uppercase tracking-wider">Answer Key</p>
+                    <BookmarkButton
+                      subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
+                      questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
+                      onGuestBlock={onGuestBlock}
+                    />
+                  </div>
                   <div className="flex items-start gap-2">
                     <span className="flex-shrink-0 mt-1 rounded-md bg-amber-600/10 dark:bg-amber-400/15 text-amber-600 dark:text-amber-400 font-bold px-2 py-0.5">Ans.</span>
                     <div className="flex-1 min-w-0">
@@ -348,6 +347,11 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                 <div className="p-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] mb-2">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <p className="font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">School Level Solution</p>
+                    <BookmarkButton
+                      subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
+                      questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
+                      onGuestBlock={onGuestBlock}
+                    />
                   </div>
                   {q.md
                     ? /<(?:span|div|svg|br|b|u|table|p|ul|ol|li|h[1-6])\b/i.test(q.md.school)
@@ -388,6 +392,11 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
                 <div className="p-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] mb-2">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <p className="font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Shorter Coordinate Solution</p>
+                    <BookmarkButton
+                      subject="maths" chapterCode={chapter.code} chapterSlug={chapter.slug} chapterTitle={chapter.title}
+                      questionId={`${exercise.id}-${q.id}`} questionNumber={q.number.replace(/\u2605/g, '')} questionText={questionText(q)}
+                      onGuestBlock={onGuestBlock}
+                    />
                   </div>
                   {/<(?:span|div|svg|br|b|u|table|p|ul|ol|li|h[1-6])\b/i.test(q.coordinateMethod)
                     ? <div dangerouslySetInnerHTML={{ __html: q.coordinateMethod }} />
