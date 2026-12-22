@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Heart, Mail } from 'lucide-react'
-import Image from 'next/image'
+import { Heart, Instagram, Mail, Youtube } from 'lucide-react'
 import Link from 'next/link'
 import { SolveNCERTLogo, NovexaLogo } from '@/components/ui/Logo'
 import { FeedbackStars, FeedbackSummary } from '@/components/features/FeedbackWidget'
@@ -53,10 +52,10 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   },
 ]
 
-type Social = { label: string; href: string; faded: boolean; src?: string; icon?: 'mail' };
+type Social = { label: string; href: string; faded: boolean; icon: 'instagram' | 'youtube' | 'mail' };
 const SOCIALS: Social[] = [
-  { src: '/ui3-logos/instagram.svg', label: 'Instagram', href: '#', faded: true },
-  { src: '/ui3-logos/youtube.svg', label: 'YouTube', href: 'https://www.youtube.com/channel/UCREEK1CoNhCx0CvYrnIuCjw', faded: false },
+  { icon: 'instagram', label: 'Instagram', href: '#', faded: true },
+  { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/channel/UCREEK1CoNhCx0CvYrnIuCjw', faded: false },
   { icon: 'mail', label: 'Mail', href: 'mailto:nde.noirdemons@atomicmail.io', faded: false },
 ]
 
@@ -76,10 +75,10 @@ export function SiteFooter() {
               answers. Learn smarter. Score higher. Updated for the 2026 revised syllabus.
             </p>
             <div className="mt-5 flex gap-2">
-              {SOCIALS.map(({ label, href, faded, src, icon }) => {
-                const glyph = icon === 'mail'
-                  ? <Mail size={15} className="text-muted-foreground" />
-                  : <Image src={src || ''} alt="" width={16} height={16} className="size-4 brightness-0 invert" />;
+              {SOCIALS.map(({ label, href, faded, icon }) => {
+                const glyph = icon === 'mail' ? <Mail size={15} className="text-muted-foreground" />
+                  : icon === 'youtube' ? <Youtube size={15} className="text-muted-foreground" />
+                  : <Instagram size={15} className="text-muted-foreground" />;
                 const className = `grid size-8 place-items-center rounded-lg border border-border ${faded ? 'opacity-40 cursor-default' : 'transition-all hover:border-primary/50 hover:opacity-80'}`;
                 return faded ? (
                   <span key={label} aria-label={label} title={label} className={className}>{glyph}</span>
