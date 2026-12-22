@@ -60,6 +60,14 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'it-sst2-kv-figures',
+    date: '2026-12-22',
+    type: 'content',
+    title: 'IT, SST II & Kaushal figures fixed',
+    summary: 'Missing IT figures added, five broken SST Part II tables re-cropped, and the fake Kaushal “stool” replaced with the real one.',
+    body: 'Figures from the site-wide visual audit: IT (Code 402) got 12 figure files for 7 questions (Ch 3, Ch 4, Employability Ch 3); five broken Social Science Part II crops were re-cropped from the book (biome pyramid, LET’S EXPLORE table, e-governance chart, budget table, tax slabs); Kaushal Vikas got 6 missing figures (Figs. 7.8–9.8) and its “stool” figure is now the actual Figure 5.10 3D stool instead of a copy of the house plan.',
+  },
+  {
     id: 'arts-sst-figures-added',
     date: '2026-12-21',
     type: 'content',
