@@ -24,9 +24,9 @@ export default function Footer() {
               <span aria-label="Instagram" title="Instagram" className="w-7 h-7 rounded-lg bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-muted)] opacity-40 cursor-default border border-[var(--border-subtle)]">
                 <Instagram size={13} />
               </span>
-              <span aria-label="YouTube" title="YouTube" className="w-7 h-7 rounded-lg bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-muted)] opacity-40 cursor-default border border-[var(--border-subtle)]">
+              <a href="https://www.youtube.com/channel/UCREEK1CoNhCx0CvYrnIuCjw" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" className="w-7 h-7 rounded-lg bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-3)] hover:-translate-y-0.5 transition-all border border-[var(--border-subtle)]">
                 <Youtube size={13} />
-              </span>
+              </a>
               <a href="mailto:nde.noirdemons@atomicmail.io" aria-label="Mail" title="Mail" className="w-7 h-7 rounded-lg bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-3)] hover:-translate-y-0.5 transition-all border border-[var(--border-subtle)]">
                 <Mail size={13} />
               </a>

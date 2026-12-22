@@ -56,7 +56,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
 type Social = { label: string; href: string; faded: boolean; src?: string; icon?: 'mail' };
 const SOCIALS: Social[] = [
   { src: '/ui3-logos/instagram.svg', label: 'Instagram', href: '#', faded: true },
-  { src: '/ui3-logos/youtube.svg', label: 'YouTube', href: '#', faded: true },
+  { src: '/ui3-logos/youtube.svg', label: 'YouTube', href: 'https://www.youtube.com/channel/UCREEK1CoNhCx0CvYrnIuCjw', faded: false },
   { icon: 'mail', label: 'Mail', href: 'mailto:nde.noirdemons@atomicmail.io', faded: false },
 ]
 
@@ -84,7 +84,7 @@ export function SiteFooter() {
                 return faded ? (
                   <span key={label} aria-label={label} title={label} className={className}>{glyph}</span>
                 ) : (
-                  <a key={label} href={href} aria-label={label} title={label} className={className}>{glyph}</a>
+                  <a key={label} href={href} aria-label={label} title={label} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined} className={className}>{glyph}</a>
                 );
               })}
             </div>
