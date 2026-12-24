@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'maths-p1-ch4-figures',
+    date: '2026-12-22',
+    type: 'fix',
+    title: 'Maths I Ch4: Fig. 4.4 & 4.6 added',
+    summary: 'Think & Reflect Q4Q5 in Ch4 now show the book figures they ask you to label and observe.',
+    body: 'Maths Part I, Chapter 4 (Exploring Algebraic Identities), Think and Reflect Q4 and Q5 referred to Fig. 4.4 and Fig. 4.6, which were missing. Both are now shown as clean crops from the textbook (the (a+b+c)² area model and the algebra-tile rows).',
+    href: '/class-9/maths/ganita-manjari/0904ch04/exploring-algebraic-identities/ex4.reflect',
+    hrefLabel: 'Open Chapter 4',
+  },
+  {
     id: 'it-sst2-kv-figures',
     date: '2026-12-22',
     type: 'content',
