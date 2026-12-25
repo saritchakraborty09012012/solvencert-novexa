@@ -22,7 +22,7 @@ export const IRAVATI_CHAPTERS: Chapter[] = [
           { id:'q2e', number:'२ (ङ)', isHard:false, text:'अहं कां सृजामि?', answer:{ answerKey:'कीर्तिसत्कथाम्।', schoolMethod:'कीर्तिसत्कथाम्।' } },
           { id:'q3a', number:'३ (क)', isHard:false, text:'प्रश्नानाम् उत्तराणि पूर्णवाक्येन लिखत — त्वं नित्यं कां नमसि?', answer:{ answerKey:'अहं नित्यं मातरम् (तथा गुरुं) नमामि।', schoolMethod:'अहं नित्यं मातरम् (तथा गुरुं) नमामि।' } },
           { id:'q3b', number:'३ (ख)', isHard:false, text:'त्वं स्वयं किं किं करोषि?', answer:{ answerKey:'अहं स्वयं सर्वदा हितं करोमि।', schoolMethod:'अहं स्वयं सर्वदा हितं करोमि।' } },
-          { id:'q3c', number:'३ (ग)', isHard:false, text:'त्वं कस्याः व्यथां हरसि?', answer:{ answerKey:'अहं मातृभूः व्यथां हरामि।', schoolMethod:'अहं मातृभूः व्यथां हरामि।' } },
+          { id:'q3c', number:'३ (ग)', isHard:false, text:'त्वं कस्याः व्यथां हरसि?', answer:{ answerKey:'अहं मातृभू-व्यथां हरामि।', schoolMethod:'अहं मातृभू-व्यथां हरामि।' } },
           { id:'q3d', number:'३ (घ)', isHard:false, text:'त्वं किं धरसि?', answer:{ answerKey:'अहं साधुताव्रतं दधामि।', schoolMethod:'अहं साधुताव्रतं दधामि।' } },
           { id:'q3e', number:'३ (ङ)', isHard:false, text:'त्वं कां सृजसि?', answer:{ answerKey:'अहं कीर्तिसत्कथां सृजामि।', schoolMethod:'अहं कीर्तिसत्कथां सृजामि।' } },
         ]

@@ -60,6 +60,15 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'iravati-q3c-grammar',
+    date: '2026-12-25',
+    type: 'fix',
+    title: 'Iravati Ch1, Exercise 1, Q3(c)',
+    summary: 'Exercise 1 Q3(c) answer corrected to match the verse form.',
+    href: '/class-9/sanskrit/iravati/0904ir01/aham-namami/s1',
+    hrefLabel: 'Open Iravati Ch1',
+  },
+  {
     id: 'sanskrit-sharda-audit-fixes',
     date: '2026-12-25',
     type: 'fix',
