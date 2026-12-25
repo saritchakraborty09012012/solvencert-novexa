@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'sanskrit-sharda-audit-fixes',
+    date: '2026-12-25',
+    type: 'fix',
+    title: 'Sanskrit Sharda: 115 fixes + figures',
+    summary: 'Four missing exercises restored, wrong answers corrected (incl. all of Ch9 Q10), underlines restored, park/grid/robot/varṇamālā figures shown.',
+    body: 'Sanskrit Sharda (Class 9) was checked page by page against the textbook: 100 answers/texts corrected - most importantly Ch9 Q10 (all six voice conversions were missing), Ch8 Q1 (scrambled stems), Ch3 speaker attributions, and dozens of spelling/case fixes. Four entirely missing exercises were restored (Ch7 Q3, Ch8 Q6-Q7, Ch11 Q3), missing sentences in Ch5/Ch7/Ch9 prompts were put back, and रेखाङ्कित/स्थूलाक्षर underlines are rendered again. Five book figures were added: the Ch4 park picture with word box, the Ch5 9×9 word grid and robot-lab picture, and the Ch11 varṇamālā and sthāna-karaṇa charts.',
+    href: '/class-9/sanskrit/sharda',
+    hrefLabel: 'Open Sanskrit',
+  },
+  {
     id: 'maths-p1-ch4-figures',
     date: '2026-12-22',
     type: 'fix',

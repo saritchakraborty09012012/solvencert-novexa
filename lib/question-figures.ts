@@ -1,5 +1,10 @@
 // Book figures for question prompts — keyed by chapter code : section : question id
 export const QUESTION_FIGURES: Record<string, string | string[]> = {
+  '0904sk04:s1:q4': '/figs/sharda_0904sk04_q4_park.png',
+  '0904sk05:s1:q4': '/figs/sharda_0904sk05_q4_grid.png',
+  '0904sk05:s1:q6': '/figs/sharda_0904sk05_q6_robot.png',
+  '0904sk11:s1:q6a': '/figs/sharda_0904sk11_varnamala.png',
+  '0904sk11:s1:q1a': '/figs/sharda_0904sk11_sthanakarana.png',
   '0907kv07:s1:q1': '/figs/kaushal_0907kv07_s1q1_fig7-10.png',
   '0907kv07:s2:q1': '/figs/kaushal_0907kv07_s2q1_fig7-12.png',
   '0907kv07:s4:q6': '/figs/kaushal_0907kv07_s4q6_fig7-8.png',
