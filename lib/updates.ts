@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'advanced-maths-science-audit-fixes',
+    date: '2026-12-27',
+    type: 'fix',
+    title: 'Advanced Maths & Science: errors fixed',
+    summary: 'Ex 2.2(1e), 3.3 Q1, 4.2 Q3 in Advanced Maths and the gravitation/torque/A–R keys in Advanced Science corrected; missing Ex 3.4 Q3–Q5 graphs added.',
+    body: 'Advanced Mathematics (Optional) and Advanced Science (Optional) were audited against their textbooks. In Advanced Maths: corrected Ex 1.1 Q2 rational/irrational lists, Ex 1.2(1vii) to 2ⁿ, Ex 1.3 set operands, Ex 2.2(1e) to log₃9 = 2, Ex 2.3 Q8 repeating base 43/30, Ex 3.3 Q1 function classification, Ex 4.2 Q3 to √(ac−bd) = 5, Ex 4.4 steps/answer, and added the missing Ex 3.4 Q3–Q5 graph questions. In Advanced Science: fixed the reversed gravitation reasoning (Ex 3.3 Q1), swapped torque directions (Ex 3.5 Q5), corrected the assertion–reason letter (Ch7 Q17), and gave data-based growth phases (Ch10 Ex 10.4 Q2, Ex 10.6 Q6).',
+    href: '/class-9/advanced-science/science-advanced',
+    hrefLabel: 'Open Advanced Science',
+  },
+  {
     id: 'iravati-ch1-10-audit-fixes',
     date: '2026-12-27',
     type: 'fix',

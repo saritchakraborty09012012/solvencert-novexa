@@ -91,10 +91,10 @@ Compare each element of $A$ with the number system definitions.
 **(a) Natural numbers** — none of the elements is a natural number (the set contains no positive counting number).  
 **(b) Whole numbers** — $0$ is the only whole number.  
 **(c) Integers** — $-5$ and $0$.  
-**(d) Rational numbers** — $-5$, $-\\frac{3}{2}$, $-\\frac{1}{5}$, $0$, $13.4$, $\\frac{1}{3}$ (all can be written as a ratio of integers). $\\sqrt{2}$, $\\pi$, $\\sqrt{19}$ are irrational.  
+**(d) Rational numbers** — $-5$, $-\\frac{1}{2}$, $0$, $\\frac{2}{5}$, $13.4$, $\\frac{1}{3}$, $\\frac{19}{2}$ (all can be written as a ratio of integers). $-\\sqrt{3}$ and $\\pi$ are irrational.  
 **(e) Real numbers** — all elements of $A$ are real numbers, so $A$ itself.
 
-**Answer:** $\\boxed{\\text{(a) None, (b) }\\{0\\}\\text{, (c) }\\{-5, 0\\}\\text{, (d) }\\{-5, -\\frac{3}{2}, -\\frac{1}{5}, 0, 13.4, \\frac{1}{3}\\}\\text{, (e) }A\\text{ itself}}$.`,
+**Answer:** $\\boxed{\\text{(a) None, (b) }\\{0\\}\\text{, (c) }\\{-5, 0\\}\\text{, (d) }\\{-5, -\\frac{1}{2}, 0, \\frac{2}{5}, 13.4, \\frac{1}{3}, \\frac{19}{2}\\}\\text{, (e) }A\\text{ itself}}$.`,
             }
           },
           {
@@ -242,8 +242,8 @@ Two sets are equal if they contain exactly the same elements.
         questions: [
           {
             id: 'q1', number: '1', isHard: false,
-            text: 'Fill in the blanks with the symbols $\\subset$ or $\\not\\subset$: (i) $\\{2, 3, 4\\} \\_\\_ \\{1, 2, 3, 4, 5\\}$ (ii) $\\{x \\mid x \\text{ triangles in a plane}\\} \\_\\_ \\{x \\mid x \\text{ polygons in a plane}\\}$ (iii) $\\{x : x \\text{ is an integer}\\} \\_\\_ \\{x : x \\text{ is a multiple of } 4\\}$ (iv) $\\varnothing \\_\\_ \\{\\varnothing\\}$ (v) $\\{x \\mid x = \\frac{m-1}{m},\\ m \\text{ non-zero integer}\\} \\_\\_ \\{x \\mid x \\text{ is a rational number}\\}$ (vi) $\\{x \\mid x = n^2\\} \\_\\_ \\{x \\mid x = n^3\\}$ (vii) $\\{x \\mid x \\in \\mathbb{R}\\} \\_\\_ \\{x \\mid x = 2n\\}$.',
-            parts: ['$\\{2, 3, 4\\} \\_\\_ \\{1, 2, 3, 4, 5\\}$', '$\\{x \\mid x \\text{ triangles}\\} \\_\\_ \\{x \\mid x \\text{ polygons}\\}$', '$\\{x : x \\text{ integer}\\} \\_\\_ \\{x : x \\text{ multiple of } 4\\}$', '$\\varnothing \\_\\_ \\{\\varnothing\\}$', '$\\{x \\mid x = \\frac{m-1}{m}\\} \\_\\_ \\{x \\mid x \\text{ rational}\\}$', '$\\{x \\mid x = n^2\\} \\_\\_ \\{x \\mid x = n^3\\}$', '$\\{x \\mid x \\in \\mathbb{R}\\} \\_\\_ \\{x \\mid x = 2n\\}$'],
+            text: 'Fill in the blanks with the symbols $\\subset$ or $\\not\\subset$: (i) $\\{2, 3, 4\\} \\_\\_ \\{1, 2, 3, 4, 5\\}$ (ii) $\\{x \\mid x \\text{ triangles in a plane}\\} \\_\\_ \\{x \\mid x \\text{ polygons in a plane}\\}$ (iii) $\\{x : x \\text{ is an integer}\\} \\_\\_ \\{x : x \\text{ is a multiple of } 4\\}$ (iv) $\\varnothing \\_\\_ \\{\\varnothing\\}$ (v) $\\{x \\mid x = \\frac{m-1}{m},\\ m \\text{ non-zero integer}\\} \\_\\_ \\{x \\mid x \\text{ is a rational number}\\}$ (vi) $\\{x \\mid x = n^2, n \\in \\mathbb{N}\\} \\_\\_ \\{x \\mid x = n^3, n \\in \\mathbb{N}\\}$ (vii) $\\{x \\mid x \\in \\mathbb{R}\\} \\_\\_ \\{x \\mid x = 2^n, n \\in \\mathbb{N}\\}$.',
+            parts: ['$\\{2, 3, 4\\} \\_\\_ \\{1, 2, 3, 4, 5\\}$', '$\\{x \\mid x \\text{ triangles}\\} \\_\\_ \\{x \\mid x \\text{ polygons}\\}$', '$\\{x : x \\text{ integer}\\} \\_\\_ \\{x : x \\text{ multiple of } 4\\}$', '$\\varnothing \\_\\_ \\{\\varnothing\\}$', '$\\{x \\mid x = \\frac{m-1}{m}\\} \\_\\_ \\{x \\mid x \\text{ rational}\\}$', '$\\{x \\mid x = n^2, n \\in \\mathbb{N}\\} \\_\\_ \\{x \\mid x = n^3, n \\in \\mathbb{N}\\}$', '$\\{x \\mid x \\in \\mathbb{R}\\} \\_\\_ \\{x \\mid x = 2^n, n \\in \\mathbb{N}\\}$'],
             answer: {
               answerKey: '$\\boxed{\\text{(i) }\\subset\\text{, (ii) }\\subset\\text{, (iii) }\\not\\subset\\text{, (iv) }\\subset\\text{, (v) }\\subset\\text{, (vi) }\\not\\subset\\text{, (vii) }\\not\\subset}$',
               schoolMethod: `**Solution:**
@@ -346,10 +346,10 @@ $$n[P(A)] = 2^{100}$$
         questions: [
           {
             id: 'q1', number: '1', isHard: false,
-            text: 'Find $A \\cup B$: (i) $A = \\{1, 2, 3, 7\\}$, $B = \\{2, 7, 9\\}$ (ii) $A = \\{a, b, d, e\\}$, $B = \\{a, e, i, o, u\\}$ (iii) $A = \\{x : x \\in \\mathbb{N}, x > 5\\}$, $B = \\{x : x \\in \\mathbb{N}, x < 5\\}$ (iv) $A = \\varnothing$, $B = \\{2, 2, -1, 0\\}$.',
-            parts: ['$A = \\{1, 2, 3, 7\\}$, $B = \\{2, 7, 9\\}$', '$A = \\{a, b, d, e\\}$, $B = \\{a, e, i, o, u\\}$', '$A = \\{x : x \\in \\mathbb{N}, x > 5\\}$, $B = \\{x : x \\in \\mathbb{N}, x < 5\\}$', '$A = \\varnothing$, $B = \\{2, 2, -1, 0\\}$'],
+            text: 'Find $A \\cup B$: (i) $A = \\{1, 2, 3, 7\\}$, $B = \\{2, 7, 9\\}$ (ii) $A = \\{a, b, d, e\\}$, $B = \\{a, e, i, o, u\\}$ (iii) $A = \\{x : x \\in \\mathbb{N}, x > 5\\}$, $B = \\{x : x \\in \\mathbb{N}, x < 5\\}$ (iv) $A = \\varnothing$, $B = \\{2, \\sqrt{2}, -1, 0\\}$.',
+            parts: ['$A = \\{1, 2, 3, 7\\}$, $B = \\{2, 7, 9\\}$', '$A = \\{a, b, d, e\\}$, $B = \\{a, e, i, o, u\\}$', '$A = \\{x : x \\in \\mathbb{N}, x > 5\\}$, $B = \\{x : x \\in \\mathbb{N}, x < 5\\}$', '$A = \\varnothing$, $B = \\{2, \\sqrt{2}, -1, 0\\}$'],
             answer: {
-              answerKey: '$\\boxed{\\text{(i) }\\{1, 2, 3, 7, 9\\}\\text{, (ii) }\\{a, b, d, e, i, o, u\\}\\text{, (iii) }\\mathbb{N} - \\{5\\}\\text{, (iv) }\\{2, 2, -1, 0\\}}$',
+              answerKey: '$\\boxed{\\text{(i) }\\{1, 2, 3, 7, 9\\}\\text{, (ii) }\\{a, b, d, e, i, o, u\\}\\text{, (iii) }\\mathbb{N} - \\{5\\}\\text{, (iv) }\\{2, \\sqrt{2}, -1, 0\\}}$',
               schoolMethod: `**Solution:**
 
 Union collects all elements from both sets.
@@ -359,15 +359,15 @@ Union collects all elements from both sets.
 **(iii)** $A$ has naturals greater than 5, $B$ has naturals less than 5:
 $$A \\cup B = \\mathbb{N} - \\{5\\}$$
 **(iv)** Union with empty set leaves $B$ unchanged:
-$$A \\cup B = \\{2, 2, -1, 0\\}$$
+$$A \\cup B = \\{2, \\sqrt{2}, -1, 0\\}$$
 
-**Answer:** $\\boxed{\\text{(i) }\\{1, 2, 3, 7, 9\\}\\text{, (ii) }\\{a, b, d, e, i, o, u\\}\\text{, (iii) }\\mathbb{N} - \\{5\\}\\text{, (iv) }\\{2, 2, -1, 0\\}}$.`,
+**Answer:** $\\boxed{\\text{(i) }\\{1, 2, 3, 7, 9\\}\\text{, (ii) }\\{a, b, d, e, i, o, u\\}\\text{, (iii) }\\mathbb{N} - \\{5\\}\\text{, (iv) }\\{2, \\sqrt{2}, -1, 0\\}}$.`,
             }
           },
           {
             id: 'q2', number: '2', isHard: false,
-            text: 'Evaluate each of the following: (i) $\\{1, 2\\} \\cap \\{1, 2, 5\\}$ (ii) $\\{1, 3, 5, 7, 9\\} \\cap \\{2, 4, 6, 8\\} \\cap \\{a, t\\}$ (iii) $\\{g, o, a, t\\} \\cap \\{c, a, t\\}$ (iv) $\\{x : x \\text{ is an integer}\\} \\cap \\{x : x \\text{ is a negative integer}\\}$.',
-            parts: ['$\\{1, 2\\} \\cap \\{1, 2, 5\\}$', '$\\{1, 3, 5, 7, 9\\} \\cap \\{2, 4, 6, 8\\} \\cap \\{a, t\\}$', '$\\{g, o, a, t\\} \\cap \\{c, a, t\\}$', '$\\{x : x \\text{ integer}\\} \\cap \\{x : x \\text{ negative integer}\\}$'],
+            text: 'Evaluate each of the following: (i) $\\{1, 2\\} \\cap \\{1, 2, 5\\}$ (ii) $\\{1, 3, 5, 7, 9\\} \\cap \\{2, 4, 6, 8\\}$ (iii) $\\{g, o, a, t\\} \\cap \\{c, a, t\\}$ (iv) $\\{x : x \\text{ is an integer}\\} \\cap \\{x : x \\text{ is a negative integer}\\}$.',
+            parts: ['$\\{1, 2\\} \\cap \\{1, 2, 5\\}$', '$\\{1, 3, 5, 7, 9\\} \\cap \\{2, 4, 6, 8\\}$', '$\\{g, o, a, t\\} \\cap \\{c, a, t\\}$', '$\\{x : x \\text{ integer}\\} \\cap \\{x : x \\text{ negative integer}\\}$'],
             answer: {
               answerKey: '$\\boxed{\\text{(i) }\\{1, 2\\}\\text{, (ii) }\\varnothing\\text{, (iii) }\\{a, t\\}\\text{, (iv) }\\{x : x \\text{ is a negative integer}\\}}$',
               schoolMethod: `**Solution:**
@@ -385,14 +385,14 @@ $$\\{x : x \\text{ is a negative integer}\\}$$
           },
           {
             id: 'q3', number: '3', isHard: false,
-            text: 'Which of the following sets are disjoint? (i) $\\{x : \\text{multiple of } 2\\}$ and $\\{x : \\text{multiple of } 3\\}$ (ii) $\\{e, \\pi, \\sqrt{2}, 0\\}$ and $\\{e^2, \\sqrt{\\pi}, 3, 1\\}$ (iii) $\\{x : x \\text{ real number}\\}$ and $\\{x : x \\text{ irrational number}\\}$.',
-            parts: ['$\\{x : \\text{multiple of } 2\\}$ and $\\{x : \\text{multiple of } 3\\}$', '$\\{e, \\pi, \\sqrt{2}, 0\\}$ and $\\{e^2, \\sqrt{\\pi}, 3, 1\\}$', '$\\{x : x \\text{ real}\\}$ and $\\{x : x \\text{ irrational}\\}$'],
+            text: 'Which of the following sets are disjoint? (i) $\\{x : \\text{multiple of } 2\\}$ and $\\{x : \\text{multiple of } 3\\}$ (ii) $\\{e, \\pi, \\sqrt{2}, 0\\}$ and $\\{e^2, \\frac{\\pi}{2}, \\sqrt{3}, 1\\}$ (iii) $\\{x : x \\text{ real number}\\}$ and $\\{x : x \\text{ irrational number}\\}$.',
+            parts: ['$\\{x : \\text{multiple of } 2\\}$ and $\\{x : \\text{multiple of } 3\\}$', '$\\{e, \\pi, \\sqrt{2}, 0\\}$ and $\\{e^2, \\frac{\\pi}{2}, \\sqrt{3}, 1\\}$', '$\\{x : x \\text{ real}\\}$ and $\\{x : x \\text{ irrational}\\}$'],
             answer: {
               answerKey: '$\\boxed{\\text{(i) Not disjoint, (ii) Disjoint, (iii) Not disjoint}}$',
               schoolMethod: `**Solution:**
 
 **(i)** Multiples of 2 and multiples of 3 both contain 6. **Not disjoint.**  
-**(ii)** $\\{e, \\pi, \\sqrt{2}, 0\\}$ and $\\{e^2, \\sqrt{\\pi}, 3, 1\\}$ share no common element. **Disjoint.**  
+**(ii)** $\\{e, \\pi, \\sqrt{2}, 0\\}$ and $\\{e^2, \\frac{\\pi}{2}, \\sqrt{3}, 1\\}$ share no common element. **Disjoint.**  
 **(iii)** Every irrational number is real, so they overlap. **Not disjoint.**
 
 **Answer:** $\\boxed{\\text{(i) Not disjoint, (ii) Disjoint, (iii) Not disjoint}}$.`,
@@ -599,9 +599,9 @@ If $\\log_a c = b$ then $a^b = c$.
           {
             id: 'q1', number: '1', isHard: false,
             text: 'Express the following as a single logarithm: (a) $\\log 2 + 2 \\log 7$ (b) $\\log_3 8 + \\log_3 5 - \\log_3 4$ (c) $\\log 5 + 2 \\log 3 - \\log 15$ (d) $2 + 2 \\log_5 3$ (e) $3 - \\frac{1}{2}\\log_3 9$ (f) $1 + 2 \\log_4 3 - 3 \\log_4 4$.',
-            parts: ['$\\log 2 + 2 \\log 7$', '$\\log_3 8 + \\log_3 5 - \\log_3 4$', '$\\log 5 + 2 \\log 3 - \\log 15$', '$2 + 2 \\log_5 3$', '$3 - 2 \\log_3 9$', '$1 + 2 \\log_4 3 - 3 \\log_4 4$'],
+            parts: ['$\\log 2 + 2 \\log 7$', '$\\log_3 8 + \\log_3 5 - \\log_3 4$', '$\\log 5 + 2 \\log 3 - \\log 15$', '$2 + 2 \\log_5 3$', '$3 - \\frac{1}{2}\\log_3 9$', '$1 + 2 \\log_4 3 - 3 \\log_4 4$'],
             answer: {
-              answerKey: '$\\boxed{\\text{(a) }\\log 98\\text{, (b) }\\log_3 10\\text{, (c) }\\log 3\\text{, (d) }\\log_5 225\\text{, (e) }\\log_3 \\frac{1}{3} = -1\\text{, (f) }\\log_4 \\frac{9}{16}}$',
+              answerKey: '$\\boxed{\\text{(a) }\\log 98\\text{, (b) }\\log_3 10\\text{, (c) }\\log 3\\text{, (d) }\\log_5 225\\text{, (e) }\\log_3 9 = 2\\text{, (f) }\\log_4 \\frac{9}{16}}$',
               schoolMethod: `**Solution:**
 
 Use: $\\log m + \\log n = \\log mn$, $\\log m - \\log n = \\log \\frac{m}{n}$, $k \\log m = \\log m^k$.
@@ -618,7 +618,7 @@ Use: $\\log m + \\log n = \\log mn$, $\\log m - \\log n = \\log \\frac{m}{n}$, $
 
 **(f)** $1 + 2 \\log_4 3 - 3 \\log_4 4 = \\log_4 4 + \\log_4 9 - \\log_4 64 = \\log_4 \\frac{4 \\times 9}{64} = \\log_4 \\frac{9}{16}$
 
-**Answer:** $\\boxed{\\text{(a) }\\log 98\\text{, (b) }\\log_3 10\\text{, (c) }\\log 3\\text{, (d) }\\log_5 225\\text{, (e) }\\log_3 \\frac{1}{3} = -1\\text{, (f) }\\log_4 \\frac{9}{16}}$.`,
+**Answer:** $\\boxed{\\text{(a) }\\log 98\\text{, (b) }\\log_3 10\\text{, (c) }\\log 3\\text{, (d) }\\log_5 225\\text{, (e) }\\log_3 9 = 2\\text{, (f) }\\log_4 \\frac{9}{16}}$.`,
             }
           },
           {
@@ -808,12 +808,12 @@ So the sum lies strictly between 3 and 4 (numerically about 3.10).
           },
           {
             id: 'q8', number: '8', isHard: true,
-            text: 'Evaluate the value of $(x + 5y)$, where $x = \\log_{1.43}\\left(\\frac{43}{30}\\right)$ and $y = \\left(\\frac{1}{2}\\right)^{\\log_2 5}$.',
+            text: 'Evaluate the value of $(x + 5y)$, where $x = \\log_{1.\overline{43}}\\left(\\frac{43}{30}\\right)$ and $y = \\left(\\frac{1}{2}\\right)^{\\log_2 5}$.',
             answer: {
               answerKey: '$\\boxed{x + 5y = 2}$',
               schoolMethod: `**Solution:**
 
-$$x = \\log_{1.43} \\left(\\frac{43}{30}\\right) = 1$$
+$$x = \\log_{1.\overline{43}} \\left(\\frac{43}{30}\\right) = 1$$
 
 $$y = \\left(\\frac{1}{2}\\right)^{\\log_2 5} = 5^{-1} = \\frac{1}{5}$$
 
@@ -1014,7 +1014,7 @@ $$B \\times B = \\{(x,x),(x,y),(y,x),(y,y)\\}$$
           },
           {
             id: 'q5', number: '5', isHard: false,
-            text: 'Given $A = \\{1, 2, 3\\}$ and $B = \\{2, 3, 7\\}$, find $A \\times B$, $B \\times A$ and $(A \\times B) \\cap (B \\times A)$.',
+            text: 'Given $A = \\{1, 2, 3\\}$ and $B = \\{2, 3, 7\\}$, find $(A \\times B) \\cap (B \\times A)$.',
             answer: {
               answerKey: '$\\boxed{(A \\times B) \\cap (B \\times A) = \\{(2,2),(2,3),(3,2),(3,3)\\}}$',
               schoolMethod: `**Solution:**
@@ -1116,7 +1116,7 @@ Range $= \\{4, 9, 25, 49\\}$.
             id: 'q5', number: '5', isHard: true,
             text: 'Given $A = \\{p, q, r, s\\}$ and $B = \\{1, 2\\}$, how many relations can be formed from $A$ to $B$? Give four examples.',
             answer: {
-              answerKey: '$\\boxed{2^8 = 256\\text{ relations}}$',
+              answerKey: '$\\boxed{2^8 = 256\\text{ relations; e.g. } R_1=\\{(p,1)\\}, R_2=\\{(p,1),(q,2)\\}, R_3=\\{(r,2),(s,1)\\}, R_4=A\\times B$',
               schoolMethod: `**Solution:**
 
 $$n(A \\times B) = 4 \\times 2 = 8$$
@@ -1152,17 +1152,17 @@ Domain $= \\{1, 2, 3, 4, 5\\}$, Range $= \\{1, 2, 3, 4, 5\\}$.
           {
             id: 'q1', number: '1', isHard: true,
             text: 'Which of the following relations are functions. Justify your answer.',
-            parts: ['Unique image for every element', 'One element has two images', 'One element has two images', 'One element has two images'],
+            parts: ['(a) $2\\to0, -1\\to-1, -2\\to0, 3\\to1$', '(b) $-1$ has no image', '(c) every element has exactly one image', '(d) $5\\to7, 5\\to5, 5\\to2$'],
             answer: {
-            answerKey: '$\\boxed{\\text{(a) is not a function, (b) is not a function, (c) is a function, (d) is not a function}}$',
+            answerKey: '$\\boxed{\\text{(a) is a function, (b) is not a function, (c) is a function, (d) is not a function}}$',
               schoolMethod: `**Solution:**
 
-- **(a)** Not a function: one element of the domain has two images.
-- **(b)** Not a function: one element of the domain has no image.
+- **(a)** Function: $2\to0$, $-1\to-1$, $-2\to0$, $3\to1$ — every element has exactly one image.
+- **(b)** Not a function: $-1$ has no image.
 - **(c)** Function: every element of the domain has exactly one image.
-- **(d)** Not a function: one element of the domain has multiple images.
+- **(d)** Not a function: $5$ has three images, $7, 5$ and $2$.
 
-**Answer:** (a) not a function; (b) not a function; (c) a function; (d) not a function.`,
+**Answer:** (a) a function; (b) not a function; (c) a function; (d) not a function.`,
             }
           },
           {
@@ -1205,7 +1205,7 @@ Domain $= \\{1, 2, 3, 4, 5\\}$, Range $= \\{1, 2, 3, 4, 5\\}$.
           },
           {
             id: 'q2', number: '2', isHard: true,
-            text: 'For each relation, find the domain and range: (a) $R = \\{(x, y) : xy = 8, x, y \\in \\mathbb{Z}\\}$ (b) $R = \\{(x, y) : x = |y|, x \\in \\mathbb{Z}, 0 \\leq x \\leq 5\\}$ (c) $R = \\{(x, y) : y = -\\sqrt{x}, x \\in (0, \\infty)\\}$.',
+            text: 'For each relation, find the domain and range and draw a rough sketch: (a) $R = \\{(x, y) : xy = 8, x, y \\in \\mathbb{Z}\\}$ (b) $R = \\{(x, y) : x = |y|, x \\in \\mathbb{Z}, 0 \\leq x \\leq 5\\}$ (c) $R = \\{(x, y) : y = -\\sqrt{x}, x \\in (0, \\infty)\\}$.',
             parts: ['$xy = 8, x, y \\in \\mathbb{Z}$', '$x = |y|, x \\in \\mathbb{Z}, 0 \\leq x \\leq 5$', '$y = -\\sqrt{x}, x \\in (0, \\infty)$'],
             answer: {
               answerKey: '$\\boxed{\\text{(a) Domain }= \\{\\pm1, \\pm2, \\pm4, \\pm8\\}\\text{ = Range; (b) Domain }= \\{0,1,2,3,4,5\\}\\text{, Range }= \\{-5,-4,\\dots,4,5\\}\\text{; (c) Domain }= (0, \\infty)\\text{, Range }= (-\\infty, 0)}$',
@@ -1220,6 +1220,52 @@ Domain $= \\{0,1,2,3,4,5\\}$, Range $= \\{-5,-4,\\dots,0,\\dots,4,5\\}$.
 **(c)** $y = -\\sqrt{x}$. Domain $= (0, \\infty)$, Range $= (-\\infty, 0)$.
 
 **Answer:** $\\boxed{\\text{(a) Domain }= \\{\\pm1, \\pm2, \\pm4, \\pm8\\}\\text{ = Range; (b) Domain }= \\{0,1,2,3,4,5\\}\\text{, Range }= \\{-5,-4,\\dots,4,5\\}\\text{; (c) Domain }= (0, \\infty)\\text{, Range }= (-\\infty, 0)}$.`,
+            }
+          },
+          {
+            id: 'q3', number: '3', isHard: false,
+            text: 'Draw the graphs of $y = |x|$, $y = |x| - 1$ and $y = |x| + 1$ on the same axes, and describe the shifts.',
+            answer: {
+              answerKey: '$\\boxed{\\text{$y=|x|-1$ is $y=|x|$ shifted down by 1; $y=|x|+1$ is $y=|x|$ shifted up by 1}}$',
+              schoolMethod: `**Solution:**
+
+$y = |x|$ is the V-shaped graph with vertex at $(0,0)$.
+
+Subtracting 1 moves every point down by 1, so $y = |x| - 1$ has vertex $(0,-1)$.
+Adding 1 moves every point up by 1, so $y = |x| + 1$ has vertex $(0,1)$.
+The shape and opening of the V do not change.
+
+**Answer:** $\\boxed{\\text{$y=|x|-1$ is $y=|x|$ shifted down by 1; $y=|x|+1$ is $y=|x|$ shifted up by 1}}$.`,
+            }
+          },
+          {
+            id: 'q4', number: '4', isHard: false,
+            text: 'Draw the graphs of $y = x^2$, $y = (x-1)^2$ and $y = (x+2)^2$. State the domain and range of each.',
+            answer: {
+              answerKey: '$\\boxed{\\text{Domain } = \\mathbb{R}\\text{, Range } = [0,\\infty)\\text{ for all three}}$',
+              schoolMethod: `**Solution:**
+
+$y = x^2$ is the parabola with vertex $(0,0)$.
+$y = (x-1)^2$ shifts it right by 1 (vertex $(1,0)$). $y = (x+2)^2$ shifts it left by 2 (vertex $(-2,0)$).
+
+For all three: Domain $= \\mathbb{R}$, Range $= [0, \\infty)$.
+
+**Answer:** $\\boxed{\\text{Domain } = \\mathbb{R}\\text{, Range } = [0,\\infty)\\text{ for all three}}$.`,
+            }
+          },
+          {
+            id: 'q5', number: '5', isHard: true,
+            text: 'Find the domain and range of: (a) $y = \\frac{1}{x^2}$ (b) $y = 2 - |x|$ (c) $y = (x-1)^3$ (d) $y = \\sqrt{-x}$.',
+            answer: {
+              answerKey: '$\\boxed{\\text{(a) }\\mathbb{R}\\setminus\\{0\\}, (0,\\infty)\\text{; (b) }\\mathbb{R}, (-\\infty,2]\\text{; (c) }\\mathbb{R}, \\mathbb{R}\\text{; (d) }(-\\infty,0], [0,\\infty)}$',
+              schoolMethod: `**Solution:**
+
+**(a)** $x \\ne 0$; $\\frac{1}{x^2} > 0$. Domain $\\mathbb{R}\\setminus\\{0\\}$, Range $(0,\\infty)$.
+**(b)** All real $x$; maximum value $2$ at $x=0$. Domain $\\mathbb{R}$, Range $(-\\infty,2]$.
+**(c)** Cube takes all real values. Domain $\\mathbb{R}$, Range $\\mathbb{R}$.
+**(d)** $-x \\ge 0$, i.e. $x \\le 0$; $\\sqrt{-x} \\ge 0$. Domain $(-\\infty,0]$, Range $[0,\\infty)$.
+
+**Answer:** $\\boxed{\\text{(a) }\\mathbb{R}\\setminus\\{0\\}, (0,\\infty)\\text{; (b) }\\mathbb{R}, (-\\infty,2]\\text{; (c) }\\mathbb{R}, \\mathbb{R}\\text{; (d) }(-\\infty,0], [0,\\infty)}$.`,
             }
           },
         ]
@@ -1316,18 +1362,18 @@ $$k^3 + 10 = (-8) + 10 = 2$$
           },
           {
             id: 'q3', number: '3', isHard: true,
-            text: 'Point $P(3, -4)$ is reflected through the y-axis to $Q(a, b)$ and through the x-axis to $R(c, d)$. Find $ac - bd$.',
+            text: 'Point $P(3, -4)$ is reflected through the y-axis to $Q(a, b)$ and through the x-axis to $R(c, d)$. Find $\sqrt{ac - bd}$.',
             answer: {
-              answerKey: '$\\boxed{ac - bd = 25}$',
+              answerKey: '$\\boxed{\\sqrt{ac - bd} = 5}$',
               schoolMethod: `**Solution:**
 
 Reflection through y-axis: $Q(a, b) = (-3, -4)$.
 
 Reflection through x-axis: $R(c, d) = (-3, 4)$.
 
-$$ac - bd = (-3)(-3) - (-4)(4) = 9 + 16 = 25$$
+$$ac - bd = (-3)(-3) - (-4)(4) = 9 + 16 = 25 \Rightarrow \sqrt{ac-bd} = 5$$
 
-**Answer:** $\\boxed{ac - bd = 25}$.`,
+**Answer:** $\\boxed{\\sqrt{ac - bd} = 5}$.`,
             }
           },
         ]
@@ -1446,7 +1492,7 @@ $$M(3a, 4) = (3, 4), \\quad N(a, 5) = (1, 5)$$
 
 x-intercept $= \\frac{12}{k}$; y-intercept $= 4$.
 
-Area $= \\frac{1}{2} \\times \\frac{12}{k} \\times 4 = \\frac{24}{k} = 6 \\Rightarrow |k| = 2 \\Rightarrow k = \\pm 2$.
+Area $= \\frac{1}{2} \\times \\left|\\frac{12}{k}\\right| \\times 4 = \\frac{24}{|k|} = 12 \\Rightarrow |k| = 2 \\Rightarrow k = \\pm 2$.
 
 Slope of $kx + 3y - 12 = 0$ is $-\\frac{k}{3}$:
 - for $k = -2$: slope $= \\frac{2}{3}$
@@ -1457,17 +1503,17 @@ Slope of $kx + 3y - 12 = 0$ is $-\\frac{k}{3}$:
           },
           {
             id: 'q2', number: '2', isHard: true,
-            text: 'The line $px + qy + r = 0$ forms an isosceles right triangle with the axes. What must be true about $p$ and $q$?',
+            text: 'The line $px + qy + r = 0$ ($p, q, r \ne 0$) forms an isosceles right triangle with the positive x and y axes in the first quadrant. What must be true about $p$ and $q$?',
             answer: {
-              answerKey: '$\\boxed{|p| = |q|\\text{, i.e., }p^2 = q^2}$',
+              answerKey: '$\\boxed{p = q}$',
               schoolMethod: `**Solution:**
 
 x-intercept $= -\\frac{r}{p}$; y-intercept $= -\\frac{r}{q}$.
 
 For an isosceles right triangle with the axes, the intercepts must be equal in magnitude:
-$$\\left|-\\frac{r}{p}\\right| = \\left|-\\frac{r}{q}\\right| \\Rightarrow |p| = |q| \\Rightarrow p^2 = q^2$$
+Both intercepts are positive and equal: $-\\frac{r}{p} = -\\frac{r}{q} \\Rightarrow p = q$.
 
-**Answer:** $\\boxed{|p| = |q|\\text{, i.e., }p^2 = q^2}$.`,
+**Answer:** $\\boxed{p = q}$.`,
             }
           },
           {
@@ -1604,7 +1650,7 @@ $$8x - y + 7 = 0 \\Rightarrow y = 8x + 7$$
         questions: [
           {
             id: 'q1', number: '1', isHard: true,
-            text: 'A line passes through $(2, 3)$ and cuts the axes such that the triangle area is 12. Find the x-intercept and y-intercept.',
+            text: 'A line passes through $(2, 3)$ and cuts the positive x and y axes such that the triangle area is 12. Find the x-intercept and y-intercept.',
             answer: {
               answerKey: '$\\boxed{\\text{x-intercept }= 4\\text{, y-intercept }= 6}$',
               schoolMethod: `**Solution:**
@@ -1655,7 +1701,7 @@ $$x - y = -2 \\Rightarrow x - y + 2 = 0$$
           },
           {
             id: 'q4', number: '4', isHard: true,
-            text: 'A line forms a right triangle with the axes having area 24 and hypotenuse 10. Find its equation(s).',
+            text: 'A line forms a right triangle with the positive x and y axes having area 24 and hypotenuse 10. Find its equation(s).',
             answer: {
               answerKey: '$\\boxed{\\frac{x}{8} + \\frac{y}{6} = 1\\text{ or }\\frac{x}{6} + \\frac{y}{8} = 1}$',
               schoolMethod: `**Solution:**

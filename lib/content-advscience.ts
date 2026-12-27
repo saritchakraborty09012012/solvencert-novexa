@@ -243,16 +243,16 @@ The **International System of Units (SI)** is used internationally.
               '(e) The modern internationally accepted system is called ______.',
             ],
             answer: {
-              answerKey: '(a) standard (b) kilogram (c) centimetre (d) 1000 (e) SI (International System of Units).',
+              answerKey: '(a) known standard (b) kilogram (c) centimetre (d) 1000 (e) SI (International System of Units).',
               schoolMethod: `**Solution:**
 
-(a) standard
+(a) known standard
 (b) kilogram
 (c) centimetre
 (d) 1000
 (e) SI (International System of Units)
 
-**Answer:** (a) standard (b) kilogram (c) centimetre (d) 1000 (e) SI.`,
+**Answer:** (a) known standard (b) kilogram (c) centimetre (d) 1000 (e) SI.`,
             }
           },
           {
@@ -646,10 +646,10 @@ $s(5) = 8 + \\frac{2}{2}(2 \\times 5 - 1) = 8 + 9 = 17 \\text{ m}$
         questions: [
           {
             id: 'q1', number: '1', isHard: false,
-            text: 'Activity 2.1 (Let us observe): walk and run the same fixed distance and compare the time taken. Which takes longer, and what factors can change the result?',
+            text: 'Activity 2.1 (Let us observe): walk and run the same fixed 5 m distance and compare the time taken. Which takes longer?',
             answer: {
-              answerKey: 'Walking takes longer for the same distance; fitness, slope, surface and load affect timings.',
-              schoolMethod: 'Time both over the same marked distance with a stopwatch — **walking takes longer** because each stride is slower and shorter. Timings vary with **fitness, slope, surface, footwear and load**. Repeating twice and averaging gives a fairer comparison.',
+              answerKey: 'Walking takes longer for the same distance; compare the timings for walking and running over the 5 m marked distance.',
+              schoolMethod: 'Time both over the same marked distance with a stopwatch — **walking takes longer** because each stride is slower and shorter. Repeat each timing two or three times and compare the average walking time with the average running time.',
             }
           },
           {
@@ -684,14 +684,15 @@ $s(5) = 8 + \\frac{2}{2}(2 \\times 5 - 1) = 8 + 9 = 17 \\text{ m}$
         questions: [
           {
             id: 'q1', number: '1', isHard: false,
-            text: 'Why does a passenger feel pushed backward when a bus suddenly accelerates? Is there really a backward force?',
+            text: 'Why does a passenger feel pushed backward when a bus suddenly accelerates? Why does a passenger feel pushed outward when a fast-moving bus suddenly takes a sharp turn? Is there really a backward or outward force in either case?',
             answer: {
-              answerKey: 'No real backward force acts on the passenger. Due to inertia, the passenger\u2019s body tends to remain at rest while the bus accelerates forward, causing an apparent backward motion relative to the bus.',
+              answerKey: 'No real backward force acts on the passenger. Due to inertia, the passenger\u2019s body tends to remain at rest while the bus accelerates forward, causing an apparent backward motion relative to the bus. Likewise in a sharp turn there is no real outward force: inertia tends to keep the passenger moving in the original straight-line direction while the bus turns inward, so the passenger appears to be pushed outward; friction and gravity through the seat supply the inward force.',
               schoolMethod: `**Solution:**
 
 - **No real backward force** acts on the passenger.
 - Due to **inertia**, the passenger's body tends to **remain at rest** while the bus accelerates forward.
 - This causes an **apparent backward motion** relative to the bus.
+- In a **sharp turn**, inertia keeps the passenger moving straight while the bus turns inward, so the passenger appears to be pushed **outward** — again, no real outward force.
 
 **Answer:** No real backward force acts on the passenger; inertia causes an apparent backward motion relative to the accelerating bus.`,
             }
@@ -762,14 +763,14 @@ Directed **downward**, opposite to the lift's upward acceleration.
             id: 'q1', number: '1', isHard: false,
             text: 'What would happen if Earth\u2019s tangential speed decreases suddenly while the Sun\u2019s gravitational pull stays the same?',
             answer: {
-              answerKey: 'The required centripetal force would exceed the actual pull needed for a stable orbit, so gravity would pull Earth inward, causing it to drift closer to the Sun instead of maintaining its orbit.',
+              answerKey: 'With a lower tangential speed, the required centripetal force becomes smaller than the Sun\u2019s gravitational pull. The excess inward pull draws Earth closer to the Sun, so it spirals inward instead of staying in the same orbit.',
               schoolMethod: `**Solution:**
 
-- The required **centripetal force** would exceed the actual pull needed for a **stable orbit**.
-- Gravity would pull Earth **inward**.
+- At lower speed the **required centripetal force** is **smaller** than the Sun's pull.
+- The **excess inward pull** draws Earth closer.
 - Earth would **drift closer to the Sun** instead of maintaining its orbit.
 
-**Answer:** Gravity would pull Earth inward, causing it to drift closer to the Sun instead of maintaining its orbit.`,
+**Answer:** The required centripetal force falls below the Sun's pull, so Earth drifts closer to the Sun.`,
             }
           },
         ]
@@ -904,8 +905,8 @@ Setting $g(d) = g/2$ gives $1 - \\frac{d}{R} = \\frac{1}{2}$, so $d = \\frac{R}{
               answerKey: 'No, the rod will not rotate. Both torques are equal in magnitude but act in opposite rotational directions, so they cancel each other and the rod remains balanced.',
               schoolMethod: `**Solution:**
 
-- Left torque $= 10 \\times 0.5 = 5 \\text{ N m}$ (clockwise).
-- Right torque $= 10 \\times 0.5 = 5 \\text{ N m}$ (anticlockwise).
+- Left torque $= 10 \\times 0.5 = 5 \\text{ N m}$ (anticlockwise).
+- Right torque $= 10 \\times 0.5 = 5 \\text{ N m}$ (clockwise).
 - Torques are **equal in magnitude** but **opposite in direction**, so they **cancel**.
 
 **Answer:** No, the rod will not rotate; the torques cancel and the rod remains balanced.`,
@@ -2142,7 +2143,7 @@ A **duplet configuration** is a stable arrangement of only **two electrons in th
             id: 'q17', number: '17', isHard: false,
             text: 'Assertion: Metallic bonds are non-directional. Reason: Electrons in metals are localised between two atoms.',
             answer: {
-              answerKey: '(D) The assertion is correct, but the reason is wrong, since metallic electrons are delocalised, not localised between two atoms.',
+              answerKey: '(C) The assertion is correct, but the reason is wrong, since metallic electrons are delocalised, not localised between two atoms.',
               schoolMethod: `**Solution:**
 
 - **Assertion:** Metallic bonds are non-directional - correct.
@@ -3017,7 +3018,7 @@ Modern biotechnology **involves genetic modification**.
             id: 'q2', number: '2', isHard: false,
             text: 'Identify and label the growth phases: lag, log, stationary, and death.',
             answer: {
-              answerKey: 'Lag phase: approximately 0–2 hours; Log phase: approximately 2–8 hours; Stationary phase: approximately 8–10 hours; Death/decline phase: approximately 10–14 hours.',
+              answerKey: 'Lag phase: approximately 0–2 hours; Log phase: approximately 2–8 hours; Stationary phase: approximately 8–12 hours; Death/decline phase: approximately 12–14 hours.',
               schoolMethod: `**Solution:**
 
 From the data and growth curve:
@@ -3178,16 +3179,16 @@ From 6 to 8 hours, the population increases from **60 to 120**, an increase of *
               '(c) Suggest one reason why the microbial population decreases after a certain time.',
             ],
             answer: {
-              answerKey: '(a) Rapid growth occurs during the middle hours, corresponding to the log (exponential) phase, where numbers rise sharply. (b) The stationary phase occurs when counts level off near their peak value. (c) Accumulation of toxic waste and depletion of nutrients causes the death rate to exceed the growth rate.',
+              answerKey: '(a) From the data (0 h: 20, 2 h: 30, 4 h: 70, 6 h: 140, 8 h: 145, 10 h: 140, 12 h: 90), rapid growth occurs from about 4 to 6 hours, the log (exponential) phase. (b) The stationary phase is about 6 to 10 hours, when the count stays near its peak (140–145). (c) Accumulation of toxic waste and depletion of nutrients causes the death rate to exceed the growth rate.',
               schoolMethod: `**Solution:**
 
-(a) **Rapid growth** occurs during the **middle hours** - the **log (exponential) phase** - where numbers rise sharply.
+(a) **Rapid growth** occurs from about **4 to 6 hours** - the **log (exponential) phase** - where the count rises sharply (70 to 140).
 
-(b) The **stationary phase** occurs when counts **level off near their peak value**.
+(b) The **stationary phase** is about **6 to 10 hours**, when counts stay **near their peak (140–145)**.
 
 (c) **Accumulation of toxic waste** and **depletion of nutrients** causes the **death rate to exceed the growth rate**.
 
-**Answer:** (a) Middle hours (log phase). (b) When counts level off near the peak. (c) Toxic waste and nutrient depletion.`,
+**Answer:** (a) About 4–6 hours (log phase). (b) About 6–10 hours, count near 140–145. (c) Toxic waste and nutrient depletion.`,
             }
           },
           {
