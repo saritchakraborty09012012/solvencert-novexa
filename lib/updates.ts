@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'iravati-ch1-10-audit-fixes',
+    date: '2026-12-27',
+    type: 'fix',
+    title: 'Iravati Ch1–10: wrong answers corrected',
+    summary: 'Ch1 Ex1 Q1(c)–Q3(b), Ch2 Q1–Q2, Ch3 Q2, Ch7 Q2(a), Ch10 Q3(c) and more now match the book; missing Ch6 activity Q3 added.',
+    body: 'Sanskrit Iravati (Class 9) was verified chapter by chapter against the textbook. Wrong one-word answers, true/false keys and full-sentence answers were corrected in Ch1–Ch4 and Ch6–Ch10 (e.g. Ch2 पर्यङ्कस्य/आम् keys, Ch3 middle-region and Himalaya rivers, Ch7 भारकारि fill, Ch10 मधुर विपाक), a grammar slip in the Ch8 activity paragraph was fixed, and the missing Ch6 क्रियाकलाप Q3 (lesson verbs, book p.48) was added.',
+    href: '/class-9/sanskrit/iravati/0904ir01/aham-namami/s1',
+    hrefLabel: 'Open Iravati Ch1',
+  },
+  {
     id: 'iravati-q3c-grammar',
     date: '2026-12-25',
     type: 'fix',
