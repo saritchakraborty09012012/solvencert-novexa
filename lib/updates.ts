@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'kaushal-ch4-ch8-notice',
+    date: '2026-12-28',
+    type: 'content',
+    title: 'Kaushal Ch4 & Ch8 now listed',
+    summary: 'Chapters 4 and 8 now appear with a notice that they have no exercises in the book.',
+    body: 'Kaushal Vikas (Class 9): Chapters 4 (Additional Vocations — Work with Life Forms) and 8 (Additional Vocations — Work with Machines and Materials) are now listed in chapter order. The book gives no exercises for these chapters, so each one simply says: "This chapter has no exercises in the book."',
+    href: '/class-9/kaushal-vikas/kaushal-vikas/0907kv04/additional-vocations-life-forms/s1',
+    hrefLabel: 'Open Kaushal Ch4',
+  },
+  {
     id: 'english-listening-pictures-fixes',
     date: '2026-12-28',
     type: 'fix',
