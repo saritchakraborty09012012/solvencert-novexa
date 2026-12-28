@@ -16,6 +16,7 @@ import { getSubjectBackground } from '@/utils/helpers';
 import QuestionNav from '@/components/features/QuestionNav';
 import { htmlToPdf } from '@/lib/pdf';
 import { copyText } from '@/utils/clipboard';
+import { QUESTION_FIGURES } from '@/lib/question-figures';
 
 export function QuestionBlock({ q, sectionId, sectionTitle, chapterCode, contentSlug, contentTitle, chapterNumber, onGuestBlock }: {
   q: EnglishQuestion; sectionId: string; sectionTitle: string;
@@ -59,6 +60,13 @@ export function QuestionBlock({ q, sectionId, sectionTitle, chapterCode, content
                 onGuestBlock={onGuestBlock}
               />
             </div>
+            {(() => {
+              const fig = QUESTION_FIGURES[`${chapterCode}:${contentSlug}:${sectionId}:${q.id}`];
+              return fig ? (
+                <img src={typeof fig === 'string' ? fig : fig[0]} alt={`Book picture for question ${q.number}`}
+                  className="mt-3 max-w-full rounded-lg border border-[var(--border)] object-contain mx-auto block" style={{ maxHeight: 320 }} />
+              ) : null;
+            })()}
             {q.parts && q.parts.length > 0 && (
               <ol className="mt-2 space-y-1.5 pl-1">
                 {q.parts.map((part, pi) => (

@@ -60,6 +60,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'english-listening-pictures-fixes',
+    date: '2026-12-28',
+    type: 'fix',
+    title: 'English: listening pictures added, Ch7 essay completed',
+    summary: 'Listen-and-Respond pictures in Ch1 (p.30), Ch3 (p.93) and Ch6 (p.188) now show; Ch7 Writing Task essay is complete, simile label and Ch6 reported-speech item 1 fixed.',
+    body: 'English Kaveri (Class 9): the three Listen-and-Respond picture tasks now display their book pictures — Ch1 travellers (book p.30), Ch3 school-garden pictures (book p.93) and Ch6 stringed instruments including the yazh (book p.188). Ch4 picture answers were made concrete (walking-stick options, sensory phrase mapping), Ch6 reported speech now includes item 1, Ch7 poem devices label the weeds comparison correctly as a simile, and the Ch7 outline-only Writing Task now has a complete model essay.',
+    href: '/class-9/english/kaveri/0903ch01/bharat-our-land/s7',
+    hrefLabel: 'Open Ch1 listening',
+  },
+  {
     id: 'advanced-maths-science-audit-fixes',
     date: '2026-12-27',
     type: 'fix',

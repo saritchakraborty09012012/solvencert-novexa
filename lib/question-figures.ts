@@ -1,5 +1,8 @@
 // Book figures for question prompts — keyed by chapter code : section : question id
 export const QUESTION_FIGURES: Record<string, string | string[]> = {
+  '0903ch01:bharat-our-land:s7:q1': '/figs/english_0903ch01_listen_pics.png',
+  '0903ch03:canvas-of-soil:s6:q1': '/figs/english_0903ch03_listen_garden.png',
+  '0903ch06:twin-melodies:s10:q1': '/figs/english_0903ch06_listen_yazh.png',
   '0904sk04:s1:q4': '/figs/sharda_0904sk04_q4_park.png',
   '0904sk05:s1:q4': '/figs/sharda_0904sk05_q4_grid.png',
   '0904sk05:s1:q6': '/figs/sharda_0904sk05_q6_robot.png',
