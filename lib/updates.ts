@@ -48,6 +48,10 @@ export interface UpdateEntry {
   hrefLabel?: string;
   /** Mark Part II books so the UI can show a Part II tag. */
   partTwo?: boolean;
+  /** Optional poster/image shown with the update (public path, e.g. /updates/poster.jpg). */
+  image?: string;
+  /** Alt text for the optional image. */
+  imageAlt?: string;
 }
 
 export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
@@ -59,6 +63,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
+  {
+    id: 'soulrise-class10-11-coming-soon',
+    date: '2026-12-31',
+    type: 'release',
+    title: 'SoulRise: Class 10 & 11 coming soon',
+    summary: 'A new era begins — Class 10th and Class 11th NCERT solutions are coming to SolveNCERT.',
+    body: 'The SoulRise update is on its way: complete Class 10th and Class 11th solutions in the same hassle-free, exam-ready style. Stay tuned — Learn, Practice, Succeed.',
+    image: '/updates/soulrise-class10-11.jpg',
+    imageAlt: 'SoulRise — A New Era Begins: Class 10th and 11th Solutions coming soon on SolveNCERT',
+  },
   {
     id: 'kaushal-ch4-ch8-notice',
     date: '2026-12-28',

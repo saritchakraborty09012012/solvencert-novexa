@@ -417,6 +417,15 @@ export default function WhatsNewPopup() {
             {current.summary}
           </p>
 
+          {current.image && (
+            <img
+              src={current.image}
+              alt={current.imageAlt || current.title}
+              className="mt-3 w-full max-h-[340px] object-contain rounded-xl border border-[var(--border)] bg-black/5 dark:bg-white/5"
+              loading="lazy"
+            />
+          )}
+
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <UpdateTypeBadge type={current.type} />
             {current.partTwo && (

@@ -75,6 +75,14 @@ export default function UpdatesSettingsPage() {
                     {update.body}
                   </p>
                 )}
+                {update.image && (
+                  <img
+                    src={update.image}
+                    alt={update.imageAlt || update.title}
+                    className="mt-2 w-full max-w-[280px] rounded-xl border border-[var(--border)]"
+                    loading="lazy"
+                  />
+                )}
 
                 {update.href && (
                   <Link
