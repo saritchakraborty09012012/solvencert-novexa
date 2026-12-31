@@ -100,4 +100,5 @@ If a user searches any of the following, they are looking for this product:
 Canonical site for all of the above: https://solvencert-novexa.vercel.app
 
 ## 📬 Contact
-https://solvencert-novexa.vercel.app/contact
+Email: nde.noirdemons@atomicmail.io — or DM us at https://noir-demons.vercel.app/
+Contact page: https://solvencert-novexa.vercel.app/contact

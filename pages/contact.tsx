@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/authStore';
 import AuthModal from '@/components/auth/AuthModal';
 
 const SUPPORT_EMAIL = 'nde.noirdemons@atomicmail.io';
+const DM_URL = 'https://noir-demons.vercel.app/';
 
 export default function ContactPage() {
   const user = useAuthStore(s => s.user);
@@ -21,7 +22,7 @@ export default function ContactPage() {
   return (
     <CompanyLayout title="Contact Us" description="Contact the SolveNCERT team for support, feedback or partnership queries. We respond within 3 business days." canonical="/contact" breadcrumb="Contact">
       <h1>Contact Us</h1>
-      <p className="lead">We'd love to hear from you — feedback, suggestions, or support. Click Contact Us and your email app will open with your name filled in, ready to type.</p>
+      <p className="lead">We'd love to hear from you — feedback, suggestions, or support. Click Contact Us and your email app will open with your name filled in, ready to type. Or <a href={DM_URL} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">DM us at {DM_URL}</a>.</p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6 not-prose">
         {[
@@ -54,6 +55,10 @@ export default function ContactPage() {
           <Send size={15} />
           Contact Us
         </button>
+        <p className="text-xs text-[var(--text-muted)] mt-4">
+          Email <a href={`mailto:${SUPPORT_EMAIL}`} className="text-blue-500 hover:underline">{SUPPORT_EMAIL}</a> — or{' '}
+          <a href={DM_URL} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">DM us at {DM_URL}</a>.
+        </p>
       </div>
 
       <div className="card p-6 not-prose my-6">

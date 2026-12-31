@@ -87,6 +87,12 @@ export function SiteFooter() {
                 );
               })}
             </div>
+            <p className="mt-2 text-[11px] text-muted-foreground">
+              or DM us at{' '}
+              <a href="https://noir-demons.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+                noir-demons.vercel.app
+              </a>
+            </p>
           </div>
 
           {COLUMNS.map((col) => (

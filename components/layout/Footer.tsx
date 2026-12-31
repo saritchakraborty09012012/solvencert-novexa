@@ -31,6 +31,12 @@ export default function Footer() {
                 <Mail size={13} />
               </a>
             </div>
+            <p className="mt-2 text-[11px] text-[var(--text-muted)]">
+              or DM us at{' '}
+              <a href="https://noir-demons.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--brand-primary)]">
+                noir-demons.vercel.app
+              </a>
+            </p>
           </div>
 
           <div>
