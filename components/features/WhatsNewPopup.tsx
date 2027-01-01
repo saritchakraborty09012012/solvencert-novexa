@@ -362,6 +362,7 @@ export default function WhatsNewPopup() {
   const settingsLink = current.href?.startsWith('/settings') ?? false;
   const showLink = !!current.href && !(isGuest && settingsLink);
   const actionLabel = hasNext ? 'Next update' : 'Got it';
+  const poster = current.image;
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -375,11 +376,14 @@ export default function WhatsNewPopup() {
         key={current.id}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="whats-new-title"
-        className="relative w-full max-w-md max-h-[90vh] flex flex-col bg-[var(--surface-0)] rounded-t-2xl sm:rounded-2xl shadow-soft-xl border border-[var(--border)] animate-scale-in overflow-hidden"
+        aria-labelledby={poster ? undefined : 'whats-new-title'}
+        className={poster
+          ? 'relative w-full max-w-md max-h-[90vh] flex flex-col bg-[var(--surface-0)] shadow-soft-xl animate-scale-in overflow-hidden'
+          : 'relative w-full max-w-md max-h-[90vh] flex flex-col bg-[var(--surface-0)] rounded-t-2xl sm:rounded-2xl shadow-soft-xl border border-[var(--border)] animate-scale-in overflow-hidden'}
       >
-        {/* Same top accent as the site's other popups (AuthModal). */}
-        <div className="h-1 bg-gradient-to-r from-blue-500 via-blue-400 to-indigo-500 flex-shrink-0" />
+        {!poster && (
+          <div className="h-1 bg-gradient-to-r from-blue-500 via-blue-400 to-indigo-500 flex-shrink-0" />
+        )}
 
         <button
           type="button"
@@ -390,54 +394,56 @@ export default function WhatsNewPopup() {
           <X size={16} />
         </button>
 
-        <div className="overflow-y-auto flex-1 p-5 sm:p-6">
-          {/* Header — same pattern as GuestOnboardingPopups / AuthModal */}
-          <div className="flex items-center gap-3 mb-4">
-            <span
-              className="grid size-10 place-items-center rounded-xl text-white flex-shrink-0"
-              style={{ background: 'var(--brand-primary)' }}
-            >
-              <Icon size={18} />
-            </span>
-            <div className="min-w-0">
-              <h2 id="whats-new-title" className="text-lg font-display font-bold text-[var(--text-primary)] leading-tight pr-8">
-                What&apos;s New
-              </h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                {queue.length > 1
-                  ? `Update ${index + 1} of ${queue.length} · ${formatUpdateDate(current.date)}`
-                  : `Updated ${formatUpdateDate(current.date)}`}
-              </p>
-            </div>
-          </div>
-
-          {/* The single update in this popup */}
-          <h3 className="text-base font-bold text-[var(--text-primary)]">{current.title}</h3>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)] mt-1">
-            {current.summary}
-          </p>
-
-          {current.image && (
+        {poster ? (
+          <div className="overflow-y-auto flex-1">
             <img
-              src={current.image}
+              src={poster}
               alt={current.imageAlt || current.title}
-              className="mt-3 w-full max-h-[340px] object-contain rounded-xl border border-[var(--border)] bg-black/5 dark:bg-white/5"
+              className="w-full object-contain"
               loading="lazy"
             />
-          )}
-
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <UpdateTypeBadge type={current.type} />
-            {current.partTwo && (
-              <span
-                className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 text-[9px] font-bold uppercase tracking-[0.14em]"
-                title="Recently added solutions."
-              >
-                Part II
-              </span>
-            )}
           </div>
-        </div>
+        ) : (
+          <div className="overflow-y-auto flex-1 p-5 sm:p-6">
+            {/* Header — same pattern as GuestOnboardingPopups / AuthModal */}
+            <div className="flex items-center gap-3 mb-4">
+              <span
+                className="grid size-10 place-items-center rounded-xl text-white flex-shrink-0"
+                style={{ background: 'var(--brand-primary)' }}
+              >
+                <Icon size={18} />
+              </span>
+              <div className="min-w-0">
+                <h2 id="whats-new-title" className="text-lg font-display font-bold text-[var(--text-primary)] leading-tight pr-8">
+                  What&apos;s New
+                </h2>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {queue.length > 1
+                    ? `Update ${index + 1} of ${queue.length} · ${formatUpdateDate(current.date)}`
+                    : `Updated ${formatUpdateDate(current.date)}`}
+                </p>
+              </div>
+            </div>
+
+            {/* The single update in this popup */}
+            <h3 className="text-base font-bold text-[var(--text-primary)]">{current.title}</h3>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] mt-1">
+              {current.summary}
+            </p>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <UpdateTypeBadge type={current.type} />
+              {current.partTwo && (
+                <span
+                  className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 text-[9px] font-bold uppercase tracking-[0.14em]"
+                  title="Recently added solutions."
+                >
+                  Part II
+                </span>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Actions — site-standard primary button, follows theme + mood */}
         <div className="p-5 sm:p-6 pt-0">
@@ -455,7 +461,7 @@ export default function WhatsNewPopup() {
             </button>
           )}
 
-          {(showLink || !isGuest) && (
+          {!poster && (showLink || !isGuest) && (
             <div className="flex items-center justify-between gap-3 mt-3 px-0.5">
               {!isGuest ? (
                 <Link
