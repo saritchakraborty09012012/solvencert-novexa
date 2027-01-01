@@ -7,15 +7,16 @@ import toast from 'react-hot-toast';
 import { copyText } from '@/utils/clipboard';
 
 export default function ReferralPage() {
-  const { user, isGuest } = useAuthStore();
+  const { user, isGuest, loading: authLoading } = useAuthStore();
   const router  = useRouter();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    if (authLoading) return;
     if (isGuest) router.replace('/');
-  }, [isGuest, router]);
+  }, [authLoading, isGuest, router]);
 
-  if (isGuest) return null;
+  if (authLoading || isGuest) return null;
 
   const referralLink = `${typeof window !== 'undefined' ? window.location.origin : 'https://solvencert-novexa.vercel.app'}/signup?ref=${user?.referral_code}`;
 

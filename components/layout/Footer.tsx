@@ -70,7 +70,7 @@ export default function Footer() {
         <hr className="border-[var(--border)] my-7" />
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
-          <p>© {new Date().getFullYear()} SolveNCERT for CBSE. All rights reserved.</p>
+          <p>©{mounted ? ` ${new Date().getFullYear()}` : ''} SolveNCERT for CBSE. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             {mounted && user && <FeedbackStars />}
             <FeedbackSummary />

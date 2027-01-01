@@ -125,7 +125,7 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 sm:flex-row">
           <p className="text-[11px] text-muted-foreground">
-            © {new Date().getFullYear()} SolveNCERT for CBSE. All rights reserved.
+            ©{mounted ? ` ${new Date().getFullYear()}` : ''} SolveNCERT for CBSE. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             {mounted && user && <FeedbackStars />}

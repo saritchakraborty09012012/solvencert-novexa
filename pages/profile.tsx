@@ -9,15 +9,16 @@ import { cn } from '@/utils/helpers';
 import { isTrialActive } from '@/lib/plan';
 
 export default function ProfilePage() {
-  const { user, isGuest } = useAuthStore();
+  const { user, isGuest, loading: authLoading } = useAuthStore();
   const router = useRouter();
 
   useEffect(() => {
+    if (authLoading) return;
     if (isGuest) router.replace('/');
-  }, [isGuest, router]);
+  }, [authLoading, isGuest, router]);
 
-  if (isGuest) return null;
-  if (!user)   return null;
+  if (authLoading || isGuest) return null;
+  if (!user) return null;
 
   const colors      = getInitialsColor(user.initials || 'SN');
   const trialActive = isTrialActive(user);

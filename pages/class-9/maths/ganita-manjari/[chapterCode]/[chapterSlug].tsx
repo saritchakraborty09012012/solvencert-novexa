@@ -58,8 +58,8 @@ export default function MathsChapterPage({ chapterCode, chapterSlug, chapter, al
       for (const q of ex.questions) {
         const gm = q as GmQuestion;
         const sep = q.plainText.indexOf('\n\n');
-        const qPart = (sep >= 0 ? q.plainText.slice(0, sep) : q.plainText).replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
-        const sPart = sep >= 0 ? q.plainText.slice(sep + 2) : '';
+        const qPart = (gm.md ? gm.md.text : (sep >= 0 ? q.plainText.slice(0, sep) : q.plainText)).replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
+        const sPart = gm.md ? gm.md.school : (sep >= 0 ? q.plainText.slice(sep + 2) : '');
         const num = q.number.replace(/\u2605/g, '') + (q.number.includes('\u2605') ? '*' : '');
         let pageNote = '';
         if (gm.page !== undefined && gm.page !== lastPage) { lastPage = gm.page; pageNote = `[Book page ${gm.page}] `; }
@@ -92,8 +92,9 @@ export default function MathsChapterPage({ chapterCode, chapterSlug, chapter, al
     for (const ex of exercises) {
       let lastPage: number | undefined;
       for (const q of ex.questions) {
+        const gm = q as GmQuestion;
         const sep = q.plainText.indexOf('\n\n');
-        const qPart = (sep >= 0 ? q.plainText.slice(0, sep) : q.plainText).replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
+        const qPart = (gm.md ? gm.md.text : (sep >= 0 ? q.plainText.slice(0, sep) : q.plainText)).replace(/!\[[^\]]*\]\([^)]+\)/g, '').trim();
         let pageNote = '';
         if (q.page !== undefined && q.page !== lastPage) { lastPage = q.page; pageNote = `[Book page ${q.page}] `; }
         questions.push({

@@ -64,6 +64,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'homepage-hydration-maths-page-speed',
+    date: '2027-01-01',
+    type: 'fix',
+    title: 'Faster Maths pages + footer year fix',
+    summary: 'Fixed the footer year mismatch across time zones and cut Maths Part I page data by over half.',
+    body: 'Home-page footer no longer shows a different year before hydration and no longer logs a React mismatch error in other time zones. Nine embedded Maths Part I diagrams now load as image files, so chapter and exercise pages send far less data (for example Maths Ch1 page data dropped from about 830 kB to 60 kB) while every diagram still displays.',
+    href: '/class-9/maths/ganita-manjari/0904ch01/orienting-yourself-the-use-of-coordinates',
+    hrefLabel: 'Open Maths Ch1',
+  },
+  {
     id: 'soulrise-class10-11-coming-soon',
     date: '2026-12-31',
     type: 'release',

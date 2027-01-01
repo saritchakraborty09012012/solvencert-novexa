@@ -43,7 +43,7 @@ function PolicyPopup({ onAccept }: { onAccept: () => void }) {
 }
 
 export default function InvitePage() {
-  const { user, isGuest } = useAuthStore();
+  const { user, isGuest, loading: authLoading } = useAuthStore();
   const router = useRouter();
 
   const [sessions,     setSessions]     = useState<Session[]>([]);
@@ -55,11 +55,12 @@ export default function InvitePage() {
   const [copied,       setCopied]       = useState<string | null>(null);
 
   useEffect(() => {
+    if (authLoading) return;
     if (isGuest) { router.replace('/'); return; }
     const seen = localStorage.getItem('sn_invite_policy');
     if (seen) setPolicyDone(true);
     fetchSessions();
-  }, [isGuest]);
+  }, [authLoading, isGuest]);
 
   async function fetchSessions() {
     if (!user) return;
@@ -115,6 +116,8 @@ export default function InvitePage() {
     setTimeout(() => setCopied(null), 2000);
     toast.success('Link copied!');
   }
+
+  if (authLoading || isGuest) return null;
 
   return (
     <Layout title="Invite to Study Room | SolveNCERT" description="Invite friends to a collaborative Study Room on SolveNCERT and solve NCERT problems together." canonical="/invite">

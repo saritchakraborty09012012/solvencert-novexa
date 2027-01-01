@@ -36,10 +36,6 @@ export interface GmExercise { id: string; title: string; introHtml: string; ques
 export interface GmChapter { code: string; slug: string; title: string; number: number; exercises: GmExercise[]; }
 export interface GmChapterMeta { code: string; slug: string; title: string; number: number; part: 1 | 2 }
 
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 // Put (i)/(ii)/(a)/(b)-style subpoints on their own lines so they render as a
 // point-wise list instead of one long paragraph. Only split after a sentence
 // boundary (. ; : ? !) or a newline so inline references like "answers to (a)
@@ -60,9 +56,12 @@ export function part2ToGm(chapter: Chapter): GmChapter {
         return {
           id: q.id,
           number: q.number,
-          head: `<div class="qnum">${escapeHtml(q.number)}</div><div class="qtext">${escapeHtml(text)}</div>`,
+          // `md` already carries the question/solution text; these legacy HTML /
+          // plain-text copies are only used by Part I questions and used to
+          // double the serialized page data for Part II.
+          head: '',
           body: '',
-          plainText: `${text}\n\n${q.answer.schoolMethod}`,
+          plainText: '',
           answerKey: q.answer.answerKey,
           instruction: q.instruction,
           boxHeading: q.boxHeading,
@@ -258,7 +257,7 @@ function NotebookQuestion({ q, exercise, chapter, onGuestBlock, guestBlocked, sh
   showKey: boolean; showSol: boolean; showCoord: boolean;
   onToggleKey: (e: React.MouseEvent<HTMLButtonElement>) => void; onToggleSol: (e: React.MouseEvent<HTMLButtonElement>) => void; onToggleCoord: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
-  const ctx = `Maths Question ${q.number}: ${q.plainText}`;
+  const ctx = `Maths Question ${q.number}: ${q.md ? `${q.md.text}\n\n${q.md.school}` : q.plainText}`;
   const [explainTxt, setExplainTxt] = useState('');
   const [explainLoading, setExplainLoading] = useState(false);
   const [simplifyTxt, setSimplifyTxt] = useState('');
