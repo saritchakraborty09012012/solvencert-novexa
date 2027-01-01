@@ -64,6 +64,16 @@ export const UPDATE_TYPE_LABEL: Record<UpdateType, string> = {
 /** Newest first. Add new updates at the top. */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'youtube-channel-launched',
+    date: '2027-01-01',
+    type: 'feature',
+    title: 'SolveNCERT is now on YouTube',
+    summary: 'Lectures for every chapter and subject on our new YouTube channel — new videos posted as we make them.',
+    body: 'We are introducing our YouTube channel with chapter-wise lecture videos covering every subject. We are still working on it — videos are posted as soon as we make them, so subscribe to the channel and check back often for new lessons.',
+    href: 'https://www.youtube.com/channel/UCREEK1CoNhCx0CvYrnIuCjw',
+    hrefLabel: 'Visit our YouTube channel',
+  },
+  {
     id: 'homepage-hydration-maths-page-speed',
     date: '2027-01-01',
     type: 'fix',
