@@ -1,13 +1,20 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 import type { QuizDifficulty, WrongQuestion, LearningProfileData } from '@/types/quiz';
 
 const MASTERY_THRESHOLD = 3;
 
+// Server API routes must pass a client bound to the caller's access token so
+// RLS checks see auth.uid(). In the browser the default anon client carries the
+// persisted user session, so it stays the default.
+type QuizDb = SupabaseClient<any>;
+
 export async function getLearningProfile(
-  userId: string
+  userId: string,
+  db: QuizDb = supabase
 ): Promise<LearningProfileData | null> {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('learning_profile')
       .select('*')
       .eq('user_id', userId)
@@ -43,7 +50,8 @@ export async function getLearningProfile(
 
 export async function upsertLearningProfile(
   userId: string,
-  updates: Partial<LearningProfileData>
+  updates: Partial<LearningProfileData>,
+  db: QuizDb = supabase
 ): Promise<LearningProfileData | null> {
   try {
     const dbUpdates: Record<string, unknown> = { user_id: userId };
@@ -78,7 +86,7 @@ export async function upsertLearningProfile(
 
     dbUpdates.updated_at = new Date().toISOString();
 
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('learning_profile')
       .upsert(dbUpdates, { onConflict: 'user_id' })
       .select()
@@ -121,10 +129,11 @@ export async function updateAfterQuiz(
   total: number,
   difficulty: QuizDifficulty,
   weakTopics: string[],
-  strongTopics: string[]
+  strongTopics: string[],
+  db: QuizDb = supabase
 ): Promise<LearningProfileData | null> {
   try {
-    const profile = await getLearningProfile(userId);
+    const profile = await getLearningProfile(userId, db);
     const now = new Date().toISOString();
     const accuracy = total > 0 ? (correct / total) * 100 : 0;
 
@@ -188,7 +197,7 @@ export async function updateAfterQuiz(
           : newOverallAccuracy >= 50
           ? 'moderate'
           : 'easy',
-    });
+    }, db);
   } catch {
     return null;
   }
@@ -196,10 +205,11 @@ export async function updateAfterQuiz(
 
 export async function getWrongQuestions(
   userId: string,
-  subject?: string
+  subject?: string,
+  db: QuizDb = supabase
 ): Promise<WrongQuestion[]> {
   try {
-    let query = supabase
+    let query = db
       .from('wrong_questions')
       .select('*')
       .eq('user_id', userId)
@@ -248,10 +258,11 @@ export async function addWrongQuestion(
     studentAnswer?: string;
     explanation: string;
     relatedConcept: string;
-  }
+  },
+  db: QuizDb = supabase
 ): Promise<WrongQuestion | null> {
   try {
-    const { data: existing } = await supabase
+    const { data: existing } = await db
       .from('wrong_questions')
       .select('id, times_seen')
       .eq('user_id', userId)
@@ -260,7 +271,7 @@ export async function addWrongQuestion(
       .maybeSingle();
 
     if (existing) {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('wrong_questions')
         .update({
           times_seen: existing.times_seen + 1,
@@ -311,12 +322,13 @@ export async function addWrongQuestion(
       last_seen_at: new Date().toISOString(),
     };
 
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('wrong_questions')
       .insert(insertData)
       .select()
       .single();
 
+    if (error) console.error('Failed to add wrong question:', error.message);
     if (error || !data) return null;
 
     return {
@@ -345,10 +357,11 @@ export async function addWrongQuestion(
 export async function markWrongQuestionCorrect(
   userId: string,
   questionText: string,
-  subject: string
+  subject: string,
+  db: QuizDb = supabase
 ): Promise<boolean> {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('wrong_questions')
       .select('id, times_correct')
       .eq('user_id', userId)
@@ -361,7 +374,7 @@ export async function markWrongQuestionCorrect(
     const newTimesCorrect = data.times_correct + 1;
     const mastered = newTimesCorrect >= MASTERY_THRESHOLD;
 
-    const { error: updateError } = await supabase
+    const { error: updateError } = await db
       .from('wrong_questions')
       .update({
         times_correct: newTimesCorrect,

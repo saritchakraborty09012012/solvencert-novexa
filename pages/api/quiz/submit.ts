@@ -50,9 +50,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           questionText: q.question_text, questionType: q.question_type,
           subject: attempt.subject, chapter: attempt.chapter, chapterSlug: attempt.chapter_slug,
           correctAnswer: q.correct_answer, studentAnswer, explanation: q.explanation, relatedConcept: q.related_concept,
-        });
+        }, db);
       }
-      if (userId && isCorrect) await markWrongQuestionCorrect(userId, q.question_text, attempt.subject);
+      if (userId && isCorrect) await markWrongQuestionCorrect(userId, q.question_text, attempt.subject, db);
     }
 
     const total = correct + incorrect + skipped;
@@ -66,7 +66,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (userId) {
       await updateAfterQuiz(userId, attempt.subject, attempt.chapter || '', attempt.chapter_slug || '',
-        correct, total, attempt.difficulty as QuizDifficulty, [...new Set(weakTopics)], [...new Set(strongTopics)]);
+        correct, total, attempt.difficulty as QuizDifficulty, [...new Set(weakTopics)], [...new Set(strongTopics)], db);
     }
 
     return res.status(200).json({ attemptId, correct, incorrect, skipped, percentage, timeTaken });

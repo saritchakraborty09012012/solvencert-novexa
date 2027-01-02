@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { generateGeminiContent } from '@/lib/gemini';
 import { QuizConfig, QuizQuestion, QuestionType, QuizDifficulty } from '@/types/quiz';
 import { buildQuizContext, getSubjectKnowledge } from '@/lib/quiz/knowledge-base';
@@ -82,7 +83,8 @@ RULES:
 
 export async function generateQuiz(
   config: QuizConfig,
-  userId?: string
+  userId?: string,
+  db?: SupabaseClient<any>
 ): Promise<QuizQuestion[]> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('GEMINI_API_KEY is not configured');
@@ -94,7 +96,7 @@ export async function generateQuiz(
 
   let wrongQuestions: any[] = [];
   if (userId) {
-    wrongQuestions = await getWrongQuestions(userId, subject);
+    wrongQuestions = await getWrongQuestions(userId, subject, db);
   }
 
   const maxWrong = Math.ceil(numQuestions * 0.2);

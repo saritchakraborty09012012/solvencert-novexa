@@ -97,7 +97,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const questions = await generateQuiz(
       { ...config, numQuestions },
-      isGuest ? undefined : uid
+      isGuest ? undefined : uid,
+      db
     );
 
     const attemptId = crypto.randomUUID();
