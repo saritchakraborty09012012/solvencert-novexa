@@ -9,6 +9,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useFeedbackStore } from '@/store/feedbackStore';
 import { Layers, Sparkles, ChevronDown, Loader2 } from 'lucide-react';
 import AuthModal from '@/components/auth/AuthModal';
+import { supabase } from '@/lib/supabase';
 import { getFlashcardRemaining, incrementFlashcardGen, hasReachedFlashcardLimit } from '@/lib/guestLimits';
 
 interface FlashcardQuestion { question: string; answer: string; }
@@ -135,6 +136,8 @@ export default function FlashCardsPage() {
   const { user, isGuest } = useAuthStore();
   const showAiRatingFor = useFeedbackStore(s => s.showAiRatingFor);
 
+  const deckId = typeof router.query.id === 'string' ? router.query.id : undefined;
+
   const [pageState, setPageState] = useState<PageState>('generator');
   const [selectedClass, setSelectedClass] = useState<number>(9);
   const [selectedSubjectId, setSelectedSubjectId] = useState('');
@@ -153,6 +156,55 @@ export default function FlashCardsPage() {
   const subject: Subject | undefined = subjects.find(s => s.slug === selectedSubjectId || s.id === selectedSubjectId);
   const chapters: Chapter[] = subject?.chapters || [];
   const chapter: Chapter | undefined = chapters.find(c => c.slug === selectedChapterSlug);
+
+  // Reopen a saved deck when arriving via /flash-cards?id=<uuid>
+  useEffect(() => {
+    if (!deckId || isGuest || !user) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await supabase
+          .from('generated_flashcards')
+          .select('id, class_level, subject, book, chapter, chapter_number, cards, total_cards, num_pages, created_at')
+          .eq('id', deckId)
+          .eq('user_id', user.id)
+          .maybeSingle();
+        if (cancelled) return;
+        if (!data || !Array.isArray(data.cards) || data.cards.length === 0) {
+          toast.error('Flashcard not found.');
+          router.replace('/flash-cards');
+          return;
+        }
+        const classLevel = parseInt(String(data.class_level || '').replace('class-', ''), 10) || 9;
+        const totalQuestions = Array.isArray(data.cards)
+          ? data.cards.reduce((acc: number, p: any) => acc + (p.questions?.length || 0), 0)
+          : 0;
+        setSelectedClass(classLevel);
+        setSelectedSubjectId(data.subject ? (subjects.find(s => s.name === data.subject)?.id || '') : '');
+        setSelectedChapterSlug(data.chapter ? (chapters.find(c => c.title === data.chapter)?.slug || '') : '');
+        setFlashcards({
+          title: data.chapter ? `${data.chapter} - Class ${classLevel} ${data.subject}` : 'Flashcards',
+          pages: data.cards,
+          metadata: {
+            classLevel,
+            subject: data.subject || '',
+            book: data.book || '',
+            chapter: data.chapter || '',
+            chapterNumber: data.chapter_number || 1,
+            numPages: data.num_pages || data.cards.length,
+            totalQuestions,
+            generatedAt: data.created_at || new Date().toISOString(),
+          },
+        });
+        setPageState('viewer');
+      } catch (err) {
+        console.error('Failed to load saved flashcard:', err);
+        toast.error('Failed to load flashcard.');
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [deckId, isGuest, user]);
+
 
   useEffect(() => {
     if (pageState !== 'loading') return;
@@ -184,9 +236,14 @@ export default function FlashCardsPage() {
     setLoadingMsg(LOADING_MESSAGES[0]);
 
     try {
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session?.access_token) {
+        headers['Authorization'] = `Bearer ${sessionData.session.access_token}`;
+      }
       const res = await fetch('/api/flashcards/generate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           classLevel: selectedClass,
           subject: subject.name,

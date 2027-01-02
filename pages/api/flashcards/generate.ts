@@ -1,9 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { generateGeminiContent } from '@/lib/gemini'
+import { generateGeminiWithFallback } from '@/lib/gemini'
 import { createAdminClient } from '@/lib/supabase'
-
-const PRIMARY_MODEL = 'gemini-3.6-flash'
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
 
 function friendlyError(message: string): { code: string; message: string } {
   if (/api key|forbidden|401|403|permission|invalid api/i.test(message)) {
@@ -70,7 +67,63 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const totalQuestions = body.numPages * 4
   const admin = createAdminClient()
 
-  // Check cache for class 9
+  // Identify the signed-in user (optional). Only signed-in users get a personal
+  // row in generated_flashcards so History -> Flashcards can list and reopen it.
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+  let authedUser: { id: string; fullName: string | null } | null = null
+  if (token) {
+    try {
+      const { data: { user } } = await admin.auth.getUser(token)
+      if (user) {
+        const { data: profile } = await admin
+          .from('profiles')
+          .select('full_name')
+          .eq('id', user.id)
+          .maybeSingle()
+        authedUser = {
+          id: user.id,
+          fullName: profile?.full_name || (user.user_metadata?.full_name as string) || null,
+        }
+      }
+    } catch {
+      // Treat as guest if token validation fails.
+    }
+  }
+
+  async function saveUserFlashcard(input: {
+    cards: FlashcardPage[]
+    totalQuestions: number
+  }): Promise<string | null> {
+    if (!authedUser) return null
+    try {
+      const { data, error } = await admin
+        .from('generated_flashcards')
+        .insert({
+          user_id: authedUser.id,
+          class_level: `class-${body.classLevel}`,
+          subject: body.subject,
+          book: body.book,
+          chapter: body.chapter,
+          chapter_number: body.chapterNumber || 1,
+          cards: input.cards,
+          total_cards: input.totalQuestions,
+          num_pages: input.cards.length,
+          done_by_name: authedUser.fullName,
+        })
+        .select('id')
+        .single()
+      if (error || !data) {
+        console.error('Failed to save user flashcard:', error)
+        return null
+      }
+      return data.id as string
+    } catch (err) {
+      console.error('Failed to save user flashcard:', err)
+      return null
+    }
+  }
+
+  // Check shared cache for class 9 (rows owned by no user)
   if (body.classLevel === 9) {
     try {
       const { data: cached } = await admin
@@ -79,10 +132,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         .eq('class_level', 'class-9')
         .eq('subject', body.subject)
         .eq('chapter', body.chapter)
+        .is('user_id', null)
         .limit(1)
-        .single()
+        .maybeSingle()
 
       if (cached && cached.cards && Array.isArray(cached.cards) && cached.cards.length > 0) {
+        const total = cached.cards.reduce((acc: number, p: FlashcardPage) => acc + (p.questions?.length || 0), 0)
+        const userId = await saveUserFlashcard({ cards: cached.cards, totalQuestions: total })
         return res.status(200).json({
           flashcards: {
             title: `${body.chapter} - Class ${body.classLevel} ${body.subject}`,
@@ -94,16 +150,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
               chapter: body.chapter,
               chapterNumber: body.chapterNumber || 1,
               numPages: body.numPages,
-              totalQuestions: cached.cards.reduce((acc: number, p: FlashcardPage) => acc + p.questions.length, 0),
+              totalQuestions: total,
               generatedAt: cached.created_at,
             },
           },
           cached: true,
-          flashcardId: cached.id,
+          flashcardId: userId || cached.id,
         })
       }
     } catch {
-      // Cache miss — continue to generate
+      // Cache miss - continue to generate
     }
   }
 
@@ -119,89 +175,89 @@ Requirements:
 Return ONLY valid JSON (no markdown, no extra text):
 {"questions": [{"question": "...", "answer": "..."}]}`
 
-  let lastError: unknown = null
+  let raw = ''
+  try {
+    const result = await generateGeminiWithFallback({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      config: {
+        responseMimeType: 'application/json',
+        temperature: 0.7,
+        maxOutputTokens: 65536,
+      },
+      apiKey,
+      timeoutMs: 20000,
+      budgetMs: 50000,
+    })
+    raw = result.text
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error('Flashcard generation error:', message)
+    const friendly = friendlyError(message)
+    if (process.env.NODE_ENV === 'development' && message) (friendly as any).detail = message.slice(0, 500)
+    return res.status(502).json({ error: friendly })
+  }
 
-  for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
-    try {
-      const response = await generateGeminiContent({
-        model,
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        config: {
-          responseMimeType: 'application/json',
-          temperature: 0.7,
-          maxOutputTokens: 65536,
-        },
-        apiKey,
-      })
+  if (!raw) {
+    return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
+  }
 
-      const raw = response.text?.trim()
-      if (!raw) {
-        return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
-      }
-
-      let parsed: GeminiResponse
+  let parsed: GeminiResponse
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    const match = raw.match(/\{[\s\S]*\}/)
+    if (match) {
       try {
-        parsed = JSON.parse(raw)
+        parsed = JSON.parse(match[0])
       } catch {
-        const match = raw.match(/\{[\s\S]*\}/)
-        if (match) {
-          parsed = JSON.parse(match[0])
-        } else {
-          return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response.' } })
-        }
+        return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response.' } })
       }
-
-      if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length === 0) {
-        return res.status(502).json({ error: { code: 'PARSE', message: 'AI response missing questions array.' } })
-      }
-
-      const pages = distributeQuestions(parsed.questions, body.numPages)
-
-      const flashcardData = {
-        title: `${body.chapter} - Class ${body.classLevel} ${body.subject}`,
-        pages,
-        metadata: {
-          classLevel: body.classLevel,
-          subject: body.subject,
-          book: body.book,
-          chapter: body.chapter,
-          chapterNumber: body.chapterNumber || 1,
-          numPages: body.numPages,
-          totalQuestions: parsed.questions.length,
-          generatedAt: new Date().toISOString(),
-        },
-      }
-
-      // Save to cache (non-blocking)
-      try {
-        await admin.from('generated_flashcards').insert({
-          class_level: `class-${body.classLevel}`,
-          subject: body.subject,
-          book: body.book,
-          chapter: body.chapter,
-          chapter_number: body.chapterNumber || 1,
-          cards: pages,
-          total_cards: parsed.questions.length,
-        })
-      } catch (saveErr) {
-        console.error('Failed to cache flashcard:', saveErr)
-      }
-
-      return res.status(200).json({
-        flashcards: flashcardData,
-        cached: false,
-      })
-    } catch (err) {
-      lastError = err
-      const message = err instanceof Error ? err.message : String(err)
-      if (/(not found|404|not supported|does not exist|invalid argument.*model)/i.test(message)) continue
-      break
+    } else {
+      return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response.' } })
     }
   }
 
-  const message = lastError instanceof Error ? lastError.message : String(lastError)
-  console.error('Flashcard generation error:', message)
-  const friendly = friendlyError(message)
-  if (process.env.NODE_ENV === 'development' && message) (friendly as any).detail = message.slice(0, 500)
-  return res.status(502).json({ error: friendly })
+  if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length === 0) {
+    return res.status(502).json({ error: { code: 'PARSE', message: 'AI response missing questions array.' } })
+  }
+
+  const pages = distributeQuestions(parsed.questions, body.numPages)
+
+  const flashcardData = {
+    title: `${body.chapter} - Class ${body.classLevel} ${body.subject}`,
+    pages,
+    metadata: {
+      classLevel: body.classLevel,
+      subject: body.subject,
+      book: body.book,
+      chapter: body.chapter,
+      chapterNumber: body.chapterNumber || 1,
+      numPages: body.numPages,
+      totalQuestions: parsed.questions.length,
+      generatedAt: new Date().toISOString(),
+    },
+  }
+
+  // Save shared anonymous cache row (used for faster repeat generations)
+  try {
+    await admin.from('generated_flashcards').insert({
+      class_level: `class-${body.classLevel}`,
+      subject: body.subject,
+      book: body.book,
+      chapter: body.chapter,
+      chapter_number: body.chapterNumber || 1,
+      cards: pages,
+      total_cards: parsed.questions.length,
+    })
+  } catch (saveErr) {
+    console.error('Failed to cache flashcard:', saveErr)
+  }
+
+  const userRowId = await saveUserFlashcard({ cards: pages, totalQuestions: parsed.questions.length })
+
+  return res.status(200).json({
+    flashcards: flashcardData,
+    cached: false,
+    flashcardId: userRowId || undefined,
+  })
 }

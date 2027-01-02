@@ -1,10 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { generateGeminiContent } from '@/lib/gemini'
+import { generateGeminiWithFallback } from '@/lib/gemini'
 import { salvageStructured, sanitizeStructured } from '@/lib/avatar/structure'
 import { buildSystemPrompt } from '@/lib/ai-learn/system-prompt'
-
-const PRIMARY_MODEL = 'gemini-3.6-flash'
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
 
 type IncomingMessage = { role?: string; text?: string }
 type IncomingAttachment = { name?: string; mimeType?: string; size?: number; dataUrl?: string }
@@ -74,7 +71,7 @@ function buildAttachmentParts(
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'GET') {
-    return res.json({ configured: Boolean(process.env.GEMINI_API_KEY), model: PRIMARY_MODEL })
+    return res.json({ configured: Boolean(process.env.GEMINI_API_KEY), model: 'gemini-flash-lite-latest' })
   }
 
   if (req.method !== 'POST') {
@@ -130,39 +127,32 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
   }
 
-  let lastError: unknown = null
+  try {
+    const result = await generateGeminiWithFallback({
+      contents,
+      config: {
+        systemInstruction: systemPrompt,
+        responseMimeType: 'application/json',
+        temperature: 0.6,
+        maxOutputTokens: 2000,
+      },
+      apiKey,
+      timeoutMs: 15000,
+      budgetMs: 45000,
+    })
 
-  for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
-    try {
-      const response = await generateGeminiContent({
-        model,
-        contents,
-        config: {
-          systemInstruction: systemPrompt,
-          responseMimeType: 'application/json',
-          temperature: 0.6,
-          maxOutputTokens: 2000,
-        },
-        apiKey,
-      })
-
-      const raw = response.text?.trim()
-      if (!raw) {
-        return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
-      }
-
-      return res.json({
-        text: raw,
-        structured: sanitizeStructured(raw) ?? salvageStructured(raw) ?? null,
-      })
-    } catch (err) {
-      lastError = err
-      const message = err instanceof Error ? err.message : String(err)
-      if (/(not found|404|not supported|does not exist|invalid argument.*model)/i.test(message)) continue
-      break
+    const raw = result.text
+    if (!raw) {
+      return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
     }
-  }
 
-  const message = lastError instanceof Error ? lastError.message : String(lastError)
-  return res.status(502).json({ error: friendlyError(message) })
+    return res.json({
+      text: raw,
+      structured: sanitizeStructured(raw) ?? salvageStructured(raw) ?? null,
+    })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error('[ai-learn] all models failed:', message)
+    return res.status(502).json({ error: friendlyError(message) })
+  }
 }

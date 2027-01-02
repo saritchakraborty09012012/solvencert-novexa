@@ -145,13 +145,21 @@ export default function HistoryPage() {
     await supabase.rpc('cleanup_expired_history', { p_user_id: accountId });
 
     const [chatsRes, pagesRes, arcRes, notesRes, fcRes] = await Promise.all([
-      supabase.from('ai_chats').select('*').eq('user_id', accountId).order('created_at', { ascending: false }).limit(50),
+      supabase.from('ai_chat_sessions').select('id,user_id,title,kind,context_label,messages,created_at,updated_at').eq('user_id', accountId).order('updated_at', { ascending: false }).limit(50),
       supabase.from('page_history').select('*').eq('user_id', accountId).eq('archived', false).order('created_at', { ascending: false }).limit(300),
       supabase.from('page_history').select('id', { count: 'exact', head: true }).eq('user_id', accountId).eq('archived', true),
       supabase.from('generated_notes').select('id, chapter, subject, total_pages, done_by_name, created_at').eq('user_id', accountId).order('created_at', { ascending: false }).limit(50),
       supabase.from('generated_flashcards').select('id, chapter, subject, total_cards, done_by_name, created_at').eq('user_id', accountId).order('created_at', { ascending: false }).limit(50),
     ]);
-    setChats((chatsRes.data as AIChat[]) || []);
+    setChats(((chatsRes.data as any[]) || []).map((r: any) => ({
+      id: r.id,
+      mode: r.kind === 'followup' ? 'Follow-up' : 'AI Chat',
+      query: r.title || (Array.isArray(r.messages) ? (r.messages.find((m: any) => m.role === 'user')?.text || r.title) : ''),
+      response: Array.isArray(r.messages) ? (r.messages.find((m: any) => m.role === 'ai')?.text || '') : '',
+      chapter: r.context_label || null,
+      done_by_name: null,
+      created_at: r.updated_at || r.created_at,
+    })));
     setPages(((pagesRes.data as PageRow[]) || []).filter(p => isDisplayableHistoryUrl(p.url)));
     setArchivedCount(arcRes.count ?? 0);
     setNotes((notesRes.data as any[]) || []);
@@ -169,7 +177,7 @@ export default function HistoryPage() {
     if (!accountId) return;
     const chan = supabase.channel(`history-live-${accountId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'page_history', filter: `user_id=eq.${accountId}` }, () => { fetchData(); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_chats', filter: `user_id=eq.${accountId}` }, () => { fetchData(); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_chat_sessions', filter: `user_id=eq.${accountId}` }, () => { fetchData(); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'generated_notes', filter: `user_id=eq.${accountId}` }, () => { fetchData(); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'generated_flashcards', filter: `user_id=eq.${accountId}` }, () => { fetchData(); })
       .subscribe();
@@ -210,7 +218,7 @@ export default function HistoryPage() {
 
   async function deleteChat(id: string) {
     if (eff.isInvitee) { toast.error('Only the host can delete history.'); return; }
-    await supabase.from('ai_chats').delete().eq('id', id);
+    await supabase.from('ai_chat_sessions').delete().eq('id', id);
     setChats(prev => prev.filter(c => c.id !== id));
     toast.success('Deleted');
   }
@@ -341,7 +349,7 @@ export default function HistoryPage() {
           ) : (
             <div className="space-y-3">
               {flashcards.map(fc => (
-                <Link key={fc.id} href="/flash-cards"
+                <Link key={fc.id} href={`/flash-cards?id=${fc.id}`}
                   className="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface-0)] border border-[var(--border)] hover:border-purple-200 hover:shadow-soft-sm group transition-all">
                   <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/30 flex items-center justify-center flex-shrink-0">
                     <Layers size={14} className="text-purple-500" />

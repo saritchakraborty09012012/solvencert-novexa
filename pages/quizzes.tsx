@@ -10,7 +10,6 @@ import Router from 'next/router';
 
 export default function QuizzesPage() {
   const { user, isGuest, loading: authLoading } = useAuthStore();
-  const [stats] = useState({ totalQuestions: 1247, avgTime: '8 min', concepts: 89 });
   const [recentQuiz, setRecentQuiz] = useState<{ score: number; total: number; subject: string } | null>(null);
   const [quizStats, setQuizStats] = useState<{ taken: number; avg: number; best: number } | null>(null);
 
@@ -71,13 +70,13 @@ export default function QuizzesPage() {
             )}
             <div className="flex flex-wrap gap-3 sm:gap-5 text-xs mt-3">
               <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-3 py-1.5">
-                <Zap size={13} /> {stats.totalQuestions.toLocaleString()} questions generated
+                <Zap size={13} /> AI-generated questions
               </div>
               <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-3 py-1.5">
-                <Clock size={13} /> {stats.avgTime} avg time
+                <Clock size={13} /> Instant answer explanations
               </div>
               <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-3 py-1.5">
-                <Target size={13} /> {stats.concepts} concepts covered
+                <Target size={13} /> Chapter-wise practice
               </div>
             </div>
           </div>

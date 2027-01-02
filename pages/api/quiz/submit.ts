@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { supabase, createUserClient } from '@/lib/supabase';
 import { addWrongQuestion, markWrongQuestionCorrect, updateAfterQuiz } from '@/lib/quiz/shared-knowledge';
+import { isQuizAnswerCorrect } from '@/lib/quiz/grading';
 import type { QuizDifficulty } from '@/types/quiz';
 
 interface AnswerEntry { questionId: string; answer: string; timeSpent: number; }
@@ -22,15 +23,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (!attempt) return res.status(404).json({ error: 'Attempt not found' });
 
     const { data: questions } = await db.from('quiz_questions').select('*').eq('attempt_id', attemptId);
+    if (!questions || questions.length === 0) {
+      console.error('Quiz submit: no persisted questions for attempt', attemptId);
+      return res.status(500).json({ error: 'Quiz questions not found' });
+    }
 
     let correct = 0, incorrect = 0, skipped = 0;
     const weakTopics: string[] = [], strongTopics: string[] = [];
 
-    for (const q of questions || []) {
+    for (const q of questions) {
       const entry = answers.find((a) => a.questionId === q.id);
-      const studentAnswer = entry?.answer || null;
+      const studentAnswer = entry?.answer?.trim() ? entry.answer : null;
       const isSkipped = !studentAnswer;
-      const isCorrect = studentAnswer === q.correct_answer;
+      const isCorrect = !isSkipped && isQuizAnswerCorrect(studentAnswer, q.correct_answer, q.options);
 
       if (isSkipped) skipped++;
       else if (isCorrect) { correct++; strongTopics.push(q.topic); }

@@ -1,4 +1,4 @@
-﻿import { generateGeminiContent } from '@/lib/gemini';
+﻿import { generateGeminiWithFallback } from '@/lib/gemini';
 import {
   MockQuestion,
   MockTest,
@@ -7,30 +7,20 @@ import {
 } from './types';
 import { CLASS_9_KNOWLEDGE } from './question-bank';
 
-const MODEL_CHAIN = ['gemini-3.6-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
-
 async function generateWithFallback(params: {
   contents: string;
   config?: Record<string, unknown>;
 }): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY || '';
-  let lastError: unknown = null;
-  for (const model of MODEL_CHAIN) {
-    try {
-      const response = await generateGeminiContent({
-        model,
-        contents: [{ role: 'user', parts: [{ text: params.contents }] }],
-        config: params.config as { temperature?: number; maxOutputTokens?: number },
-        apiKey,
-      });
-      const text = response.text || '';
-      if (text.trim()) return text;
-      lastError = new Error('Empty response from ' + model);
-    } catch (err) {
-      lastError = err;
-    }
-  }
-  throw lastError instanceof Error ? lastError : new Error('All models failed');
+  const result = await generateGeminiWithFallback({
+    contents: [{ role: 'user', parts: [{ text: params.contents }] }],
+    config: params.config as { temperature?: number; maxOutputTokens?: number },
+    apiKey,
+    timeoutMs: 25000,
+    budgetMs: 55000,
+    maxAttemptsPerModel: 1,
+  });
+  return result.text;
 }
 
 interface TypeDistribution {

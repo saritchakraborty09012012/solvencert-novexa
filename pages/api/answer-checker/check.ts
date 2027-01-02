@@ -1,9 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { generateGeminiContent } from '@/lib/gemini'
+import { generateGeminiWithFallback } from '@/lib/gemini'
 import JSZip from 'jszip'
-
-const PRIMARY_MODEL = 'gemini-3.6-flash'
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
 
 export const config = { api: { bodyParser: { sizeLimit: '18mb' } } }
 
@@ -179,7 +176,7 @@ async function extractDocText(name: string, mime: string, buf: Buffer): Promise<
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'GET') {
-    return res.json({ configured: Boolean(process.env.GEMINI_API_KEY || process.env.GEMINI_FLASHCARD_KEY), model: PRIMARY_MODEL })
+    return res.json({ configured: Boolean(process.env.GEMINI_API_KEY || process.env.GEMINI_FLASHCARD_KEY), model: 'gemini-flash-lite-latest' })
   }
   if (req.method !== 'POST') {
     return res.status(405).json({ error: { code: 'METHOD', message: 'Method not allowed.' } })
@@ -262,39 +259,39 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   let lastError: unknown = null
 
+  let raw = ''
   for (const apiKey of apiKeys) {
-    for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
-      try {
-        const response = await generateGeminiContent({
-          model,
-          contents,
-          config: {
-            systemInstruction: SYSTEM_PROMPT,
-            responseMimeType: 'application/json',
-            temperature: 0.15,
-            maxOutputTokens: 8192,
-          },
-          apiKey,
-        })
-
-        const raw = response.text?.trim()
-        if (!raw) {
-          return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
-        }
-
-        const parsed = extractJson(raw)
-        if (!parsed || !Array.isArray(parsed.annotations)) {
-          return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse the evaluation. Please retry.' } })
-        }
-
-        return res.json({ result: parsed })
-      } catch (err) {
-        lastError = err
-      }
+    try {
+      const result = await generateGeminiWithFallback({
+        contents,
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
+          responseMimeType: 'application/json',
+          temperature: 0.15,
+          maxOutputTokens: 8192,
+        },
+        apiKey,
+        timeoutMs: 20000,
+        budgetMs: 45000,
+        maxAttemptsPerModel: 1,
+      })
+      raw = result.text
+      break
+    } catch (err) {
+      lastError = err
     }
   }
 
-  const message = lastError instanceof Error ? lastError.message : String(lastError)
-  console.error('[answer-checker] all Gemini attempts failed:', message)
-  return res.status(502).json({ error: friendlyError(message) })
+  if (!raw) {
+    const message = lastError instanceof Error ? lastError.message : String(lastError)
+    console.error('[answer-checker] all Gemini attempts failed:', message)
+    return res.status(502).json({ error: friendlyError(message) })
+  }
+
+  const parsed = extractJson(raw)
+  if (!parsed || !Array.isArray(parsed.annotations)) {
+    return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse the evaluation. Please retry.' } })
+  }
+
+  return res.json({ result: parsed })
 }

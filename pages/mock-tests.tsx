@@ -11,15 +11,26 @@ import { useFeedbackStore } from '@/store/feedbackStore';
 
 export default function MockTestsPage() {
   const { user, isGuest, loading: authLoading } = useAuthStore();
-  const { status } = useMockTestStore();
+  const { status, results, loadPreviousResults } = useMockTestStore();
   const showAiRatingFor = useFeedbackStore(s => s.showAiRatingFor);
-  const [stats] = useState({ totalTests: 342, avgTime: '28 min', accuracy: '76%' });
 
   const showChrome = status !== 'in-progress';
 
   useEffect(() => {
+    if (!isGuest && user) loadPreviousResults();
+  }, [isGuest, user, loadPreviousResults]);
+
+  useEffect(() => {
     if (status === 'submitted') showAiRatingFor('ai-mock-test');
   }, [status, showAiRatingFor]);
+
+  const latestResult = results[0] || null;
+  const avgAccuracy = results.length > 0
+    ? Math.round(results.reduce((sum, r) => sum + (r.accuracy || 0), 0) / results.length)
+    : null;
+  const bestScore = results.length > 0
+    ? Math.max(...results.map(r => r.percentage || 0))
+    : null;
 
   if (authLoading) {
     return (
@@ -62,13 +73,13 @@ export default function MockTestsPage() {
                 )}
                 <div className="flex flex-wrap gap-3 sm:gap-5 text-xs mt-3">
                   <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-3 py-1.5">
-                    <Zap size={13} /> {stats.totalTests.toLocaleString()} tests taken
+                    <Zap size={13} /> AI-generated papers
                   </div>
                   <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-3 py-1.5">
-                    <Clock size={13} /> {stats.avgTime} avg time
+                    <Clock size={13} /> Exam-style timer
                   </div>
                   <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-3 py-1.5">
-                    <Target size={13} /> {stats.accuracy} avg accuracy
+                    <Target size={13} /> Detailed analysis
                   </div>
                 </div>
               </div>
@@ -78,10 +89,34 @@ export default function MockTestsPage() {
             {!isGuest && user && (
               <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
                 {[
-                  { icon: Trophy, label: 'Last Test', value: '—', sub: 'No tests yet', color: 'text-amber-500' },
-                  { icon: TrendingUp, label: 'Streak', value: '0 days', sub: 'Start today!', color: 'text-orange-500' },
-                  { icon: Target, label: 'Accuracy', value: '—', sub: 'Take a test first', color: 'text-green-500' },
-                  { icon: Brain, label: 'Level', value: '1', sub: '0 XP', color: 'text-purple-500' },
+                  {
+                    icon: Trophy,
+                    label: 'Last Test',
+                    value: latestResult ? `${latestResult.score}/${latestResult.totalMarks}` : '-',
+                    sub: latestResult ? `${Math.round(latestResult.percentage)}%` : 'No tests yet',
+                    color: 'text-amber-500',
+                  },
+                  {
+                    icon: TrendingUp,
+                    label: 'Tests Taken',
+                    value: String(results.length),
+                    sub: results.length > 0 ? 'Completed tests' : 'Take a test first',
+                    color: 'text-orange-500',
+                  },
+                  {
+                    icon: Target,
+                    label: 'Avg Accuracy',
+                    value: avgAccuracy != null ? `${avgAccuracy}%` : '-',
+                    sub: 'Across your tests',
+                    color: 'text-green-500',
+                  },
+                  {
+                    icon: Brain,
+                    label: 'Best Score',
+                    value: bestScore != null ? `${Math.round(bestScore)}%` : '-',
+                    sub: 'Highest percentage',
+                    color: 'text-purple-500',
+                  },
                 ].map(({ icon: Icon, label, value, sub, color }) => (
                   <div key={label} className="card p-4 group hover:border-[var(--brand-primary)]/30 transition-all">
                     <Icon size={18} className={`${color} mb-2`} />
@@ -104,11 +139,11 @@ export default function MockTestsPage() {
                 <h2 className="text-sm font-semibold text-[var(--text-primary)] mb-3">Quick Links</h2>
                 <div className="space-y-2">
                   {[
-                    { icon: History, label: 'View History', desc: 'Review your past mock test attempts and scores' },
-                    { icon: BarChart3, label: 'Analytics', desc: 'Detailed performance insights and trends' },
-                    { icon: BookOpen, label: 'Wrong Questions Review', desc: 'Revisit questions you got wrong' },
-                  ].map(({ icon: Icon, label, desc }) => (
-                    <div key={label} className="card p-4 flex items-center justify-between group hover:border-[var(--brand-primary)]/30 transition-all">
+                    { href: '/mock-tests/history', icon: History, label: 'View History', desc: 'Review your past mock test attempts and scores' },
+                    { href: '/mock-tests/analytics', icon: BarChart3, label: 'Analytics', desc: 'Detailed performance insights and trends' },
+                    { href: '/mock-tests/wrong-questions', icon: BookOpen, label: 'Wrong Questions Review', desc: 'Revisit questions you got wrong' },
+                  ].map(({ href, icon: Icon, label, desc }) => (
+                    <Link key={href} href={href} className="card p-4 flex items-center justify-between group hover:border-[var(--brand-primary)]/30 transition-all">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-[var(--surface-0)] flex items-center justify-center border border-[var(--border)]">
                           <Icon size={16} className="text-[var(--brand-primary)]" />
@@ -119,7 +154,7 @@ export default function MockTestsPage() {
                         </div>
                       </div>
                       <ChevronRight size={16} className="text-[var(--text-muted)] group-hover:text-[var(--brand-primary)] transition-colors" />
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </section>

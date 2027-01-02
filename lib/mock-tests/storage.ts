@@ -95,20 +95,22 @@ function mapSupabaseResults(data: any[]): TestResult[] {
 function mapSupabaseWrongQuestions(data: any[]): WrongQuestion[] {
   return data.map((row) => ({
     id: row.id,
-    questionId: row.question_id ?? row.id,
+    questionId: row.id,
     question: row.question_text,
-    type: row.question_type,
-    chapter: row.chapter,
+    type: (row.question_type || 'mcq') as WrongQuestion['type'],
+    chapter: row.chapter || '',
     subject: row.subject,
-    difficulty: row.difficulty,
-    correctAnswer: row.correct_answer,
-    selectedAnswer: row.selected_answer,
-    explanation: row.explanation,
-    concept: row.concept,
-    timesWrong: row.times_wrong,
-    timesCorrect: row.times_correct,
-    lastAttempted: row.last_attempted,
-    mastered: row.mastered,
+    // The wrong_questions table does not store difficulty; keep a sensible
+    // default for the UI instead of reading a missing column.
+    difficulty: 'moderate',
+    correctAnswer: row.correct_answer || '',
+    selectedAnswer: row.student_answer || '',
+    explanation: row.explanation || '',
+    concept: row.related_concept || '',
+    timesWrong: row.times_seen ?? 0,
+    timesCorrect: row.times_correct ?? 0,
+    lastAttempted: row.last_seen_at || row.updated_at || row.created_at || '',
+    mastered: Boolean(row.mastered),
   }))
 }
 
@@ -216,18 +218,18 @@ export function clearCurrentAttempt(): void {
 // Test results (Supabase primary)
 // ---------------------------------------------------------------------------
 
-export async function saveTestResult(result: TestResult): Promise<void> {
+export async function saveTestResult(result: TestResult): Promise<string | null> {
   const results = getStorageItem<TestResult[]>(KEYS.RESULTS, [])
   const updated = [result, ...results.filter((r) => r.id !== result.id)].slice(0, MAX_RESULTS)
   setStorageItem(KEYS.RESULTS, updated)
 
   if (_currentUserId) {
     try {
-      await supabase.from('mock_test_results').insert({
-        id: result.id,
+      const { error } = await supabase.from('mock_test_results').insert({
+        id: result.id || crypto.randomUUID(),
         user_id: _currentUserId,
-        test_id: result.testId,
-        attempt_id: result.attemptId,
+        test_id: result.testId || '',
+        attempt_id: result.attemptId || '',
         config: result.config,
         score: result.score,
         total_marks: result.totalMarks,
@@ -249,10 +251,17 @@ export async function saveTestResult(result: TestResult): Promise<void> {
         recommendations: result.recommendations,
         submitted_at: result.submittedAt,
       })
-    } catch {
-      // Supabase insert failed; localStorage already saved
+      if (error) {
+        console.error('Failed to save mock test result to Supabase:', error.message)
+        return error.message
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      console.error('Failed to save mock test result to Supabase:', message)
+      return message
     }
   }
+  return null
 }
 
 export async function getTestResultsAsync(): Promise<TestResult[]> {
@@ -314,36 +323,58 @@ export async function saveWrongQuestions(questions: WrongQuestion[]): Promise<vo
   setStorageItem(KEYS.WRONG_QUESTIONS, merged)
 
   if (_currentUserId) {
-    try {
-      for (const q of questions) {
-        const existingQ = merged.find((m) => m.question === q.question)
-        const upsertPayload: Record<string, any> = {
-          user_id: _currentUserId,
-          question_text: q.question,
-          question_type: q.type,
-          chapter: q.chapter,
-          subject: q.subject,
-          difficulty: q.difficulty,
-          correct_answer: q.correctAnswer,
-          selected_answer: q.selectedAnswer,
-          explanation: q.explanation,
-          concept: q.concept,
-          times_wrong: existingQ?.timesWrong ?? q.timesWrong,
-          times_correct: q.timesCorrect,
-          mastered: q.mastered,
-          last_attempted: q.lastAttempted || new Date().toISOString(),
-        }
+    for (const q of questions) {
+      try {
+        const now = new Date().toISOString()
+        const subject = q.subject || 'General'
+        const { data: existingRow } = await supabase
+          .from('wrong_questions')
+          .select('id, times_seen')
+          .eq('user_id', _currentUserId)
+          .eq('question_text', q.question)
+          .eq('subject', subject)
+          .limit(1)
+          .maybeSingle()
 
-        if (q.id) {
-          upsertPayload.id = q.id
+        if (existingRow) {
+          const { error } = await supabase
+            .from('wrong_questions')
+            .update({
+              question_type: q.type,
+              chapter: q.chapter || null,
+              correct_answer: q.correctAnswer || '',
+              student_answer: q.selectedAnswer || '',
+              explanation: q.explanation || '',
+              related_concept: q.concept || '',
+              times_seen: (existingRow.times_seen || 0) + 1,
+              times_correct: 0,
+              mastered: false,
+              last_seen_at: q.lastAttempted || now,
+              updated_at: now,
+            })
+            .eq('id', existingRow.id)
+          if (error) console.error('Failed to update wrong question:', error.message)
+        } else {
+          const { error } = await supabase.from('wrong_questions').insert({
+            user_id: _currentUserId,
+            question_text: q.question,
+            question_type: q.type || 'mcq',
+            subject,
+            chapter: q.chapter || null,
+            correct_answer: q.correctAnswer || '',
+            student_answer: q.selectedAnswer || '',
+            explanation: q.explanation || '',
+            related_concept: q.concept || '',
+            times_seen: 1,
+            times_correct: 0,
+            mastered: false,
+            last_seen_at: q.lastAttempted || now,
+          })
+          if (error) console.error('Failed to insert wrong question:', error.message)
         }
-
-        await supabase.from('wrong_questions').upsert(upsertPayload, {
-          onConflict: 'user_id,question_text',
-        })
+      } catch (err) {
+        console.error('Failed to save wrong question:', err)
       }
-    } catch {
-      // Supabase upsert failed; localStorage already saved
     }
   }
 }
@@ -402,25 +433,29 @@ export function updateWrongQuestion(id: string, updates: Partial<WrongQuestion>)
   setStorageItem(KEYS.WRONG_QUESTIONS, all)
 
   if (_currentUserId) {
+    const payload: Record<string, unknown> = {
+      updated_at: new Date().toISOString(),
+    }
+    if (updates.question !== undefined) payload.question_text = updates.question
+    if (updates.type !== undefined) payload.question_type = updates.type
+    if (updates.chapter !== undefined) payload.chapter = updates.chapter
+    if (updates.subject !== undefined) payload.subject = updates.subject
+    if (updates.correctAnswer !== undefined) payload.correct_answer = updates.correctAnswer
+    if (updates.selectedAnswer !== undefined) payload.student_answer = updates.selectedAnswer
+    if (updates.explanation !== undefined) payload.explanation = updates.explanation
+    if (updates.concept !== undefined) payload.related_concept = updates.concept
+    if (updates.timesWrong !== undefined) payload.times_seen = updates.timesWrong
+    if (updates.timesCorrect !== undefined) payload.times_correct = updates.timesCorrect
+    if (updates.mastered !== undefined) payload.mastered = updates.mastered
+    if (updates.lastAttempted !== undefined) payload.last_seen_at = updates.lastAttempted
+
     supabase
       .from('wrong_questions')
-      .update({
-        ...(updates.question !== undefined && { question_text: updates.question }),
-        ...(updates.type !== undefined && { question_type: updates.type }),
-        ...(updates.chapter !== undefined && { chapter: updates.chapter }),
-        ...(updates.subject !== undefined && { subject: updates.subject }),
-        ...(updates.difficulty !== undefined && { difficulty: updates.difficulty }),
-        ...(updates.correctAnswer !== undefined && { correct_answer: updates.correctAnswer }),
-        ...(updates.selectedAnswer !== undefined && { selected_answer: updates.selectedAnswer }),
-        ...(updates.explanation !== undefined && { explanation: updates.explanation }),
-        ...(updates.concept !== undefined && { concept: updates.concept }),
-        ...(updates.timesWrong !== undefined && { times_wrong: updates.timesWrong }),
-        ...(updates.timesCorrect !== undefined && { times_correct: updates.timesCorrect }),
-        ...(updates.mastered !== undefined && { mastered: updates.mastered }),
-        ...(updates.lastAttempted !== undefined && { last_attempted: updates.lastAttempted }),
-      })
+      .update(payload)
       .eq('id', id)
-      .then(() => {}, () => {})
+      .then(({ error }) => {
+        if (error) console.error('Failed to update wrong question:', error.message)
+      }, () => {})
   }
 }
 

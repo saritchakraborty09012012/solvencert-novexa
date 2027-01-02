@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import {
   Pen, Square, Circle as CircleIcon, Type, Trash2,
   Download, Users, MessageCircle, X, Send, Loader2,
-  Minus, Eraser, RotateCcw, ChevronRight, Copy, Plus, LogIn
+  Minus, Eraser, RotateCcw, ChevronRight, Copy, Plus, LogIn, LogOut
 } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import AutoGrowTextarea from '@/components/features/AutoGrowTextarea';
@@ -87,8 +87,9 @@ export default function StudyRoomPage() {
   const [boardVersion, setBoardVersion] = useState(0);   // bumps → AI context refreshes
 
   // ── Live room state ────────────────────────────────────────────────────
-  const [roomStatus,   setRoomStatus]   = useState<'checking' | 'ready' | 'not-found'>('checking');
+  const [roomStatus,   setRoomStatus]   = useState<'checking' | 'ready' | 'not-found' | 'full'>('checking');
   const [maxMembers,   setMaxMembers]   = useState(5);
+  const [hostId,       setHostId]       = useState<string | null>(null);
   const [participants, setParticipants] = useState<{ name: string }[]>([]);
   const channelRef = useRef<RealtimeChannel | null>(null);
 
@@ -119,7 +120,13 @@ export default function StudyRoomPage() {
       const { data } = await supabase.from('study_sessions').select('*').eq('code', code).eq('is_active', true).maybeSingle();
       if (cancelled) return;
       if (!data) { setRoomStatus('not-found'); return; }
-      setMaxMembers(data.max_members || 5);
+      if (data.expires_at && new Date(data.expires_at).getTime() <= Date.now()) {
+        setRoomStatus('not-found');
+        return;
+      }
+      const cap = data.max_members || 5;
+      setMaxMembers(cap);
+      setHostId(data.host_id || null);
       setRoomStatus('ready');
 
       const channel = supabase.channel(`study-room-${code}`, { config: { presence: { key: user.id } } });
@@ -129,10 +136,22 @@ export default function StudyRoomPage() {
         .on('presence', { event: 'sync' }, () => {
           const state = channel.presenceState<{ name: string }>();
           setParticipants(Object.values(state).flat());
+          // Enforce max_members: non-host participants beyond the cap are
+          // removed from the room immediately.
+          const memberCount = Object.keys(state).length;
+          if (memberCount > cap && user.id !== data.host_id) {
+            channel.untrack().then(() => channel.unsubscribe(), () => {});
+            channelRef.current = null;
+            setRoomStatus('full');
+          }
         })
         .on('broadcast', { event: 'draw' }, ({ payload }) => applyRemoteStroke(payload))
         .on('broadcast', { event: 'clear' }, () => clearCanvas(false))
         .on('broadcast', { event: 'chat' }, ({ payload }) => setMessages(prev => [...prev, payload]))
+        .on('broadcast', { event: 'room-ended' }, () => {
+          toast('The host ended this room.');
+          router.push('/study-room');
+        })
         .subscribe(async status => {
           if (status === 'SUBSCRIBED') {
             await channel.track({ name: user.full_name || 'Student' });
@@ -176,12 +195,48 @@ export default function StudyRoomPage() {
     if (!target) return;
     setJoiningRoom(true);
     try {
-      const { data } = await supabase.from('study_sessions').select('code').eq('code', target).eq('is_active', true).maybeSingle();
+      const { data } = await supabase.from('study_sessions').select('code, expires_at').eq('code', target).eq('is_active', true).maybeSingle();
       if (!data) { toast.error('Room not found or expired.'); return; }
+      if (data.expires_at && new Date(data.expires_at).getTime() <= Date.now()) {
+        toast.error('Room has expired.');
+        return;
+      }
       router.push(`/study-room?code=${target}`);
     } finally {
       setJoiningRoom(false);
     }
+  }
+
+  async function endRoom() {
+    if (!code || !user) return;
+    const { error } = await supabase
+      .from('study_sessions')
+      .update({ is_active: false })
+      .eq('code', code)
+      .eq('host_id', user.id);
+    if (error) {
+      toast.error('Could not end the room. Try again.');
+      return;
+    }
+    try {
+      channelRef.current?.send({ type: 'broadcast', event: 'room-ended', payload: {} });
+      await channelRef.current?.untrack();
+      channelRef.current?.unsubscribe();
+    } catch {
+      // Ignore cleanup errors
+    }
+    toast.success('Room ended');
+    router.push('/study-room');
+  }
+
+  async function leaveRoom() {
+    try {
+      await channelRef.current?.untrack();
+      channelRef.current?.unsubscribe();
+    } catch {
+      // Ignore cleanup errors
+    }
+    router.push('/study-room');
   }
 
   function copyInviteLink() {
@@ -635,6 +690,20 @@ export default function StudyRoomPage() {
   }
 
   // ── Invalid or expired code ─────────────────────────────────────────────
+  if (roomStatus === 'full') {
+    return (
+      <Layout title="Study Room | SolveNCERT" noFooter>
+        <div className="max-w-md mx-auto px-6 py-16 text-center">
+          <p className="font-semibold text-[var(--text-primary)] mb-2">Room is full</p>
+          <p className="text-sm text-[var(--text-muted)] mb-6">This study room has reached its member limit.</p>
+          <button onClick={() => router.push('/study-room')} className="btn-primary inline-flex">
+            Back to Study Room <ChevronRight size={14} />
+          </button>
+        </div>
+      </Layout>
+    );
+  }
+
   if (roomStatus === 'not-found') {
     return (
       <Layout title="Study Room | SolveNCERT" noFooter>
@@ -734,6 +803,15 @@ export default function StudyRoomPage() {
             <button onClick={copyInviteLink} className="glass px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs text-[var(--text-secondary)] hover:text-blue-500 transition-colors">
               <Copy size={12} className="text-blue-500" /> Invite
             </button>
+            {hostId && user && hostId === user.id ? (
+              <button onClick={endRoom} className="glass px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs text-red-500 hover:text-red-600 transition-colors">
+                <LogOut size={12} /> End Room
+              </button>
+            ) : (
+              <button onClick={leaveRoom} className="glass px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs text-[var(--text-secondary)] hover:text-red-500 transition-colors">
+                <LogOut size={12} /> Leave
+              </button>
+            )}
             <button
               onClick={() => setChatOpen(!chatOpen)}
               className="glass px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs text-[var(--text-secondary)] hover:text-blue-500 transition-colors"

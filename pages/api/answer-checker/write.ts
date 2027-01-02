@@ -1,8 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { generateGeminiContent } from '@/lib/gemini'
-
-const PRIMARY_MODEL = 'gemini-3.6-flash'
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+import { generateGeminiWithFallback } from '@/lib/gemini'
 
 export const config = { api: { bodyParser: { sizeLimit: '2mb' } } }
 
@@ -78,32 +75,32 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   let lastError: unknown = null
 
+  let text = ''
   for (const apiKey of apiKeys) {
-    for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
-      try {
-        const response = await generateGeminiContent({
-          model,
-          contents: [{ role: 'user' as const, parts: [{ text: prompt }] }],
-          config: {
-            systemInstruction: SYSTEM_PROMPT,
-            temperature: 0.4,
-            maxOutputTokens: 4096,
-          },
-          apiKey,
-        })
-
-        const text = response.text?.trim()
-        if (!text) {
-          return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
-        }
-
-        return res.json({ answer: text.replace(/^```(?:markdown)?\s*|\s*```$/g, '').trim() })
-      } catch (err) {
-        lastError = err
-      }
+    try {
+      const result = await generateGeminiWithFallback({
+        contents: [{ role: 'user' as const, parts: [{ text: prompt }] }],
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
+          temperature: 0.4,
+          maxOutputTokens: 4096,
+        },
+        apiKey,
+        timeoutMs: 20000,
+        budgetMs: 45000,
+        maxAttemptsPerModel: 1,
+      })
+      text = result.text
+      break
+    } catch (err) {
+      lastError = err
     }
   }
 
-  const message = lastError instanceof Error ? lastError.message : String(lastError)
-  return res.status(502).json({ error: friendlyError(message) })
+  if (!text) {
+    const message = lastError instanceof Error ? lastError.message : String(lastError)
+    return res.status(502).json({ error: friendlyError(message) })
+  }
+
+  return res.json({ answer: text.replace(/^```(?:markdown)?\s*|\s*```$/g, '').trim() })
 }

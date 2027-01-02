@@ -5,29 +5,9 @@ import QuestionCard from '@/components/quiz/QuestionCard';
 import QuizTimer from '@/components/quiz/QuizTimer';
 import QuizProgress from '@/components/quiz/QuizProgress';
 import { supabase } from '@/lib/supabase';
+import { isQuizAnswerCorrect as isAnswerCorrect } from '@/lib/quiz/grading';
 import { ArrowLeft, SkipForward, AlertTriangle, Flag } from 'lucide-react';
 import toast from 'react-hot-toast';
-
-function isAnswerCorrect(student: string, correct: string, options?: string[]): boolean {
-  if (!student || !correct) return false;
-  const s = student.trim().toLowerCase();
-  const c = correct.trim().toLowerCase();
-  if (s === c) return true;
-  const sM = s.match(/^([a-d])[\.\)\s]/);
-  const cM = c.match(/^([a-d])[\.\)\s]/);
-  if (sM && cM) return sM[1] === cM[1];
-  if (sM && options) {
-    const opt = (options[sM[1].charCodeAt(0) - 97] || '').trim().toLowerCase().replace(/^[a-d][\.\)\s]\s*/, '');
-    if (opt && (opt === c.replace(/^[a-d][\.\)\s]\s*/, '') || opt === c)) return true;
-  }
-  if (cM && options) {
-    const opt = (options[cM[1].charCodeAt(0) - 97] || '').trim().toLowerCase().replace(/^[a-d][\.\)\s]\s*/, '');
-    if (opt && (s === opt || s === (options[cM[1].charCodeAt(0) - 97] || '').trim().toLowerCase())) return true;
-  }
-  const sStr = s.replace(/^[a-d][\.\)\s]\s*/, '');
-  const cStr = c.replace(/^[a-d][\.\)\s]\s*/, '');
-  return sStr.length > 0 && sStr === cStr;
-}
 
 export default function QuizPage() {
   const router = useRouter();

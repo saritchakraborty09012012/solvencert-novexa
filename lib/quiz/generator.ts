@@ -3,8 +3,8 @@ import { QuizConfig, QuizQuestion, QuestionType, QuizDifficulty } from '@/types/
 import { buildQuizContext, getSubjectKnowledge } from '@/lib/quiz/knowledge-base';
 import { getWrongQuestions } from '@/lib/quiz/shared-knowledge';
 
-const PRIMARY_MODEL = 'gemini-3.6-flash';
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+const PRIMARY_MODEL = 'gemini-flash-lite-latest';
+const FALLBACK_MODELS = ['gemini-3.6-flash', 'gemini-flash-latest'];
 
 const QUESTION_TYPES: Record<QuizDifficulty, QuestionType[]> = {
   easy: ['mcq', 'match_following'],
@@ -112,10 +112,13 @@ export async function generateQuiz(
   const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
   let lastError: unknown = null;
+  const deadline = Date.now() + 50000;
 
   for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
-    const maxAttempts = 2;
+    const maxAttempts = model === PRIMARY_MODEL ? 2 : 1;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 1500) break;
       try {
         const response = await generateGeminiContent({
           model,
@@ -127,6 +130,7 @@ export async function generateQuiz(
             maxOutputTokens: Math.min(4096, 400 + 350 * numQuestions),
           },
           apiKey,
+          timeoutMs: Math.min(15000, remaining),
         });
 
         const responseText = (response.text || '').trim();
@@ -142,8 +146,18 @@ export async function generateQuiz(
         const rawQuestions = (JSON.parse(jsonMatch[0]) as any[])
           .filter((q) => Array.isArray(q.options) && q.options.length >= 2);
 
+        const normalizeDifficulty = (value: unknown): QuizDifficulty => {
+          const v = String(value || '').toLowerCase();
+          if (v === 'easy') return 'easy';
+          if (v === 'hard') return 'hard';
+          if (v === 'moderate' || v === 'medium') return 'moderate';
+          return difficulty;
+        };
+
         const questions: QuizQuestion[] = rawQuestions.map((q, idx) => ({
-          id: `q_${Date.now()}_${idx}`,
+          // quiz_questions.id is a UUID column; the same id is returned to the
+          // client and used to save answers/submit the attempt.
+          id: crypto.randomUUID(),
           index: idx,
           type: ['mcq', 'assertion_reason', 'match_following'].includes(q.type) ? q.type : 'mcq',
           text: q.text || '',
@@ -155,7 +169,7 @@ export async function generateQuiz(
           explanation: q.explanation || '',
           relatedConcept: q.relatedConcept || '',
           revisionTip: q.revisionTip || '',
-          difficulty: q.difficulty || difficulty,
+          difficulty: normalizeDifficulty(q.difficulty),
           topic: q.topic || chapter || '',
           marks: q.marks || 1,
         }));
@@ -167,7 +181,7 @@ export async function generateQuiz(
 
         if (isModelMissing(message)) break;
 
-        if (isRetryable(message) && attempt < maxAttempts) {
+        if (isRetryable(message) && attempt < maxAttempts && Date.now() + 1500 < deadline) {
           await delay(attempt * 800);
           continue;
         }

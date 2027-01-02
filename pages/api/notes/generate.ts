@@ -1,8 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { generateGeminiContent } from '@/lib/gemini'
-
-const PRIMARY_MODEL = 'gemini-3.6-flash'
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+import { generateGeminiWithFallback } from '@/lib/gemini'
 
 function friendlyError(message: string): { code: string; message: string } {
   if (/api key|forbidden|401|403|permission|invalid api/i.test(message)) {
@@ -98,51 +95,48 @@ ${body.instructions ? `\n\nSpecial Instructions from student:\n${body.instructio
 
 Generate detailed notes covering all topics in this chapter. Return as JSON with the specified structure.`
 
-  let lastError: unknown = null
+  let raw = ''
+  try {
+    const result = await generateGeminiWithFallback({
+      contents: [{ role: 'user', parts: [{ text: userMessage }] }],
+      config: {
+        systemInstruction: NOTES_SYSTEM_PROMPT,
+        responseMimeType: 'application/json',
+        temperature: 0.7,
+        maxOutputTokens: 65536,
+      },
+      apiKey,
+      timeoutMs: 20000,
+      budgetMs: 50000,
+    })
+    raw = result.text
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error('Notes generation error:', message)
+    const friendly = friendlyError(message)
+    if (process.env.NODE_ENV === 'development' && message) (friendly as any).detail = message.slice(0, 500)
+    return res.status(502).json({ error: friendly })
+  }
 
-  for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
-    try {
-      const response = await generateGeminiContent({
-        model,
-        contents: [{ role: 'user', parts: [{ text: userMessage }] }],
-        config: {
-          systemInstruction: NOTES_SYSTEM_PROMPT,
-          responseMimeType: 'application/json',
-          temperature: 0.7,
-          maxOutputTokens: 65536,
-        },
-        apiKey,
-      })
+  if (!raw) {
+    return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
+  }
 
-      const raw = response.text?.trim()
-      if (!raw) {
-        return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI service returned an empty response.' } })
-      }
-
-      let parsed: Record<string, unknown>
+  let parsed: Record<string, unknown>
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    const match = raw.match(/\{[\s\S]*\}/)
+    if (match) {
       try {
-        parsed = JSON.parse(raw)
+        parsed = JSON.parse(match[0])
       } catch {
-        const match = raw.match(/\{[\s\S]*\}/)
-        if (match) {
-          parsed = JSON.parse(match[0])
-        } else {
-          return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response.' } })
-        }
+        return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response.' } })
       }
-
-      return res.json({ notes: parsed })
-    } catch (err) {
-      lastError = err
-      const message = err instanceof Error ? err.message : String(err)
-      if (/(not found|404|not supported|does not exist|invalid argument.*model)/i.test(message)) continue
-      break
+    } else {
+      return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response.' } })
     }
   }
 
-  const message = lastError instanceof Error ? lastError.message : String(lastError)
-  console.error('Notes generation error:', message)
-  const friendly = friendlyError(message)
-  if (process.env.NODE_ENV === 'development' && message) (friendly as any).detail = message.slice(0, 500)
-  return res.status(502).json({ error: friendly })
+  return res.json({ notes: parsed })
 }

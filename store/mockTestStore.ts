@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import toast from 'react-hot-toast';
 import type {
   TestConfig,
   MockTest,
@@ -109,11 +110,19 @@ function processSubmittedTest(
   test: MockTest,
   answers: AnswerRecord[],
   config: TestConfig,
-  startTime: Date | string
+  startTime: Date | string,
+  attemptId: string
 ): TestResult {
   const startMs = startTime instanceof Date ? startTime.getTime() : new Date(startTime).getTime();
-  const timeSpent = Math.floor((Date.now() - startMs) / 1000);
-  return calculateResults(test.questions, answers, config, timeSpent);
+  const timeSpent = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+  const base = calculateResults(test.questions, answers, config, timeSpent);
+  return {
+    ...base,
+    id: crypto.randomUUID(),
+    testId: test.id,
+    attemptId,
+    timeLimit: test.timeLimit || 0,
+  };
 }
 
 function updateSharedLearningData(
@@ -316,7 +325,7 @@ export const useMockTestStore = create<MockTestState>((set, get) => ({
     const { test, answers, config, attempt } = get();
     if (!test || !config || !attempt) return;
 
-    const result = processSubmittedTest(test, answers, config, attempt.startTime);
+    const result = processSubmittedTest(test, answers, config, attempt.startTime, attempt.id);
 
     // Fire-and-forget: save wrong questions to Supabase
     const wrongQuestions = collectWrongQuestions(answers, test.questions);
@@ -327,8 +336,10 @@ export const useMockTestStore = create<MockTestState>((set, get) => ({
     // Fire-and-forget: update shared learning data in Supabase
     updateSharedLearningData(result, answers, test.questions);
 
-    // Save result to Supabase + localStorage
-    saveTestResult(result);
+    // Save result to Supabase + localStorage; surface any cloud-sync failure
+    saveTestResult(result).then((err) => {
+      if (err) toast.error('Result saved on this device, but cloud sync failed.');
+    });
     clearAutosavedProgress();
     clearCurrentTest();
     clearCurrentAttempt();
@@ -344,7 +355,7 @@ export const useMockTestStore = create<MockTestState>((set, get) => ({
     const { test, answers, config, attempt } = get();
     if (!test || !config || !attempt) return;
 
-    const result = processSubmittedTest(test, answers, config, attempt.startTime);
+    const result = processSubmittedTest(test, answers, config, attempt.startTime, attempt.id);
 
     // Fire-and-forget: save wrong questions to Supabase
     const wrongQuestions = collectWrongQuestions(answers, test.questions);
@@ -355,8 +366,10 @@ export const useMockTestStore = create<MockTestState>((set, get) => ({
     // Fire-and-forget: update shared learning data in Supabase
     updateSharedLearningData(result, answers, test.questions);
 
-    // Save result to Supabase + localStorage
-    saveTestResult(result);
+    // Save result to Supabase + localStorage; surface any cloud-sync failure
+    saveTestResult(result).then((err) => {
+      if (err) toast.error('Result saved on this device, but cloud sync failed.');
+    });
     clearAutosavedProgress();
     clearCurrentTest();
 

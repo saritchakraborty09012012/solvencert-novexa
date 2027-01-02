@@ -126,6 +126,8 @@ export default function TestSetup() {
         id: crypto.randomUUID(),
         config: testConfig,
         questions: data.questions,
+        totalQuestions: data.questions.length,
+        totalMarks: data.questions.reduce((sum: number, q: any) => sum + (q.marks || 0), 0),
         createdAt: new Date(),
         timeLimit: estimatedTime * 60,
       }

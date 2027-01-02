@@ -1,10 +1,8 @@
 ﻿import type { NextApiRequest, NextApiResponse } from 'next';
-import { generateGeminiContent } from '@/lib/gemini';
+import { generateGeminiWithFallback } from '@/lib/gemini';
 import { supabase } from '@/lib/supabase';
 import { buildPaperGenerationPrompt } from '@/lib/practice/prompt-builder';
 import type { PracticePaperConfig, PracticeQuestion } from '@/lib/practice/types';
-const PRIMARY_MODEL = 'gemini-3.6-flash';
-const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 
 function friendlyError(message: string): { code: string; message: string } {
   if (/api key|forbidden|401|403|permission|invalid api/i.test(message)) {
@@ -95,37 +93,60 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     fullPrompt += `\n\nSMART REVISION: Include 2-3 questions similar to these previously wrong questions (reintroduce concepts, not exact questions):\n${wqContext}`;
   }
 
-  let lastError: unknown = null;
+  let raw = '';
+  try {
+    const result = await generateGeminiWithFallback({
+      contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
+      config: {
+        responseMimeType: 'application/json',
+        temperature: 0.7,
+        maxOutputTokens: 65536,
+      },
+      apiKey,
+      timeoutMs: 20000,
+      budgetMs: 50000,
+    });
+    raw = result.text;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error('[practice/generate] all models failed:', message);
+    return res.status(502).json({ error: friendlyError(message) });
+  }
 
-  for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
+  if (!raw) {
+    return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI returned an empty response.' } });
+  }
+
+  const questions = parseQuestions(raw);
+  if (questions.length === 0) {
+    console.error('[practice/generate] Unparseable AI response (first 2000 chars):', raw.slice(0, 2000));
+    return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response into questions.' } });
+  }
+
+  const paperId = crypto.randomUUID();
+
+  const paper = {
+    id: paperId,
+    user_id: userId || 'guest',
+    class_level: config.classLevel,
+    subject: config.subject,
+    book: config.book,
+    chapter: config.chapter,
+    chapter_code: config.chapterCode || null,
+    difficulty: config.difficulty,
+    question_count: questions.length,
+    questions,
+    time_taken_sec: null,
+    is_completed: false,
+    created_at: new Date().toISOString(),
+    completed_at: null,
+  };
+
+  if (userId) {
     try {
-      const response = await generateGeminiContent({
-        model,
-        contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
-        config: {
-          responseMimeType: 'application/json',
-          temperature: 0.7,
-          maxOutputTokens: 65536,
-        },
-        apiKey,
-      });
-
-      const raw = response.text?.trim();
-      if (!raw) {
-        return res.status(502).json({ error: { code: 'EMPTY', message: 'The AI returned an empty response.' } });
-      }
-
-      const questions = parseQuestions(raw);
-      if (questions.length === 0) {
-        console.error('[practice/generate] Unparseable AI response (first 2000 chars):', raw.slice(0, 2000));
-        return res.status(502).json({ error: { code: 'PARSE', message: 'Could not parse AI response into questions.' } });
-      }
-
-      const paperId = crypto.randomUUID();
-
-      const paper = {
+      await supabase.from('practice_papers').insert({
         id: paperId,
-        user_id: userId || 'guest',
+        user_id: userId,
         class_level: config.classLevel,
         subject: config.subject,
         book: config.book,
@@ -134,49 +155,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         difficulty: config.difficulty,
         question_count: questions.length,
         questions,
-        time_taken_sec: null,
         is_completed: false,
-        created_at: new Date().toISOString(),
-        completed_at: null,
-      };
+      });
 
-      if (userId) {
-        try {
-          await supabase.from('practice_papers').insert({
-            id: paperId,
-            user_id: userId,
-            class_level: config.classLevel,
-            subject: config.subject,
-            book: config.book,
-            chapter: config.chapter,
-            chapter_code: config.chapterCode || null,
-            difficulty: config.difficulty,
-            question_count: questions.length,
-            questions,
-            is_completed: false,
-          });
-
-          for (const wq of wrongQuestionsForReintroduction) {
-            await supabase.rpc('increment_wrong_question', {
-              p_question_id: wq.id,
-              p_was_correct: false,
-            });
-          }
-        } catch (err) {
-          console.error('Failed to save paper to DB (non-fatal):', err);
-        }
+      for (const wq of wrongQuestionsForReintroduction) {
+        await supabase.rpc('increment_wrong_question', {
+          p_question_id: wq.id,
+          p_was_correct: false,
+        });
       }
-
-      return res.status(200).json({ paper, isGuest: !userId });
     } catch (err) {
-      lastError = err;
-      const message = err instanceof Error ? err.message : String(err);
-      console.error(`[practice/generate] Model ${model} failed:`, message);
-      if (/(not found|404|not supported|does not exist|invalid argument.*model)/i.test(message)) continue;
-      break;
+      console.error('Failed to save paper to DB (non-fatal):', err);
     }
   }
 
-  const message = lastError instanceof Error ? lastError.message : String(lastError);
-  return res.status(502).json({ error: friendlyError(message) });
+  return res.status(200).json({ paper, isGuest: !userId });
 }
